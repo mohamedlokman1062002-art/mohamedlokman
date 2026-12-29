@@ -1,0 +1,6 @@
+{
+  "name": "Onestech QC",
+  "description": "تطبيق مراقبة الجودة وتتبع إنتاج البوردات الإلكترونية لشركة ONESTECH",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

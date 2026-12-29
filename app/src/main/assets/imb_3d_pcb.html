@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IMB-142 3D PCB Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1220;
+      color: #f8fafc;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pcb-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .pcb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      z-index: 20;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .chip-btn.active {
+      background: #0f5132;
+      color: #fef08a;
+      border-color: #22c55e;
+    }
+    .chip-btn:active { transform: scale(0.96); }
+
+    .overlay-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+    .overlay-controls input[type="range"] {
+      width: 68px;
+      accent-color: #22c55e;
+    }
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 240px;
+      overflow: hidden;
+    }
+    #pcbCanvasHost {
+      width: 100%;
+      height: 100%;
+    }
+    .hint-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-size: 10.5px;
+      color: #94a3b8;
+      z-index: 10;
+    }
+    .hint-pill {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Floating Glassmorphic Bubble */
+    .pcb-bubble {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      width: min(310px, calc(100vw - 24px));
+      max-height: 76%;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 14px;
+      padding: 12px;
+      color: #f8fafc;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: none;
+    }
+    .pcb-bubble-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .pcb-bubble-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .pcb-bubble-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .pcb-bubble-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pcb-bubble-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin: 6px 0;
+    }
+    .pcb-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pcb-btn-defect, .pcb-btn-mode {
+      width: 100%;
+      text-align: right;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+    }
+    .pcb-btn-mode {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: rgba(30, 58, 138, 0.45);
+    }
+    .pcb-btn-defect:active, .pcb-btn-mode:active {
+      background: #0f5132;
+      border-color: #22c55e;
+    }
+    .pcb-channel-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      background: rgba(37, 99, 235, 0.24);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 5px 8px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .pcb-change-link {
+      color: #facc15;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .pcb-active-alert {
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .pcb-defect-card {
+      background: rgba(127, 29, 29, 0.35);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 6px;
+    }
+    .pcb-defect-action {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fecaca;
+      margin-bottom: 3px;
+    }
+    .pcb-defect-meta {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-bottom: 4px;
+    }
+    .pcb-btn-repair {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pcb-bubble-ok {
+      font-size: 12px;
+      color: #86efac;
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="pcb-shell">
+    <div class="pcb-toolbar">
+      <div class="preset-row">
+        <button class="chip-btn active" onclick="selectPreset(this,'all')">🌐 الكل</button>
+        <button class="chip-btn" onclick="selectPreset(this,'ao')">🟢 AO</button>
+        <button class="chip-btn" onclick="selectPreset(this,'relays')">🟥 Relays</button>
+        <button class="chip-btn" onclick="selectPreset(this,'ui')">🔵 UI</button>
+        <button class="chip-btn" onclick="selectPreset(this,'power')">⚡ Power</button>
+        <button class="chip-btn" onclick="selectPreset(this,'bottom')">🔄 Bottom</button>
+      </div>
+      <div class="overlay-controls">
+        <button id="btnTopPhoto" class="chip-btn" onclick="togglePhotoOverlay('top')">📷 الوجه</button>
+        <button id="btnBotPhoto" class="chip-btn" onclick="togglePhotoOverlay('bottom')">📷 الخلف</button>
+        <input id="opacityRange" type="range" min="0.2" max="1" step="0.05" value="0.82" oninput="updateOpacity(this.value)" title="شفافية الصورة" />
+        <label class="chip-btn" style="cursor:pointer; background:#0f5132; color:#fef08a; border-color:#22c55e;">
+          🧩 بناء مكونات من صورة
+          <input type="file" accept="image/*" style="display:none;" onchange="uploadCustomPhoto(event)" />
+        </label>
+        <button id="btnClearDyn" class="chip-btn" style="display:none;" onclick="clearScannedParts()">🧹 مسح المضاف</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <div id="pcbCanvasHost"></div>
+      <div id="pcbBubble" class="pcb-bubble"></div>
+      <div class="hint-bar">
+        <span id="scanHintPill" class="hint-pill">👆 اسحب للدوران 360° • إصبعين للتكبير</span>
+        <span id="boardModelBadge" class="hint-pill" dir="ltr">3D PCB Interactive</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/three.min.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  <script src="js/imb3d.js"></script>
+  <script>
+    let engine = null;
+    let showTop = false;
+    let showBot = false;
+    let currentOpacity = 0.82;
+
+    function initEngine() {
+      engine = window.Imb3dEngine.create({
+        container: 'pcbCanvasHost',
+        tooltipEl: 'pcbBubble',
+        topImgUrl: 'imb_top.jpg',
+        bottomImgUrl: 'imb_bottom.jpg',
+        mode: window.__INIT_MODE || 'inspection',
+        defects: window.__INIT_DEFECTS || [],
+        onSelectDefect: function (payload) {
+          if (window.AndroidBridge && window.AndroidBridge.onDefectLogged) {
+            window.AndroidBridge.onDefectLogged(JSON.stringify(payload));
+          }
+        },
+        onMarkRepaired: function (defectId) {
+          if (window.AndroidBridge && window.AndroidBridge.onDefectRepaired) {
+            window.AndroidBridge.onDefectRepaired(String(defectId));
+          }
+        }
+      });
+    }
+
+    function selectPreset(btn, preset) {
+      document.querySelectorAll('.preset-row .chip-btn').forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+      if (engine) engine.focusView(preset);
+    }
+
+    function togglePhotoOverlay(side) {
+      if (!engine) return;
+      if (side === 'top') {
+        showTop = !showTop;
+        document.getElementById('btnTopPhoto').classList.toggle('active', showTop);
+        engine.setOverlay('top', showTop, currentOpacity);
+      } else {
+        showBot = !showBot;
+        document.getElementById('btnBotPhoto').classList.toggle('active', showBot);
+        engine.setOverlay('bottom', showBot, currentOpacity);
+        if (showBot) engine.focusView('bottom');
+      }
+    }
+
+    function updateOpacity(val) {
+      currentOpacity = parseFloat(val);
+      if (!engine) return;
+      if (showTop) engine.setOverlay('top', true, currentOpacity);
+      if (showBot) engine.setOverlay('bottom', true, currentOpacity);
+    }
+
+    function uploadCustomPhoto(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file || !engine) return;
+      const side = showBot && !showTop ? 'bottom' : 'top';
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        window.buildFromPhoto(e.target.result, side);
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function clearScannedParts() {
+      if (engine && engine.clearDynamicComponents) {
+        engine.clearDynamicComponents();
+      }
+      document.getElementById('btnClearDyn').style.display = 'none';
+      document.getElementById('scanHintPill').textContent = '👆 اسحب للدوران 360° • إصبعين للتكبير';
+    }
+
+    window.buildFromPhoto = function (dataUrl, side) {
+      if (!engine || !engine.buildComponentsFromPhoto) return;
+      const targetSide = side || (showBot && !showTop ? 'bottom' : 'top');
+      if (targetSide === 'top') {
+        showTop = true;
+        document.getElementById('btnTopPhoto').classList.add('active');
+      } else {
+        showBot = true;
+        document.getElementById('btnBotPhoto').classList.add('active');
+      }
+      engine.buildComponentsFromPhoto(dataUrl, targetSide).then(function (res) {
+        document.getElementById('btnClearDyn').style.display = 'inline-flex';
+        document.getElementById('scanHintPill').textContent =
+          '✅ تم استكمال المجسم وإضافة ' + (res && res.addedCount ? res.addedCount : 0) + ' مكون ثلاثي الأبعاد';
+        if (window.AndroidBridge && window.AndroidBridge.onPhotoBuilt) {
+          window.AndroidBridge.onPhotoBuilt((res && res.addedCount) || 0);
+        }
+      });
+    };
+
+    window.setBoardModel = function (modelName) {
+      var badge = document.getElementById('boardModelBadge');
+      if (badge) badge.textContent = (modelName || 'IMB-142') + ' • 3D PCB';
+      if (engine && engine.setBoardModelLabel) {
+        engine.setBoardModelLabel(modelName || 'IMB-142');
+      }
+    };
+
+    // Native Kotlin calls into WebView:
+    window.syncImbState = function (modeStr, defectsJsonStr) {
+      window.__INIT_MODE = modeStr;
+      try {
+        const list = JSON.parse(defectsJsonStr || '[]');
+        window.__INIT_DEFECTS = list;
+        if (engine) {
+          engine.setMode(modeStr);
+          engine.setDefects(list);
+        }
+      } catch (e) {
+        console.error('syncImbState parse error', e);
+      }
+    };
+
+    window.focusComponent = function (compId) {
+      if (engine) engine.focusComponentById(compId);
+    };
+
+    window.addEventListener('DOMContentLoaded', initEngine);
+  </script>
+</body>
+</html>

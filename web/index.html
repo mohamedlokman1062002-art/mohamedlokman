@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5132" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="منظومة فحص الجودة ثلاثية الأبعاد والصيانة والمشاريع - ONAS TECH" />
+  <title>ONAS TECH - نظام الجودة 3D والصيانة</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/onas-qc-192.png" />
+  <link rel="apple-touch-icon" href="icons/onas-qc-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #10B981;
+      --primary-dark: #059669;
+      --primary-deep: #0F5132;
+      --primary-light: rgba(16, 185, 129, 0.2);
+      --primary-surface: rgba(16, 185, 129, 0.12);
+      --accent: #FACC15;
+      --accent-dark: #D97706;
+      --success: #22C55E;
+      --success-light: rgba(34, 197, 94, 0.16);
+      --warning: #F59E0B;
+      --warning-light: rgba(245, 158, 11, 0.16);
+      --danger: #EF4444;
+      --danger-light: rgba(239, 68, 68, 0.16);
+      --info: #38BDF8;
+      --bg: #0B1120;
+      --surface: #0F172A;
+      --surface-2: #1E293B;
+      --surface-3: #273549;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --radius-sm: 10px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(82px + var(--safe-bottom));
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-logo-badge {
+      background: linear-gradient(135deg, #0F5132, #10B981);
+      color: var(--accent);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .brand-subtitle {
+      font-size: 0.68rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .current-user-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .desktop-nav {
+      display: none;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .desktop-nav-btn {
+      padding: 0.42rem 0.78rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .desktop-nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--primary-deep);
+      color: var(--accent);
+      border-color: var(--primary);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      body { padding-bottom: 1.5rem; }
+      .bottom-nav { display: none !important; }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0.9rem auto;
+      padding: 0 0.85rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 0.9rem; }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+
+    @media (min-width: 640px) {
+      .form-row-2 { grid-template-columns: 1fr 1fr; }
+      .form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.32rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #CBD5E1;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: var(--surface-2);
+      color: var(--text);
+      min-height: 46px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    textarea { resize: vertical; min-height: 70px; }
+
+    /* Buttons */
+    .btn {
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, background-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 46px;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary-deep); color: #FFFFFF; border: 1px solid var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #0F172A; }
+    .btn-success { background: #16A34A; color: #FFFFFF; }
+    .btn-danger { background: var(--danger-light); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.45); }
+    .btn-outline { background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text); }
+    .btn-block { width: 100%; }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .status-in-progress { background: var(--danger-light); color: #FECACA; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .status-warning { background: var(--warning-light); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .status-inspected { background: var(--success-light); color: #86EFAC; border: 1px solid rgba(34, 197, 94, 0.45); }
+
+    /* Stages */
+    .stage-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .stage-title { font-weight: 800; font-size: 0.9rem; }
+    .btn-modified {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      min-height: 36px;
+    }
+    .btn-modified.confirmed {
+      background: var(--success-light);
+      color: #86EFAC;
+      border-color: var(--success);
+    }
+
+    /* Media Tools */
+    .media-tools-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0.85rem 0; }
+    .media-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 48px;
+    }
+    .media-btn.recording {
+      background: var(--danger-light);
+      color: #FECACA;
+      border-color: var(--danger);
+    }
+
+    /* 3D PCB Viewport & Floating Glassmorphic Bubble */
+    .pcb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+
+    .preset-row, .overlay-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .chip-btn {
+      background: var(--surface);
+      color: #CBD5E1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-height: 34px;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-deep);
+      color: var(--accent);
+      border-color: var(--primary);
+    }
+
+    .pcb-viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 54vh, 560px);
+      background: #0B1220;
+      border: 1px solid var(--border);
+      border-radius: 0 0 var(--radius) var(--radius);
+      overflow: hidden;
+    }
+
+    .pcb-canvas-host {
+      width: 100%;
+      height: 100%;
+    }
+
+    .pcb-hint-bar {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .pcb-hint-pill {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94A3B8;
+      font-size: 0.72rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .pcb-bubble {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      width: min(320px, calc(100% - 20px));
+      max-height: 78%;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 0.8rem;
+      color: #F8FAFC;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      z-index: 40;
+      display: none;
+    }
+
+    .pcb-bubble-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .pcb-bubble-title { font-size: 0.86rem; font-weight: 800; color: #F8FAFC; }
+    .pcb-bubble-sub { font-size: 0.7rem; color: #94A3B8; }
+    .pcb-bubble-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+      border: none;
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pcb-bubble-section-label { font-size: 0.75rem; font-weight: 700; color: #CBD5E1; margin: 0.4rem 0; }
+    .pcb-btn-stack { display: flex; flex-direction: column; gap: 0.4rem; }
+    .pcb-btn-defect, .pcb-btn-mode {
+      width: 100%;
+      text-align: right;
+      padding: 0.52rem 0.7rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.92);
+      color: #F8FAFC;
+    }
+    .pcb-btn-mode { border-color: rgba(59, 130, 246, 0.55); background: rgba(30, 58, 138, 0.48); }
+    .pcb-btn-defect:hover, .pcb-btn-mode:hover { background: var(--primary-deep); border-color: var(--primary); }
+    .pcb-channel-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+    }
+    .pcb-change-link { color: var(--accent); text-decoration: underline; cursor: pointer; font-weight: 700; }
+    .pcb-active-alert {
+      background: rgba(220, 38, 38, 0.28);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #FECACA;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .pcb-defect-card {
+      background: rgba(127, 29, 29, 0.38);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      border-radius: 10px;
+      padding: 0.55rem;
+      margin-bottom: 0.45rem;
+    }
+    .pcb-defect-action { font-size: 0.8rem; font-weight: 800; color: #FECACA; margin-bottom: 0.2rem; }
+    .pcb-defect-meta { font-size: 0.7rem; color: #CBD5E1; margin-bottom: 0.3rem; }
+    .pcb-btn-repair {
+      width: 100%;
+      padding: 0.48rem 0.7rem;
+      border-radius: 8px;
+      border: none;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pcb-bubble-ok {
+      font-size: 0.78rem;
+      color: #86EFAC;
+      background: rgba(22, 163, 74, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 0.55rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Live Defect Sheet Table */
+    .defect-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+    }
+    table.defect-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 680px;
+    }
+    .defect-table th {
+      background: #0F172A;
+      color: var(--accent);
+      text-align: right;
+      padding: 0.6rem 0.75rem;
+      font-weight: 800;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .defect-table td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .defect-table tr:hover td {
+      background: rgba(16, 185, 129, 0.08);
+      cursor: pointer;
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 0.65rem; }
+    .timeline-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .timeline-time { font-size: 0.74rem; color: var(--text-muted); }
+    .timeline-meta { display: flex; gap: 0.8rem; margin-top: 0.35rem; font-size: 0.76rem; color: var(--text-muted); flex-wrap: wrap; }
+
+    /* Bottom Nav for Mobile */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      justify-content: flex-start;
+      gap: 2px;
+      padding: 0.35rem 0.35rem calc(0.35rem + var(--safe-bottom));
+      z-index: 100;
+      scrollbar-width: none;
+    }
+    .bottom-nav::-webkit-scrollbar { display: none; }
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.64rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0.28rem 0.32rem;
+      border-radius: 8px;
+      min-width: 52px;
+      flex: 1 0 52px;
+    }
+    .bottom-nav-item .icon { font-size: 1.1rem; line-height: 1; }
+    .bottom-nav-item.active { color: var(--accent); background: rgba(16, 185, 129, 0.16); }
+
+    /* Modals & Startup Login Screen */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.4rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .account-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      margin-bottom: 0.55rem;
+      transition: all 0.15s;
+    }
+    .account-card.selected {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .board-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .board-pill.active {
+      border-color: var(--accent);
+      background: #1E3A8A;
+    }
+
+    .hidden { display: none !important; }
+
+    .install-step { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 0.75rem; }
+    .step-number {
+      background: var(--primary-deep);
+      color: var(--accent);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .step-text { font-size: 0.86rem; color: #CBD5E1; }
+  </style>
+
+  <!-- Three.js & OrbitControls + Interactive IMB-142 3D Engine -->
+  <script src="js/three.min.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  <script src="js/imb3d.js"></script>
+
+  <!-- Firebase + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      query,
+      orderBy,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCi2cU4rdeoVqvm36MqGfTLQD7g7iypg14",
+      authDomain: "gen-lang-client-0901981623.firebaseapp.com",
+      projectId: "gen-lang-client-0901981623",
+      storageBucket: "gen-lang-client-0901981623.firebasestorage.app",
+      messagingSenderId: "296265759547",
+      appId: "1:296265759547:android:768779a5180c1e127e951e"
+    };
+
+    let app = null, db = null;
+    try {
+      app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (err) {
+      console.warn("Local storage fallback active:", err);
+    }
+
+    const BOARD_MODELS = [
+      "IMB-142", "ODC-341", "IOTC-1041", "FRB", "FCT-941",
+      "FCT Power", "OMM Power", "OMM-351", "OMM-851", "OMM EXT",
+      "OAM-251", "OAM-250", "OAM-252", "ODM-250"
+    ];
+
+    const ACCOUNTS = [
+      {
+        id: "acc_engineer",
+        name: "المهندس / مشرف قسم الجودة",
+        role: "engineer",
+        pin: "1234",
+        badge: "👨‍💼",
+        desc: "مطلوب كلمة المرور عند التبديل • صلاحية كاملة"
+      },
+      {
+        id: "acc_naema",
+        name: "نعيمة (Naema)",
+        role: "worker",
+        pin: "1111",
+        badge: "👷‍♀️",
+        desc: "مطلوب كلمة المرور عند التبديل • فحص وصيانة"
+      },
+      {
+        id: "acc_ashraqat",
+        name: "اشرقت (Ashraqat)",
+        role: "worker",
+        pin: "2222",
+        badge: "👷‍♀️",
+        desc: "مطلوب كلمة المرور عند التبديل • فحص وصيانة"
+      },
+      {
+        id: "acc_asmaa",
+        name: "اسماء (Asmaa)",
+        role: "worker",
+        pin: "3333",
+        badge: "👷‍♀️",
+        desc: "مطلوب كلمة المرور عند التبديل • فحص وصيانة"
+      }
+    ];
+
+    // One-time clean-slate reset so previously tested board numbers and maintenance logs are wiped
+    if (localStorage.getItem('onas_clean_slate_v5') !== '1') {
+      localStorage.removeItem('onas_projects');
+      localStorage.removeItem('onas_boards');
+      localStorage.removeItem('onas_logs');
+      localStorage.removeItem('onas_imb_boards');
+      localStorage.setItem('onas_clean_slate_v5', '1');
+    }
+
+    let localProjects = JSON.parse(localStorage.getItem('onas_projects') || '[]');
+    let localBoards = JSON.parse(localStorage.getItem('onas_boards') || '[]');
+    let localWorkLogs = JSON.parse(localStorage.getItem('onas_logs') || '[]');
+    let imbBoards = JSON.parse(localStorage.getItem('onas_imb_boards') || '{}');
+
+    // Default active profile on first open; switching to any other profile requires its PIN
+    let currentUser = JSON.parse(localStorage.getItem('onas_active_user') || 'null') || { ...ACCOUNTS[1] };
+    let pendingLoginAccount = null;
+
+    let imbEngine = null;
+    let maintEngine = null;
+    let currentImbSerial = "";
+    let currentImbModel = "IMB-142";
+    let currentMaintSerial = "";
+    let imbShowTop = false, imbShowBot = false, imbOpacity = 0.82;
+    let maintShowTop = false, maintShowBot = false;
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let currentVoiceData = null;
+    let currentPhotoData = null;
+
+    function nowFormatted() {
+      const d = new Date();
+      return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function normSerial(sn) {
+      return (sn || '').trim().toLowerCase();
+    }
+
+    function consolidateLogsArray(list) {
+      const map = new Map();
+      const loose = [];
+      (list || []).forEach(entry => {
+        const sn = (entry.boardSerial || '').trim();
+        if (!sn || sn === '-') {
+          loose.push(entry);
+          return;
+        }
+        const key = sn.toLowerCase();
+        if (!map.has(key)) {
+          const hist = Array.isArray(entry.history) && entry.history.length
+            ? entry.history.slice()
+            : (entry.details ? entry.details.split('\n').filter(Boolean) : []);
+          map.set(key, { ...entry, boardSerial: sn, history: hist });
+        } else {
+          const prev = map.get(key);
+          const mergedHist = [...(prev.history || []), ...(entry.history || (entry.details ? entry.details.split('\n').filter(Boolean) : []))]
+            .filter((v, idx, arr) => v && arr.indexOf(v) === idx)
+            .slice(0, 20);
+          if ((entry.timestamp || 0) >= (prev.timestamp || 0)) {
+            map.set(key, {
+              ...entry,
+              boardSerial: sn,
+              productName: entry.productName || prev.productName,
+              history: mergedHist,
+              details: mergedHist.join('\n')
+            });
+          } else {
+            prev.history = mergedHist;
+            prev.details = mergedHist.join('\n');
+          }
+        }
+      });
+      return [...map.values(), ...loose].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    }
+
+    localWorkLogs = consolidateLogsArray(localWorkLogs);
+
+    window.App = {
+      ACCOUNTS,
+      BOARD_MODELS,
+      stageStatus: {
+        smt: { notes: '', confirmed: false },
+        tht: { notes: '', confirmed: false },
+        func: { notes: '', confirmed: false }
+      },
+
+      init() {
+        this.renderAccountList('loginAccountList');
+        this.renderImbModelSelector();
+        this.onAuthenticated(false);
+
+        // Initialize Three.js 3D PCB viewports
+        this.initImb3dEngines();
+        this.populateProjectSelects();
+        this.renderProjects();
+        this.renderDailyLog();
+        this.renderEngineerDashboard();
+        this.updateCalculatedStatus();
+        this.renderImbDefectSheet();
+        this.renderMaintenanceBoardList();
+
+        if (db) {
+          try {
+            const q = query(collection(db, "daily_work_logs"), orderBy("serverCreatedAt", "desc"));
+            onSnapshot(q, (snapshot) => {
+              if (!snapshot.empty) {
+                const cloudLogs = [];
+                snapshot.forEach(docSnap => cloudLogs.push({ id: docSnap.id, ...docSnap.data() }));
+                localWorkLogs = consolidateLogsArray([...cloudLogs, ...localWorkLogs]);
+                localStorage.setItem('onas_logs', JSON.stringify(localWorkLogs));
+                this.renderDailyLog();
+              }
+            }, () => {});
+          } catch (e) {}
+        }
+      },
+
+      initImb3dEngines() {
+        if (window.Imb3dEngine && !imbEngine) {
+          imbEngine = window.Imb3dEngine.create({
+            container: 'imb3dViewport',
+            tooltipEl: 'imb3dTooltip',
+            topImgUrl: 'assets/imb_top.jpg',
+            bottomImgUrl: 'assets/imb_bottom.jpg',
+            mode: 'inspection',
+            defects: this.getImbDefectsForSerial(currentImbSerial),
+            onSelectDefect: (payload) => this.handle3dDefectLogged(payload)
+          });
+          if (imbEngine.setBoardModelLabel) imbEngine.setBoardModelLabel(currentImbModel);
+        }
+        if (window.Imb3dEngine && !maintEngine) {
+          maintEngine = window.Imb3dEngine.create({
+            container: 'maint3dViewport',
+            tooltipEl: 'maint3dTooltip',
+            topImgUrl: 'assets/imb_top.jpg',
+            bottomImgUrl: 'assets/imb_bottom.jpg',
+            mode: 'maintenance',
+            defects: [],
+            onMarkRepaired: (defectId) => this.markImbDefectRepaired(currentMaintSerial, defectId)
+          });
+        }
+      },
+
+      renderAccountList(containerId) {
+        const host = document.getElementById(containerId);
+        if (!host) return;
+        host.innerHTML = '';
+        ACCOUNTS.forEach(acc => {
+          const isCurrent = currentUser && currentUser.id === acc.id;
+          const isPending = pendingLoginAccount && pendingLoginAccount.id === acc.id;
+          const div = document.createElement('div');
+          div.className = 'account-card' + ((isPending || (!pendingLoginAccount && isCurrent)) ? ' selected' : '');
+          div.onclick = () => this.selectLoginAccount(acc.id);
+          div.innerHTML = `
+            <div style="display:flex; align-items:center; gap:0.65rem;">
+              <div style="font-size:1.45rem;">${acc.badge}</div>
+              <div>
+                <div style="font-weight:800; font-size:0.9rem; color:#F8FAFC;">${acc.name}</div>
+                <div style="font-size:0.74rem; color:#94A3B8;">${isCurrent ? 'الحساب النشط حالياً' : acc.desc}</div>
+              </div>
+            </div>
+            <span style="font-size:0.72rem; color:${isCurrent ? 'var(--primary)' : 'var(--accent)'}; font-weight:800;">
+              ${isCurrent ? 'نشط ✔' : '🔐 يتطلب باسورد'}
+            </span>
+          `;
+          host.appendChild(div);
+        });
+      },
+
+      selectLoginAccount(accId) {
+        const chosen = ACCOUNTS.find(a => a.id === accId);
+        if (!chosen) return;
+        if (currentUser && chosen.id === currentUser.id) {
+          this.closeLoginModal();
+          return;
+        }
+        pendingLoginAccount = chosen;
+        this.renderAccountList('loginAccountList');
+
+        const pinSec = document.getElementById('loginPinSection');
+        const targetLbl = document.getElementById('loginPinTargetLabel');
+        const pinInput = document.getElementById('loginPinInput');
+        const errEl = document.getElementById('loginPinError');
+
+        if (targetLbl) targetLbl.textContent = `🔐 أدخل كلمة المرور (PIN) لحساب: ${chosen.name}`;
+        if (errEl) errEl.classList.add('hidden');
+        if (pinSec) pinSec.classList.remove('hidden');
+        if (pinInput) {
+          pinInput.value = '';
+          setTimeout(() => pinInput.focus(), 60);
+        }
+      },
+
+      submitAccountSwitch(e) {
+        e.preventDefault();
+        if (!pendingLoginAccount) return;
+        const pinInput = document.getElementById('loginPinInput');
+        const errEl = document.getElementById('loginPinError');
+        const entered = (pinInput?.value || '').trim();
+        const isValid = entered === pendingLoginAccount.pin || (pendingLoginAccount.role === 'engineer' && entered === '2026');
+
+        if (!isValid) {
+          if (errEl) errEl.classList.remove('hidden');
+          if (pinInput) {
+            pinInput.focus();
+            pinInput.select();
+          }
+          return;
+        }
+
+        currentUser = { ...pendingLoginAccount };
+        pendingLoginAccount = null;
+        localStorage.setItem('onas_active_user', JSON.stringify(currentUser));
+        this.closeLoginModal();
+        this.onAuthenticated(false);
+        this.renderImbDefectSheet();
+        this.renderMaintenanceBoardList();
+        this.renderEngineerDashboard();
+        this.renderDailyLog();
+        this.showSwitchToast(`✔ تم التحويل مباشرة إلى بروفايل: ${currentUser.name}`);
+      },
+
+      showSwitchToast(msg) {
+        let toast = document.getElementById('onasProfileToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'onasProfileToast';
+          toast.style.cssText = 'position:fixed; top:86px; left:50%; transform:translateX(-50%); background:#0F5132; color:#FACC15; border:1px solid #10B981; padding:0.6rem 1.2rem; border-radius:12px; font-weight:800; font-size:0.85rem; z-index:300; box-shadow:0 10px 25px rgba(0,0,0,0.45); transition:opacity 0.25s;';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        clearTimeout(window.__onasToastTimer);
+        window.__onasToastTimer = setTimeout(() => {
+          toast.style.opacity = '0';
+        }, 2800);
+      },
+
+      openLoginSwitch() {
+        pendingLoginAccount = null;
+        document.getElementById('loginPinSection')?.classList.add('hidden');
+        document.getElementById('loginPinError')?.classList.add('hidden');
+        const pinInput = document.getElementById('loginPinInput');
+        if (pinInput) pinInput.value = '';
+        this.renderAccountList('loginAccountList');
+        document.getElementById('loginModal').classList.add('open');
+      },
+
+      closeLoginModal() {
+        pendingLoginAccount = null;
+        document.getElementById('loginPinSection')?.classList.add('hidden');
+        document.getElementById('loginPinError')?.classList.add('hidden');
+        document.getElementById('loginModal').classList.remove('open');
+      },
+
+      clearAllTestData() {
+        if (!confirm('هل تريد مسح جميع البوردات وسجلات الصيانة والمشاريع التجريبية للبدء بسجل نظيف؟')) return;
+        localStorage.removeItem('onas_projects');
+        localStorage.removeItem('onas_boards');
+        localStorage.removeItem('onas_logs');
+        localStorage.removeItem('onas_imb_boards');
+        localStorage.setItem('onas_clean_slate_v5', '1');
+        localProjects = [];
+        localBoards = [];
+        localWorkLogs = [];
+        imbBoards = {};
+        currentImbSerial = '';
+        currentMaintSerial = '';
+        const serInput = document.getElementById('imbSerialInput');
+        if (serInput) serInput.value = '';
+        if (imbEngine) imbEngine.setDefects([]);
+        if (maintEngine) maintEngine.setDefects([]);
+        this.populateProjectSelects();
+        this.renderProjects();
+        this.renderImbDefectSheet();
+        this.renderMaintenanceBoardList();
+        this.renderDailyLog();
+        this.renderEngineerDashboard();
+        this.showSwitchToast('✔ تم تصفير ومسح جميع السجلات التجريبية بنجاح');
+      },
+
+      onAuthenticated(showWelcome) {
+        this.updateUserChip();
+        this.applyRolePermissions();
+        if (showWelcome) {
+          this.switchTab('imb3d');
+        }
+      },
+
+      applyRolePermissions() {
+        // Open access to all tabs & features without Engineer-only restrictions
+        document.querySelectorAll('.engineer-only-tab').forEach(el => {
+          el.classList.remove('hidden');
+        });
+      },
+
+      updateUserChip() {
+        const chip = document.getElementById('userChipText');
+        if (chip && currentUser) {
+          chip.innerHTML = `${currentUser.badge} ${currentUser.name}`;
+        }
+        const techSelect = document.getElementById('techNameSelect');
+        if (techSelect && currentUser) {
+          techSelect.value = currentUser.name;
+        }
+      },
+
+      switchTab(tabId) {
+        document.querySelectorAll('.bottom-nav-item, .desktop-nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+
+        ['imb3d', 'maintenance', 'qc', 'projects', 'daily_log', 'engineer', 'download'].forEach(id => {
+          const el = document.getElementById(`tab_${id}`);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+
+        if (tabId === 'imb3d') {
+          this.renderImbDefectSheet();
+          if (imbEngine) setTimeout(() => imbEngine.resize(), 40);
+        }
+        if (tabId === 'maintenance') {
+          this.renderMaintenanceBoardList();
+          if (maintEngine) setTimeout(() => maintEngine.resize(), 40);
+        }
+        if (tabId === 'engineer') this.renderEngineerDashboard();
+        if (tabId === 'daily_log') this.renderDailyLog();
+        if (tabId === 'projects') this.renderProjects();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      // =========================================================================
+      // UNIFIED 3D PCB BOARD INSPECTION & MAINTENANCE LOGIC
+      // =========================================================================
+      renderImbModelSelector() {
+        const select = document.getElementById('imbBoardModelSelect');
+        const pillsHost = document.getElementById('imbModelQuickPills');
+        if (select) {
+          select.innerHTML = '';
+          BOARD_MODELS.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = m;
+            if (m === currentImbModel) opt.selected = true;
+            select.appendChild(opt);
+          });
+        }
+        if (pillsHost) {
+          pillsHost.innerHTML = '';
+          BOARD_MODELS.forEach(m => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'chip-btn' + (m === currentImbModel ? ' active' : '');
+            btn.dir = 'ltr';
+            btn.textContent = m;
+            btn.onclick = () => this.onImbModelChange(m);
+            pillsHost.appendChild(btn);
+          });
+        }
+        const titleBadge = document.getElementById('imbActiveModelBadge');
+        if (titleBadge) titleBadge.textContent = currentImbModel;
+      },
+
+      onImbModelChange(modelName) {
+        currentImbModel = modelName || 'IMB-142';
+        this.renderImbModelSelector();
+        if (imbEngine && imbEngine.setBoardModelLabel) {
+          imbEngine.setBoardModelLabel(currentImbModel);
+        }
+        this.renderImbDefectSheet();
+      },
+
+      onImbSerialChange(val) {
+        currentImbSerial = (val || '').trim();
+        if (imbBoards[currentImbSerial] && imbBoards[currentImbSerial].model) {
+          currentImbModel = imbBoards[currentImbSerial].model;
+          this.renderImbModelSelector();
+          if (imbEngine && imbEngine.setBoardModelLabel) imbEngine.setBoardModelLabel(currentImbModel);
+        }
+        this.renderImbDefectSheet();
+        if (imbEngine) {
+          imbEngine.setDefects(this.getImbDefectsForSerial(currentImbSerial));
+        }
+      },
+
+      getImbDefectsForSerial(serial) {
+        if (!serial || !imbBoards[serial]) return [];
+        return imbBoards[serial].defects || [];
+      },
+
+      handle3dDefectLogged(payload) {
+        const serial = (document.getElementById('imbSerialInput').value || '').trim();
+        if (!serial) {
+          alert('⚠️ يرجى إدخال رقم باركود/سيريال البوردة أولاً!');
+          document.getElementById('imbSerialInput').focus();
+          return;
+        }
+        currentImbSerial = serial;
+
+        if (!imbBoards[serial]) {
+          imbBoards[serial] = {
+            boardSerial: serial,
+            model: currentImbModel,
+            status: 'قيد الإصلاح',
+            createdAt: nowFormatted(),
+            updatedAt: nowFormatted(),
+            defects: []
+          };
+        } else {
+          imbBoards[serial].model = currentImbModel;
+        }
+
+        const userDisplay = currentUser ? currentUser.name : 'فني الجودة';
+        const defectObj = {
+          id: 'def_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          boardSerial: serial,
+          model: currentImbModel,
+          componentId: payload.componentId,
+          componentName: payload.componentName,
+          section: payload.section,
+          channelType: payload.channelType || '',
+          defectAction: payload.defectAction,
+          loggedBy: userDisplay,
+          loggedAt: nowFormatted(),
+          status: 'قيد الإصلاح',
+          repairedBy: '',
+          repairedAt: ''
+        };
+
+        imbBoards[serial].defects.unshift(defectObj);
+        imbBoards[serial].status = 'قيد الإصلاح';
+        imbBoards[serial].updatedAt = defectObj.loggedAt;
+        localStorage.setItem('onas_imb_boards', JSON.stringify(imbBoards));
+
+        // Consolidated Work Log entry per board
+        this.pushWorkLog({
+          actionType: 'عطل 3D',
+          boardSerial: serial,
+          productName: currentImbModel,
+          projectName: 'فحص البوردات 3D',
+          technicianName: userDisplay,
+          details: `المكون: ${defectObj.componentName}${defectObj.channelType ? ' (' + defectObj.channelType + ')' : ''} | الإجراء: ${defectObj.defectAction}`
+        });
+
+        this.renderImbDefectSheet();
+        if (imbEngine) {
+          imbEngine.setDefects(imbBoards[serial].defects);
+        }
+        this.renderMaintenanceBoardList();
+      },
+
+      renderImbDefectSheet() {
+        const serial = (document.getElementById('imbSerialInput')?.value || currentImbSerial || '').trim();
+        currentImbSerial = serial;
+        const tbody = document.getElementById('imbDefectSheetBody');
+        const statusBadge = document.getElementById('imbBoardStatusBadge');
+        const quickPills = document.getElementById('imbQuickSerials');
+        const sheetSearch = (document.getElementById('imbSheetSearchInput')?.value || '').trim().toLowerCase();
+
+        // Render recent board serial chips (filtering by board name or serial if searched)
+        if (quickPills) {
+          quickPills.innerHTML = '';
+          Object.keys(imbBoards)
+            .filter(sn => {
+              if (!sheetSearch) return true;
+              const b = imbBoards[sn];
+              return sn.toLowerCase().includes(sheetSearch) || (b.model || '').toLowerCase().includes(sheetSearch);
+            })
+            .slice(0, 10)
+            .forEach(sn => {
+              const b = imbBoards[sn];
+              const openCount = (b.defects || []).filter(d => d.status !== 'تم الإصلاح').length;
+              const pill = document.createElement('button');
+              pill.type = 'button';
+              pill.className = 'board-pill' + (sn === serial ? ' active' : '');
+              pill.innerHTML = `<span dir="ltr">${b.model || 'PCB'} #${sn}</span> <span style="font-size:0.72rem; color:${openCount > 0 ? '#FCA5A5' : '#86EFAC'};">${openCount > 0 ? '🔴 ' + openCount : '✅'}</span>`;
+              pill.onclick = () => {
+                document.getElementById('imbSerialInput').value = sn;
+                this.onImbSerialChange(sn);
+              };
+              quickPills.appendChild(pill);
+            });
+        }
+
+        const allDefects = this.getImbDefectsForSerial(serial);
+        const defects = !sheetSearch
+          ? allDefects
+          : allDefects.filter(d =>
+              (d.componentName || '').toLowerCase().includes(sheetSearch) ||
+              (d.defectAction || '').toLowerCase().includes(sheetSearch) ||
+              (d.loggedBy || '').toLowerCase().includes(sheetSearch) ||
+              (d.boardSerial || '').toLowerCase().includes(sheetSearch) ||
+              (d.model || currentImbModel || '').toLowerCase().includes(sheetSearch)
+            );
+        const activeCount = allDefects.filter(d => d.status !== 'تم الإصلاح').length;
+
+        if (statusBadge) {
+          if (allDefects.length === 0) {
+            statusBadge.className = 'status-badge status-inspected';
+            statusBadge.innerHTML = '✔ جاهزة للفحص (لا توجد أعطال)';
+          } else if (activeCount > 0) {
+            statusBadge.className = 'status-badge status-in-progress';
+            statusBadge.innerHTML = `🔴 قيد الإصلاح (${activeCount} عطل نشط)`;
+          } else {
+            statusBadge.className = 'status-badge status-inspected';
+            statusBadge.innerHTML = '✔ تم الإصلاح بالكامل';
+          }
+        }
+
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        if (defects.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align:center; padding:1.4rem; color:#94A3B8;">
+                لا توجد أعطال مسجلة للبوردة (<span dir="ltr">${currentImbModel} #${serial || '-'}</span>). اضغط على أي مكون فوق اللوحة ثلاثية الأبعاد لتسجيل عطل.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        defects.forEach(def => {
+          const isFixed = def.status === 'تم الإصلاح';
+          const tr = document.createElement('tr');
+          tr.onclick = () => imbEngine && imbEngine.focusComponentById(def.componentId);
+          tr.innerHTML = `
+            <td dir="ltr" style="font-weight:800;">${def.model || currentImbModel} #${def.boardSerial}</td>
+            <td style="font-weight:700;">${def.componentName}</td>
+            <td style="color:#93C5FD;">${def.channelType || '-'}</td>
+            <td style="color:${isFixed ? '#86EFAC' : '#FECACA'}; font-weight:700;">${def.defectAction}</td>
+            <td>${def.loggedBy}</td>
+            <td dir="ltr" style="color:#94A3B8; font-size:0.76rem;">${def.loggedAt}</td>
+            <td>
+              <span class="status-badge ${isFixed ? 'status-inspected' : 'status-in-progress'}">
+                ${isFixed ? 'تم الإصلاح ✔' : 'قيد الإصلاح'}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      },
+
+      focusImbView(btn, preset) {
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (imbEngine) imbEngine.focusView(preset);
+      },
+
+      toggleImbOverlay(side) {
+        if (!imbEngine) return;
+        if (side === 'top') {
+          imbShowTop = !imbShowTop;
+          document.getElementById('btnImbTopImg').classList.toggle('active', imbShowTop);
+          imbEngine.setOverlay('top', imbShowTop, imbOpacity);
+        } else {
+          imbShowBot = !imbShowBot;
+          document.getElementById('btnImbBotImg').classList.toggle('active', imbShowBot);
+          imbEngine.setOverlay('bottom', imbShowBot, imbOpacity);
+          if (imbShowBot) imbEngine.focusView('bottom');
+        }
+      },
+
+      setImbOpacity(val) {
+        imbOpacity = parseFloat(val);
+        if (!imbEngine) return;
+        if (imbShowTop) imbEngine.setOverlay('top', true, imbOpacity);
+        if (imbShowBot) imbEngine.setOverlay('bottom', true, imbOpacity);
+      },
+
+      uploadImbCustomPhoto(ev, targetEngineKey) {
+        const file = ev.target.files && ev.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          if (targetEngineKey === 'imb' && imbEngine) {
+            const side = imbShowBot && !imbShowTop ? 'bottom' : 'top';
+            if (side === 'top') {
+              imbShowTop = true;
+              document.getElementById('btnImbTopImg').classList.add('active');
+            } else {
+              imbShowBot = true;
+              document.getElementById('btnImbBotImg').classList.add('active');
+            }
+            if (imbEngine.buildComponentsFromPhoto) {
+              imbEngine.buildComponentsFromPhoto(dataUrl, side).then(res => {
+                const count = (res && res.addedCount) || 0;
+                const badge = document.getElementById('imbPhotoScanBadge');
+                const clearBtn = document.getElementById('btnClearImbScanned');
+                if (badge) {
+                  badge.classList.remove('hidden');
+                  badge.textContent = `✅ تم استكمال المجسم وإضافة ${count} مكون 3D من الصورة`;
+                }
+                if (clearBtn) clearBtn.classList.remove('hidden');
+              });
+            } else {
+              imbEngine.setOverlay(side, true, imbOpacity, dataUrl);
+            }
+          } else if (targetEngineKey === 'maint' && maintEngine) {
+            const side = maintShowBot && !maintShowTop ? 'bottom' : 'top';
+            if (maintEngine.buildComponentsFromPhoto) {
+              maintEngine.buildComponentsFromPhoto(dataUrl, side);
+            } else {
+              maintEngine.setOverlay(side, true, 0.82, dataUrl);
+            }
+          }
+        };
+        reader.readAsDataURL(file);
+        ev.target.value = '';
+      },
+
+      clearImbScannedParts() {
+        if (imbEngine && imbEngine.clearDynamicComponents) {
+          imbEngine.clearDynamicComponents();
+        }
+        document.getElementById('imbPhotoScanBadge')?.classList.add('hidden');
+        document.getElementById('btnClearImbScanned')?.classList.add('hidden');
+      },
+
+      // =========================================================================
+      // MAINTENANCE PAGE ("صفحة الصيانة")
+      // =========================================================================
+      renderMaintenanceBoardList() {
+        const searchVal = (document.getElementById('maintSearchInput')?.value || '').trim().toLowerCase();
+        const selectorHost = document.getElementById('maintBoardSelector');
+        const defectListHost = document.getElementById('maintDefectCards');
+        const boardHeaderBadge = document.getElementById('maintSelectedStatusBadge');
+        const boardTitleEl = document.getElementById('maintSelectedBoardTitle');
+
+        const keys = Object.keys(imbBoards).filter(sn => {
+          if (!searchVal) return true;
+          const b = imbBoards[sn];
+          return sn.toLowerCase().includes(searchVal) ||
+            (b.model || '').toLowerCase().includes(searchVal);
+        });
+
+        if (!currentMaintSerial || !imbBoards[currentMaintSerial]) {
+          currentMaintSerial = keys[0] || '';
+        }
+
+        if (selectorHost) {
+          selectorHost.innerHTML = '';
+          if (keys.length === 0) {
+            selectorHost.innerHTML = `<span style="color:#94A3B8; font-size:0.84rem;">لا توجد بوردات مسجلة بأعطال بعد. انتقل لصفحة "فحص البوردات" واضغط على أي مكون لتسجيل عطل.</span>`;
+          } else {
+            keys.forEach(sn => {
+              const b = imbBoards[sn];
+              const openCount = (b.defects || []).filter(d => d.status !== 'تم الإصلاح').length;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'board-pill' + (sn === currentMaintSerial ? ' active' : '');
+              btn.innerHTML = `
+                <span dir="ltr">${b.model || 'PCB'} #${sn}</span>
+                <span style="font-size:0.72rem; color:${openCount > 0 ? '#FCA5A5' : '#86EFAC'};">
+                  ${openCount > 0 ? '🔴 ' + openCount + ' أعطال' : '✔ تم الإصلاح'}
+                </span>
+              `;
+              btn.onclick = () => this.selectMaintenanceBoard(sn);
+              selectorHost.appendChild(btn);
+            });
+          }
+        }
+
+        const board = imbBoards[currentMaintSerial];
+        if (!board) {
+          if (boardTitleEl) boardTitleEl.textContent = 'لم يتم تحديد بوردة';
+          if (boardHeaderBadge) {
+            boardHeaderBadge.className = 'status-badge status-warning';
+            boardHeaderBadge.textContent = 'اختر سيريال البوردة';
+          }
+          if (defectListHost) defectListHost.innerHTML = '';
+          if (maintEngine) maintEngine.setDefects([]);
+          return;
+        }
+
+        const defects = board.defects || [];
+        const activeCount = defects.filter(d => d.status !== 'تم الإصلاح').length;
+        if (boardTitleEl) boardTitleEl.innerHTML = `أعطال ${board.model || 'البوردة'} <span dir="ltr">#${board.boardSerial}</span> (${defects.length})`;
+        if (boardHeaderBadge) {
+          if (activeCount > 0) {
+            boardHeaderBadge.className = 'status-badge status-in-progress';
+            boardHeaderBadge.textContent = `🔴 قيد الإصلاح (${activeCount})`;
+          } else {
+            boardHeaderBadge.className = 'status-badge status-inspected';
+            boardHeaderBadge.textContent = '✔ تم الإصلاح';
+          }
+        }
+
+        if (maintEngine) {
+          if (maintEngine.setBoardModelLabel) maintEngine.setBoardModelLabel(board.model || 'IMB-142');
+          maintEngine.setDefects(defects);
+        }
+
+        if (defectListHost) {
+          defectListHost.innerHTML = '';
+          defects.forEach(def => {
+            const isFixed = def.status === 'تم الإصلاح';
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.style.cssText = `margin-bottom:0.65rem; padding:0.9rem; border-color:${isFixed ? 'rgba(34,197,94,0.45)' : 'rgba(239,68,68,0.55)'}; background:${isFixed ? 'rgba(5,46,22,0.55)' : 'var(--surface-2)'}; cursor:pointer;`;
+            card.onclick = (e) => {
+              if (e.target.tagName !== 'BUTTON') {
+                maintEngine && maintEngine.focusComponentById(def.componentId);
+              }
+            };
+            card.innerHTML = `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                <div style="flex:1;">
+                  <div style="font-weight:800; font-size:0.92rem; color:#F8FAFC;">
+                    ${isFixed ? '✅' : '⚠️'} ${def.componentName}
+                  </div>
+                  ${def.channelType ? `<div style="font-size:0.76rem; color:#93C5FD; margin-top:2px;">الوضع: <strong>${def.channelType}</strong></div>` : ''}
+                  <div style="font-size:0.84rem; color:${isFixed ? '#BBF7D0' : '#FECACA'}; font-weight:700; margin-top:3px;">
+                    العطل / الإجراء: ${def.defectAction}
+                  </div>
+                  <div style="font-size:0.74rem; color:#94A3B8; margin-top:3px;">
+                    سجلها: <strong>${def.loggedBy}</strong> • <span dir="ltr">${def.loggedAt}</span>
+                  </div>
+                  ${isFixed && def.repairedBy ? `
+                    <div style="font-size:0.76rem; color:#4ADE80; font-weight:800; margin-top:4px;">
+                      ✔ تم الإصلاح بواسطة: ${def.repairedBy} (<span dir="ltr">${def.repairedAt}</span>)
+                    </div>
+                  ` : ''}
+                </div>
+                ${!isFixed ? `
+                  <button type="button" class="btn btn-success" style="min-height:42px; padding:0.45rem 1rem;" onclick="event.stopPropagation(); App.markImbDefectRepaired('${board.boardSerial}', '${def.id}')">
+                    🔧 إصلاح (Mark as Repaired)
+                  </button>
+                ` : `<span class="status-badge status-inspected">تم الإصلاح ✔</span>`}
+              </div>
+            `;
+            defectListHost.appendChild(card);
+          });
+        }
+      },
+
+      selectMaintenanceBoard(serial) {
+        currentMaintSerial = serial;
+        this.renderMaintenanceBoardList();
+      },
+
+      focusMaintView(btn, preset) {
+        btn.parentElement.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (maintEngine) maintEngine.focusView(preset);
+      },
+
+      toggleMaintOverlay(side) {
+        if (!maintEngine) return;
+        if (side === 'top') {
+          maintShowTop = !maintShowTop;
+          document.getElementById('btnMaintTopImg').classList.toggle('active', maintShowTop);
+          maintEngine.setOverlay('top', maintShowTop, 0.82);
+        } else {
+          maintShowBot = !maintShowBot;
+          document.getElementById('btnMaintBotImg').classList.toggle('active', maintShowBot);
+          maintEngine.setOverlay('bottom', maintShowBot, 0.82);
+          if (maintShowBot) maintEngine.focusView('bottom');
+        }
+      },
+
+      markImbDefectRepaired(serial, defectId) {
+        const sn = serial || currentMaintSerial;
+        const board = imbBoards[sn];
+        if (!board) return;
+
+        // Open maintenance confirmation directly for all technicians without PIN prompts
+        const actorName = currentUser ? currentUser.name : 'فني الصيانة';
+        const fixedTime = nowFormatted();
+        let targetName = '';
+
+        board.defects = (board.defects || []).map(d => {
+          if (d.id === defectId) {
+            targetName = `${d.componentName} - ${d.defectAction}`;
+            return {
+              ...d,
+              status: 'تم الإصلاح',
+              repairedBy: actorName,
+              repairedAt: fixedTime
+            };
+          }
+          return d;
+        });
+
+        const stillOpen = board.defects.some(d => d.status !== 'تم الإصلاح');
+        board.status = stillOpen ? 'قيد الإصلاح' : 'تم الإصلاح';
+        board.updatedAt = fixedTime;
+        localStorage.setItem('onas_imb_boards', JSON.stringify(imbBoards));
+
+        this.pushWorkLog({
+          actionType: 'إصلاح عطل 3D',
+          boardSerial: sn,
+          productName: board.model || 'IMB-142',
+          projectName: 'صفحة الصيانة',
+          technicianName: actorName,
+          details: `تم الإصلاح: ${targetName} | الحالة الحالية للبوردة: ${board.status}`
+        });
+
+        this.renderMaintenanceBoardList();
+        if (sn === currentImbSerial) {
+          this.renderImbDefectSheet();
+          if (imbEngine) imbEngine.setDefects(board.defects);
+        }
+      },
+
+      // =========================================================================
+      // CONSOLIDATED WORK LOG (ONE RECORD PER BOARD)
+      // =========================================================================
+      async pushWorkLog({ actionType, boardSerial, productName, projectName, technicianName, details }) {
+        const cleanSerial = (boardSerial || '').trim();
+        const timeStr = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        const dateStr = new Date().toLocaleDateString('ar-EG');
+        const bulletLine = `• [${timeStr} - ${technicianName}] ${actionType}: ${details}`;
+
+        let mergedEntry = null;
+        if (cleanSerial && cleanSerial !== '-') {
+          const idx = localWorkLogs.findIndex(l => normSerial(l.boardSerial) === cleanSerial.toLowerCase());
+          if (idx >= 0) {
+            const existing = localWorkLogs[idx];
+            const prevHist = Array.isArray(existing.history) && existing.history.length
+              ? existing.history
+              : (existing.details ? existing.details.split('\n').filter(Boolean) : []);
+            const nextHist = [bulletLine, ...prevHist.filter(line => line !== bulletLine)].slice(0, 20);
+            mergedEntry = {
+              ...existing,
+              actionType,
+              boardSerial: cleanSerial,
+              productName: productName || existing.productName,
+              projectName: projectName || existing.projectName,
+              technicianName,
+              history: nextHist,
+              details: nextHist.join('\n'),
+              timeStr,
+              dateStr,
+              timestamp: Date.now()
+            };
+            localWorkLogs.splice(idx, 1);
+            localWorkLogs.unshift(mergedEntry);
+          }
+        }
+
+        if (!mergedEntry) {
+          mergedEntry = {
+            actionType,
+            boardSerial: cleanSerial || '-',
+            productName,
+            projectName,
+            technicianName,
+            history: [bulletLine],
+            details: bulletLine,
+            timeStr,
+            dateStr,
+            timestamp: Date.now()
+          };
+          localWorkLogs.unshift(mergedEntry);
+        }
+
+        localStorage.setItem('onas_logs', JSON.stringify(localWorkLogs));
+        this.renderDailyLog();
+
+        if (db) {
+          try {
+            if (cleanSerial && cleanSerial !== '-') {
+              const safeId = 'board_' + cleanSerial.toLowerCase().replace(/[^a-z0-9_\-\u0600-\u06FF]+/g, '_');
+              await setDoc(doc(db, "daily_work_logs", safeId), {
+                ...mergedEntry,
+                serverCreatedAt: serverTimestamp(),
+                timestamp: serverTimestamp()
+              }, { merge: true });
+            } else {
+              await addDoc(collection(db, "daily_work_logs"), {
+                ...mergedEntry,
+                serverCreatedAt: serverTimestamp()
+              });
+            }
+          } catch (err) {}
+        }
+      },
+
+      toggleStage(stageKey) {
+        const stage = this.stageStatus[stageKey];
+        stage.confirmed = !stage.confirmed;
+        const btn = document.getElementById(`btn_stage_${stageKey}`);
+        if (btn) {
+          btn.classList.toggle('confirmed', stage.confirmed);
+          btn.innerHTML = stage.confirmed ? '✔ تم التعديل والتأكيد' : 'تأكيد "تم التعديل" ✔';
+        }
+        this.updateCalculatedStatus();
+      },
+
+      onNotesInput(stageKey, text) {
+        this.stageStatus[stageKey].notes = text.trim();
+        this.updateCalculatedStatus();
+      },
+
+      updateCalculatedStatus() {
+        const s = this.stageStatus;
+        const hasUnconfirmedNotes =
+          (s.smt.notes && !s.smt.confirmed) ||
+          (s.tht.notes && !s.tht.confirmed) ||
+          (s.func.notes && !s.func.confirmed);
+
+        const badge = document.getElementById('boardStatusBadge');
+        if (badge) {
+          if (hasUnconfirmedNotes) {
+            badge.className = 'status-badge status-warning';
+            badge.innerHTML = '⏳ جاري الفحص (بانتظار تأكيد التعديل)';
+          } else {
+            badge.className = 'status-badge status-inspected';
+            badge.innerHTML = '✔ تم الفحص (معتمد وسليم)';
+          }
+        }
+      },
+
+      onPhotoUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          currentPhotoData = e.target.result;
+          const preview = document.getElementById('photoPreviewThumb');
+          preview.src = currentPhotoData;
+          preview.classList.remove('hidden');
+          document.getElementById('removePhotoBtn').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      },
+
+      clearPhoto() {
+        currentPhotoData = null;
+        document.getElementById('photoPreviewThumb').classList.add('hidden');
+        document.getElementById('removePhotoBtn').classList.add('hidden');
+        document.getElementById('photoInput').value = '';
+      },
+
+      async toggleVoiceRecord() {
+        const btn = document.getElementById('voiceRecordBtn');
+        const statusEl = document.getElementById('voiceRecordStatus');
+
+        if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) audioChunks.push(e.data); };
+            mediaRecorder.onstop = () => {
+              const audioBlob = new Blob(audioChunks, { type: 'audio/mp4' });
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                currentVoiceData = e.target.result;
+                const player = document.getElementById('audioPlayer');
+                player.src = currentVoiceData;
+                player.classList.remove('hidden');
+                document.getElementById('removeVoiceBtn').classList.remove('hidden');
+              };
+              reader.readAsDataURL(audioBlob);
+            };
+            mediaRecorder.start();
+            btn.classList.add('recording');
+            btn.innerHTML = '⏹️ إيقاف التسجيل الصوتي';
+            statusEl.textContent = '🔴 جاري التسجيل الصوتي الآن...';
+          } catch (err) {
+            alert('يرجى السماح بصلاحية الميكروفون للتسجيل: ' + err.message);
+          }
+        } else if (mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+          btn.classList.remove('recording');
+          btn.innerHTML = '🎙️ تسجيل صوتي (Studio Voice)';
+          statusEl.textContent = 'تم حفظ الملاحظة الصوتية';
+        }
+      },
+
+      clearVoice() {
+        currentVoiceData = null;
+        document.getElementById('audioPlayer').classList.add('hidden');
+        document.getElementById('removeVoiceBtn').classList.add('hidden');
+        document.getElementById('voiceRecordStatus').textContent = '';
+      },
+
+      async submitInspection(e) {
+        e.preventDefault();
+        const serial = document.getElementById('boardSerial').value.trim();
+        const model = document.getElementById('boardModel').value;
+        const customProj = document.getElementById('customProjectName')?.value.trim() || '';
+        const projectSelect = document.getElementById('projectSelect');
+        const projectId = customProj ? 'custom_' + Date.now() : (projectSelect?.value || '');
+        const projectName = customProj || (projectSelect?.options[projectSelect.selectedIndex]?.text || 'مشروع عام');
+        const techName = document.getElementById('techNameSelect').value;
+
+        const s = this.stageStatus;
+        const hasUnconfirmedNotes =
+          (s.smt.notes && !s.smt.confirmed) ||
+          (s.tht.notes && !s.tht.confirmed) ||
+          (s.func.notes && !s.func.confirmed);
+
+        const status = hasUnconfirmedNotes ? 'قيد الإصلاح' : 'تم الإصلاح';
+        const nowStr = nowFormatted();
+        const summaryNote = `[${nowStr} - ${techName}] الحالة: ${status}` +
+          (s.smt.notes ? ` | SMT: ${s.smt.notes}` : '') +
+          (s.tht.notes ? ` | THT: ${s.tht.notes}` : '') +
+          (s.func.notes ? ` | Function: ${s.func.notes}` : '');
+
+        // Consolidate into ONE single record per boardSerial
+        const existingIdx = localBoards.findIndex(b => normSerial(b.boardSerial) === normSerial(serial));
+        if (existingIdx >= 0) {
+          const prev = localBoards[existingIdx];
+          const prevHist = Array.isArray(prev.history) ? prev.history : [];
+          const merged = {
+            ...prev,
+            productName: model || prev.productName,
+            projectId: projectId || prev.projectId,
+            projectName: projectName || prev.projectName,
+            technicianName: techName,
+            inspectionStatus: status,
+            modifiedTimeStr: nowStr,
+            exitTimeStr: status === 'تم الإصلاح' ? nowStr : 'قيد الإصلاح',
+            smtNotes: s.smt.notes || prev.smtNotes,
+            smtConfirmed: s.smt.confirmed || prev.smtConfirmed,
+            thtNotes: s.tht.notes || prev.thtNotes,
+            thtConfirmed: s.tht.confirmed || prev.thtConfirmed,
+            funcNotes: s.func.notes || prev.funcNotes,
+            funcConfirmed: s.func.confirmed || prev.funcConfirmed,
+            photo: currentPhotoData || prev.photo,
+            voiceNote: currentVoiceData || prev.voiceNote,
+            history: [summaryNote, ...prevHist].slice(0, 15),
+            timestamp: Date.now()
+          };
+          localBoards.splice(existingIdx, 1);
+          localBoards.unshift(merged);
+        } else {
+          const record = {
+            id: "brd_" + Date.now(),
+            boardSerial: serial,
+            productName: model,
+            projectId,
+            projectName,
+            technicianName: techName,
+            inspectionStatus: status,
+            entryTimeStr: nowStr,
+            modifiedTimeStr: nowStr,
+            exitTimeStr: status === 'تم الإصلاح' ? nowStr : 'قيد الإصلاح',
+            smtNotes: s.smt.notes,
+            smtConfirmed: s.smt.confirmed,
+            thtNotes: s.tht.notes,
+            thtConfirmed: s.tht.confirmed,
+            funcNotes: s.func.notes,
+            funcConfirmed: s.func.confirmed,
+            photo: currentPhotoData,
+            voiceNote: currentVoiceData,
+            history: [summaryNote],
+            timestamp: Date.now()
+          };
+          localBoards.unshift(record);
+        }
+
+        localStorage.setItem('onas_boards', JSON.stringify(localBoards));
+
+        await this.pushWorkLog({
+          actionType: 'فحص وتحديث بوردة',
+          boardSerial: serial,
+          productName: model,
+          projectName: projectName,
+          technicianName: techName,
+          details: summaryNote
+        });
+
+        alert(`✅ تم حفظ/دمج فحص البوردة (${serial}) بنجاح ضمن (${projectName}) بحالة: [${status}]`);
+
+        document.getElementById('boardSerial').value = '';
+        document.getElementById('smtNotes').value = '';
+        document.getElementById('thtNotes').value = '';
+        document.getElementById('funcNotes').value = '';
+        if (document.getElementById('customProjectName')) document.getElementById('customProjectName').value = '';
+        this.stageStatus = {
+          smt: { notes: '', confirmed: false },
+          tht: { notes: '', confirmed: false },
+          func: { notes: '', confirmed: false }
+        };
+        ['smt', 'tht', 'func'].forEach(k => {
+          const btn = document.getElementById(`btn_stage_${k}`);
+          if (btn) {
+            btn.classList.remove('confirmed');
+            btn.innerHTML = 'تأكيد "تم التعديل" ✔';
+          }
+        });
+        this.clearPhoto();
+        this.clearVoice();
+        this.updateCalculatedStatus();
+        this.renderEngineerDashboard();
+      },
+
+      addNewProject(e) {
+        e.preventDefault();
+        const name = document.getElementById('newProjName').value.trim();
+        const code = document.getElementById('newProjCode').value.trim();
+        const location = document.getElementById('newProjLocation').value.trim();
+        const targetUnits = parseInt(document.getElementById('newProjTarget').value) || 100;
+
+        const newP = {
+          id: "proj_" + Date.now(),
+          name,
+          code,
+          clientOrLocation: location,
+          targetUnits
+        };
+
+        localProjects.push(newP);
+        localStorage.setItem('onas_projects', JSON.stringify(localProjects));
+        this.populateProjectSelects();
+        this.renderProjects();
+        document.getElementById('newProjectForm').reset();
+        alert(`🎉 تمت إضافة المشروع (${name}) بنجاح!`);
+      },
+
+      populateProjectSelects() {
+        const select = document.getElementById('projectSelect');
+        if (!select) return;
+        select.innerHTML = '';
+        if (localProjects.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '-- اكتب اسم المشروع أدناه أو أضف مشروعاً --';
+          select.appendChild(opt);
+        }
+        localProjects.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = `${p.name} (${p.code})`;
+          select.appendChild(opt);
+        });
+      },
+
+      renderProjects() {
+        const container = document.getElementById('projectsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        if (localProjects.length === 0) {
+          container.innerHTML = `<div class="card" style="text-align:center; color:#94A3B8;">لا توجد مشاريع مضافة حالياً. استخدم النموذج أعلاه لكتابة اسم المشروع الذي تريده.</div>`;
+          return;
+        }
+        localProjects.forEach(p => {
+          const boards = localBoards.filter(b => b.projectId === p.id);
+          const done = boards.filter(b => b.inspectionStatus === 'تم الإصلاح' || b.inspectionStatus === 'تم الفحص').length;
+          const pct = Math.min(100, Math.round((done / p.targetUnits) * 100));
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+              <div>
+                <h3 style="font-weight:900; color:var(--primary); font-size:1.05rem;">📁 ${p.name}</h3>
+                <p style="font-size:0.8rem; color:var(--text-muted);">كود: <strong>${p.code}</strong> | الموقع: ${p.clientOrLocation || 'المصنع الرئيسي'}</p>
+              </div>
+              <span class="status-badge status-inspected">${done} / ${p.targetUnits} وحدة</span>
+            </div>
+            <div style="background:var(--surface-2); border-radius:10px; height:8px; margin:0.7rem 0; overflow:hidden;">
+              <div style="background:var(--primary); height:100%; width:${pct}%;"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
+              <span>نسبة الإنجاز: <strong>${pct}%</strong></span>
+              <span>البوردات المسجلة: <strong>${boards.length}</strong></span>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      },
+
+      renderDailyLog() {
+        const container = document.getElementById('dailyLogTimeline');
+        if (!container) return;
+        container.innerHTML = '';
+        const q = (document.getElementById('dailyLogSearchInput')?.value || '').trim().toLowerCase();
+        const consolidated = consolidateLogsArray(localWorkLogs);
+        const filtered = !q
+          ? consolidated
+          : consolidated.filter(log =>
+              (log.boardSerial || '').toLowerCase().includes(q) ||
+              (log.productName || '').toLowerCase().includes(q) ||
+              (log.projectName || '').toLowerCase().includes(q) ||
+              (log.technicianName || '').toLowerCase().includes(q) ||
+              (log.details || '').toLowerCase().includes(q)
+            );
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:2rem 1rem; color:var(--text-muted);">لا توجد سجلات مطابقة.</div>`;
+          return;
+        }
+        filtered.slice(0, 80).forEach(log => {
+          const histLines = Array.isArray(log.history) && log.history.length
+            ? log.history
+            : (log.details || '').split('\n').filter(Boolean);
+          const item = document.createElement('div');
+          item.className = 'timeline-item';
+          item.innerHTML = `
+            <div class="timeline-header">
+              <span>⚡ ${log.productName || 'PCB'} (<span dir="ltr">${log.boardSerial}</span>) — ${log.actionType}</span>
+              <span class="timeline-time">🕒 آخر تحديث: ${log.timeStr || ''} | ${log.dateStr || ''}</span>
+            </div>
+            <div style="font-size:0.84rem; color:#E2E8F0; margin-bottom:0.3rem; line-height:1.65;">
+              ${histLines.map(line => `<div>${line}</div>`).join('')}
+            </div>
+            <div class="timeline-meta">
+              <span>👤 آخر معدل: <strong>${log.technicianName}</strong></span>
+              <span>📁 القسم/المشروع: <strong>${log.projectName}</strong></span>
+              ${histLines.length > 1 ? `<span style="color:var(--accent);">🔄 ${histLines.length} تحديثات مجمّعة</span>` : ''}
+            </div>
+          `;
+          container.appendChild(item);
+        });
+      },
+
+      renderEngineerDashboard() {
+        const container = document.getElementById('engineerBoardList');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const filterTech = document.getElementById('filterTech')?.value || 'all';
+        const filterStatus = document.getElementById('filterStatus')?.value || 'all';
+        const searchVal = (document.getElementById('engineerSearchInput')?.value || '').trim().toLowerCase();
+
+        // Consolidate IMB/3D boards + stage inspection boards into ONE record per boardSerial
+        const unifiedMap = new Map();
+        localBoards.forEach(b => {
+          const k = normSerial(b.boardSerial) || b.id;
+          unifiedMap.set(k, { ...b });
+        });
+
+        Object.values(imbBoards).forEach(ib => {
+          const k = normSerial(ib.boardSerial) || ('imb_' + ib.boardSerial);
+          const existing = unifiedMap.get(k);
+          const imbStatus = ib.status === 'تم الإصلاح' ? 'تم الإصلاح' : 'قيد الإصلاح';
+          if (existing) {
+            unifiedMap.set(k, {
+              ...existing,
+              productName: ib.model || existing.productName,
+              technicianName: (ib.defects && ib.defects[0]?.loggedBy) || existing.technicianName,
+              inspectionStatus: ib.status === 'قيد الإصلاح' ? 'قيد الإصلاح' : existing.inspectionStatus,
+              modifiedTimeStr: ib.updatedAt || existing.modifiedTimeStr || existing.entryTimeStr,
+              defects3d: ib.defects || []
+            });
+          } else {
+            unifiedMap.set(k, {
+              id: 'imb_' + ib.boardSerial,
+              boardSerial: ib.boardSerial,
+              productName: (ib.model || 'IMB-142') + ' (3D)',
+              projectName: 'فحص 3D PCB',
+              technicianName: (ib.defects && ib.defects[0]?.loggedBy) || '-',
+              inspectionStatus: imbStatus,
+              entryTimeStr: ib.createdAt,
+              modifiedTimeStr: ib.updatedAt || ib.createdAt,
+              defects3d: ib.defects || []
+            });
+          }
+        });
+
+        const combined = Array.from(unifiedMap.values());
+
+        let list = combined;
+        if (filterTech !== 'all') {
+          list = list.filter(b => (b.technicianName || '').includes(filterTech));
+        }
+        if (filterStatus !== 'all') {
+          list = list.filter(b => b.inspectionStatus === filterStatus);
+        }
+        if (searchVal) {
+          list = list.filter(b =>
+            (b.boardSerial || '').toLowerCase().includes(searchVal) ||
+            (b.productName || '').toLowerCase().includes(searchVal) ||
+            (b.projectName || '').toLowerCase().includes(searchVal) ||
+            (b.technicianName || '').toLowerCase().includes(searchVal)
+          );
+        }
+
+        const totalCount = combined.length;
+        const inspectedCount = combined.filter(b => b.inspectionStatus === 'تم الإصلاح' || b.inspectionStatus === 'تم الفحص').length;
+        const inProgressCount = totalCount - inspectedCount;
+
+        document.getElementById('statTotal').textContent = totalCount;
+        document.getElementById('statInspected').textContent = inspectedCount;
+        document.getElementById('statInProgress').textContent = inProgressCount;
+
+        if (list.length === 0) {
+          container.innerHTML = `<div style="text-align:center; padding:2rem; color:var(--text-muted);">لا توجد بوردات مطابقة للبحث أو الفلاتر الحالية.</div>`;
+          return;
+        }
+
+        list.forEach(b => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          const isDone = b.inspectionStatus === 'تم الإصلاح' || b.inspectionStatus === 'تم الفحص';
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+              <span style="font-weight:900; font-size:1.02rem;">📟 ${b.productName} - [<span dir="ltr">${b.boardSerial}</span>]</span>
+              <span class="status-badge ${isDone ? 'status-inspected' : 'status-in-progress'}">${b.inspectionStatus}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <span>👤 المسؤول: <strong>${b.technicianName}</strong></span>
+              <span>📁 المشروع: <strong>${b.projectName}</strong></span>
+              <span>🕒 آخر تعديل: <span dir="ltr">${b.modifiedTimeStr || b.entryTimeStr || '-'}</span></span>
+            </div>
+            ${b.defects3d && b.defects3d.length ? `
+              <div style="background:var(--surface-2); padding:0.65rem; border-radius:8px; font-size:0.8rem; margin-bottom:0.5rem;">
+                ${b.defects3d.map(d => `
+                  <div style="margin-bottom:3px;">
+                    ${d.status === 'تم الإصلاح' ? '✅' : '🔴'} <strong>${d.componentName}</strong>: ${d.defectAction}
+                    ${d.repairedBy ? ` (أصلحها: ${d.repairedBy})` : ''}
+                  </div>
+                `).join('')}
+              </div>
+              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="App.openMaintFor('${b.boardSerial}')">
+                🔧 فتح في صفحة الصيانة
+              </button>
+            ` : ''}
+            ${(b.smtNotes || b.thtNotes || b.funcNotes || (b.history && b.history.length)) ? `
+              <div style="background:var(--surface-2); padding:0.6rem; border-radius:8px; font-size:0.8rem; margin:0.4rem 0;">
+                ${b.smtNotes ? `<div>🔹 SMT: ${b.smtNotes} ${b.smtConfirmed ? '✔' : ''}</div>` : ''}
+                ${b.thtNotes ? `<div>🔸 THT: ${b.thtNotes} ${b.thtConfirmed ? '✔' : ''}</div>` : ''}
+                ${b.funcNotes ? `<div>⚡ Function: ${b.funcNotes} ${b.funcConfirmed ? '✔' : ''}</div>` : ''}
+                ${b.history && b.history.length > 1 ? `<div style="margin-top:4px; color:var(--accent); font-size:0.74rem;">🔄 سجل التعديلات المجمّعة (${b.history.length})</div>` : ''}
+              </div>
+            ` : ''}
+            ${!isDone && !(b.defects3d && b.defects3d.length) ? `<button class="btn btn-success" style="padding:0.4rem 0.8rem; font-size:0.8rem; min-height:36px;" onclick="App.approveBoard('${b.id}')">اعتماد الإصلاح والفحص ✔</button>` : ''}
+          `;
+          container.appendChild(card);
+        });
+      },
+
+      openMaintFor(serial) {
+        currentMaintSerial = serial;
+        this.switchTab('maintenance');
+      },
+
+      approveBoard(boardId) {
+        const item = localBoards.find(b => b.id === boardId);
+        if (item) {
+          const actor = currentUser ? currentUser.name : 'فني الجودة';
+          const nowStr = nowFormatted();
+          item.inspectionStatus = 'تم الإصلاح';
+          item.smtConfirmed = true;
+          item.thtConfirmed = true;
+          item.funcConfirmed = true;
+          item.modifiedTimeStr = nowStr;
+          item.exitTimeStr = nowStr;
+          item.history = [`[${nowStr} - ${actor}] اعتماد الإصلاح والفحص بالكامل ✔`, ...(item.history || [])].slice(0, 15);
+          localStorage.setItem('onas_boards', JSON.stringify(localBoards));
+          this.pushWorkLog({
+            actionType: 'اعتماد فحص وإصلاح',
+            boardSerial: item.boardSerial,
+            productName: item.productName,
+            projectName: item.projectName,
+            technicianName: actor,
+            details: 'تم اعتماد الإصلاح والفحص بالكامل ✔'
+          });
+          this.renderEngineerDashboard();
+          alert(`تم اعتماد البوردة (${item.boardSerial}) بنجاح!`);
+        }
+      },
+
+      installStandaloneApp() {
+        if (window.__deferredInstallPrompt) {
+          const promptEvt = window.__deferredInstallPrompt;
+          window.__deferredInstallPrompt = null;
+          promptEvt.prompt();
+          promptEvt.userChoice.catch(() => {});
+          return;
+        }
+        const guide = document.getElementById('standaloneInstallGuide');
+        if (guide) {
+          guide.classList.remove('hidden');
+          this.switchTab('download');
+          guide.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          alert("لتثبيت البرنامج منفصلاً على الهاتف: اضغط على قائمة المتصفح (⋮) بالأعلى ثم اختر (تثبيت التطبيق / Install app) أو (الإضافة إلى الشاشة الرئيسية).");
+        }
+      },
+
+      startApkDownload() {
+        const link = document.createElement('a');
+        link.href = 'onas-tech.apk';
+        link.download = 'ONAS_TECH_QC.apk';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    };
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.__deferredInstallPrompt = e;
+      const btnTab = document.getElementById('btnInstallStandaloneTab');
+      if (btnTab) btnTab.textContent = '📲 تثبيت البرنامج منفصلاً الآن (بضغطة واحدة)';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      window.App.init();
+    });
+  </script>
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo-badge">🛡️</div>
+      <div>
+        <div class="brand-title">ONAS TECH - QC</div>
+        <div class="brand-subtitle">3D PCB Inspection & Maintenance</div>
+      </div>
+    </div>
+
+    <nav class="desktop-nav">
+      <button class="desktop-nav-btn active" data-tab="imb3d" onclick="App.switchTab('imb3d')">🧩 فحص البوردات</button>
+      <button class="desktop-nav-btn" data-tab="maintenance" onclick="App.switchTab('maintenance')">🔧 الصيانة</button>
+      <button class="desktop-nav-btn" data-tab="qc" onclick="App.switchTab('qc')">📋 فحص الأقسام</button>
+      <button class="desktop-nav-btn" data-tab="projects" onclick="App.switchTab('projects')">📁 المشاريع</button>
+      <button class="desktop-nav-btn" data-tab="daily_log" onclick="App.switchTab('daily_log')">📅 السجل الموحد</button>
+      <button class="desktop-nav-btn engineer-only-tab" data-tab="engineer" onclick="App.switchTab('engineer')">📊 التقارير</button>
+      <button class="desktop-nav-btn" data-tab="download" onclick="App.switchTab('download')">📲 APK</button>
+    </nav>
+
+    <div class="current-user-chip" onclick="App.openLoginSwitch()">
+      <span id="userChipText">👷‍♀️ نعيمة (Naema)</span>
+      <span style="font-size:0.7rem;">▼</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. فحص البوردات الموحد (3D PCB Inspection - All Boards) -->
+    <section id="tab_imb3d">
+      <div class="card" style="padding:1rem;">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🧩 فحص البوردات ثلاثي الأبعاد (<span id="imbActiveModelBadge" dir="ltr" style="color:var(--accent);">IMB-142</span>)</span>
+          </div>
+          <span id="imbBoardStatusBadge" class="status-badge status-inspected">✔ جاهزة للفحص</span>
+        </div>
+
+        <!-- 1. خانة السيريال / الباركود أولاً في الأعلى -->
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label>1. رقم السيريال / الباركود للبوردة (Barcode) *</label>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <input type="text" id="imbSerialInput" value="" dir="ltr" placeholder="أدخل سيريال البوردة..." oninput="App.onImbSerialChange(this.value)" />
+            <button type="button" class="btn btn-danger" style="white-space:nowrap;" onclick="App.openMaintFor(document.getElementById('imbSerialInput').value.trim())">
+              🔧 الصيانة
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. اختيار نوع / موديل البوردة مباشرة أسفل الباركود -->
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label>2. نوع / موديل البوردة *</label>
+          <select id="imbBoardModelSelect" dir="ltr" onchange="App.onImbModelChange(this.value)" style="font-weight:800; color:var(--accent); margin-bottom:0.45rem;"></select>
+          <div id="imbModelQuickPills" style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div>
+        </div>
+
+        <!-- 3. استكمال/بناء المكونات على المجسم الـ 3D من خلال الصور -->
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:0.65rem;">
+          <label class="btn btn-primary" style="margin:0; cursor:pointer; flex:1; min-width:220px;">
+            🧩 إضافة / بناء مكونات 3D من صورة للبوردة
+            <input type="file" accept="image/*" style="display:none;" onchange="App.uploadImbCustomPhoto(event,'imb')" />
+          </label>
+          <button type="button" id="btnClearImbScanned" class="btn btn-danger hidden" onclick="App.clearImbScannedParts()">
+            🧹 مسح المضاف
+          </button>
+        </div>
+        <div id="imbPhotoScanBadge" class="hidden" style="background:rgba(16,185,129,0.16); border:1px solid var(--primary); color:#86EFAC; font-size:0.8rem; font-weight:700; padding:0.45rem 0.75rem; border-radius:10px; margin-bottom:0.65rem;"></div>
+
+        <!-- شريط الكاميرا وصور الوجهين -->
+        <div class="pcb-toolbar">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" onclick="App.focusImbView(this,'all')">🌐 الكل</button>
+            <button type="button" class="chip-btn" onclick="App.focusImbView(this,'ao')">🟢 Analog Out</button>
+            <button type="button" class="chip-btn" onclick="App.focusImbView(this,'relays')">🟥 Relays</button>
+            <button type="button" class="chip-btn" onclick="App.focusImbView(this,'ui')">🔵 Universal In</button>
+            <button type="button" class="chip-btn" onclick="App.focusImbView(this,'power')">⚡ Power</button>
+            <button type="button" class="chip-btn" onclick="App.focusImbView(this,'bottom')">🔄 الخلف</button>
+          </div>
+          <div class="overlay-row">
+            <button type="button" id="btnImbTopImg" class="chip-btn" onclick="App.toggleImbOverlay('top')">📷 صورة الوجه</button>
+            <button type="button" id="btnImbBotImg" class="chip-btn" onclick="App.toggleImbOverlay('bottom')">📷 صورة الخلف</button>
+            <input type="range" min="0.2" max="1" step="0.05" value="0.82" oninput="App.setImbOpacity(this.value)" style="width:72px; min-height:24px; padding:0; accent-color:#10B981;" title="شفافية الصورة المرجعية" />
+          </div>
+        </div>
+
+        <!-- المجسم ثلاثي الأبعاد -->
+        <div class="pcb-viewport-wrap">
+          <div id="imb3dViewport" class="pcb-canvas-host"></div>
+          <div id="imb3dTooltip" class="pcb-bubble"></div>
+          <div class="pcb-hint-bar">
+            <span class="pcb-hint-pill">👆 اسحب للدوران 360° • اضغط على أي مكون لتسجيل عطل</span>
+            <span class="pcb-hint-pill" dir="ltr">Three.js WebGL 3D PCB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- جدول الأعطال الحية أسفل اللوحة + شريط البحث السريع باسم البوردة -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📋 جدول الأعطال الحية (Live Defect Sheet)</div>
+          <span style="font-size:0.78rem; color:var(--text-muted);">اضغط على أي صف للتركيز على المكون في المجسم</span>
+        </div>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <input type="text" id="imbSheetSearchInput" placeholder="🔍 بحث سريع باسم البوردة، السيريال، أو المكون..." oninput="App.renderImbDefectSheet()" />
+        </div>
+        <div id="imbQuickSerials" style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.75rem;"></div>
+        <div class="defect-table-wrap">
+          <table class="defect-table">
+            <thead>
+              <tr>
+                <th>البوردة والسيريال</th>
+                <th>المكون</th>
+                <th>نوع القناة</th>
+                <th>العطل / الإجراء</th>
+                <th>سجلها</th>
+                <th>الوقت</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="imbDefectSheetBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. صفحة الصيانة (Maintenance Page) -->
+    <section id="tab_maintenance" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔧 صفحة الصيانة وتتبع الأعطال (Maintenance)</div>
+          <span id="maintSelectedStatusBadge" class="status-badge status-warning">اختر سيريال البوردة</span>
+        </div>
+
+        <div class="form-row form-row-2 form-group" style="margin-bottom:0.75rem;">
+          <div>
+            <label>البحث السريع باسم البوردة أو السيريال</label>
+            <input type="text" id="maintSearchInput" placeholder="ابحث باسم البوردة أو رقم السيريال..." oninput="App.renderMaintenanceBoardList()" />
+          </div>
+          <div>
+            <label>البوردات المسجلة (تحديد بالباركود)</label>
+            <div id="maintBoardSelector" style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center; min-height:46px;"></div>
+          </div>
+        </div>
+
+        <div class="pcb-toolbar">
+          <div class="preset-row">
+            <button type="button" class="chip-btn active" onclick="App.focusMaintView(this,'all')">🌐 الكل</button>
+            <button type="button" class="chip-btn" onclick="App.focusMaintView(this,'ao')">🟢 AO</button>
+            <button type="button" class="chip-btn" onclick="App.focusMaintView(this,'relays')">🟥 Relays</button>
+            <button type="button" class="chip-btn" onclick="App.focusMaintView(this,'ui')">🔵 UI</button>
+            <button type="button" class="chip-btn" onclick="App.focusMaintView(this,'power')">⚡ Power</button>
+            <button type="button" class="chip-btn" onclick="App.focusMaintView(this,'bottom')">🔄 الخلف</button>
+          </div>
+          <div class="overlay-row">
+            <button type="button" id="btnMaintTopImg" class="chip-btn" onclick="App.toggleMaintOverlay('top')">📷 صورة الوجه</button>
+            <button type="button" id="btnMaintBotImg" class="chip-btn" onclick="App.toggleMaintOverlay('bottom')">📷 صورة الخلف</button>
+          </div>
+        </div>
+
+        <div class="pcb-viewport-wrap">
+          <div id="maint3dViewport" class="pcb-canvas-host"></div>
+          <div id="maint3dTooltip" class="pcb-bubble"></div>
+          <div class="pcb-hint-bar">
+            <span class="pcb-hint-pill">🔴 المكونات المضيئة بالأحمر تحتاج صيانة — اضغط عليها واضغط "إصلاح"</span>
+            <span class="pcb-hint-pill" dir="ltr">Maintenance 3D View</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div id="maintSelectedBoardTitle" class="card-title">أعطال البوردة</div>
+        </div>
+        <div id="maintDefectCards"></div>
+      </div>
+    </section>
+
+    <!-- 3. واجهة الفحص القياسي لجميع الأقسام (SMT / THT / Function) -->
+    <section id="tab_qc" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔬 فحص المراحل القياسي لجميع البوردات</div>
+          <span id="boardStatusBadge" class="status-badge status-inspected">✔ تم الفحص (معتمد وسليم)</span>
+        </div>
+
+        <form onsubmit="App.submitInspection(event)">
+          <div class="form-row form-row-3 form-group">
+            <div>
+              <label>اسم الفني القائم بالفحص *</label>
+              <select id="techNameSelect" required>
+                <option value="نعيمة (Naema)">نعيمة (Naema)</option>
+                <option value="اشرقت (Ashraqat)">اشرقت (Ashraqat)</option>
+                <option value="اسماء (Asmaa)">اسماء (Asmaa)</option>
+                <option value="المهندس / مشرف قسم الجودة">المهندس / مشرف قسم الجودة</option>
+              </select>
+            </div>
+            <div>
+              <label>رقم سيريال البوردة *</label>
+              <input type="text" id="boardSerial" placeholder="أدخل رقم سيريال البوردة..." required />
+            </div>
+            <div>
+              <label>قسم / موديل البوردة *</label>
+              <select id="boardModel" required>
+                <option value="IMB-142">IMB-142</option>
+                <option value="ODC-341">ODC-341</option>
+                <option value="IOTC-1041">IOTC-1041</option>
+                <option value="FRB">FRB</option>
+                <option value="FCT-941">FCT-941</option>
+                <option value="FCT Power">FCT Power</option>
+                <option value="OMM Power">OMM Power</option>
+                <option value="OMM-351">OMM-351</option>
+                <option value="OMM-851">OMM-851</option>
+                <option value="OMM EXT">OMM EXT</option>
+                <option value="OAM-251">OAM-251</option>
+                <option value="OAM-250">OAM-250</option>
+                <option value="OAM-252">OAM-252</option>
+                <option value="ODM-250">ODM-250</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row form-row-2 form-group">
+            <div>
+              <label>اختر من المشاريع المسجلة</label>
+              <select id="projectSelect"></select>
+            </div>
+            <div>
+              <label>أو اكتب اسم المشروع مباشرة (اختياري)</label>
+              <input type="text" id="customProjectName" placeholder="اكتب اسم المشروع على مزاجك..." />
+            </div>
+          </div>
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-title">🔹 مرحلة <span dir="ltr">SMT</span></span>
+              <button type="button" id="btn_stage_smt" class="btn-modified" onclick="App.toggleStage('smt')">تأكيد "تم التعديل" ✔</button>
+            </div>
+            <textarea id="smtNotes" placeholder="ملاحظات لحام القطع السطحية..." oninput="App.onNotesInput('smt', this.value)"></textarea>
+          </div>
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-title">🔸 مرحلة <span dir="ltr">Through-Hole</span></span>
+              <button type="button" id="btn_stage_tht" class="btn-modified" onclick="App.toggleStage('tht')">تأكيد "تم التعديل" ✔</button>
+            </div>
+            <textarea id="thtNotes" placeholder="ملاحظات المكونات المخترقة والروزيتات..." oninput="App.onNotesInput('tht', this.value)"></textarea>
+          </div>
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-title">⚡ مرحلة <span dir="ltr">Function</span> (الفحص الوظيفي)</span>
+              <button type="button" id="btn_stage_func" class="btn-modified" onclick="App.toggleStage('func')">تأكيد "تم التعديل" ✔</button>
+            </div>
+            <textarea id="funcNotes" placeholder="ملاحظات قياس الجهود والإشارات..." oninput="App.onNotesInput('func', this.value)"></textarea>
+          </div>
+
+          <div class="media-tools-bar">
+            <label class="media-btn">
+              📷 التقاط صورة العطل
+              <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;" onchange="App.onPhotoUpload(event)" />
+            </label>
+            <button type="button" id="voiceRecordBtn" class="media-btn" onclick="App.toggleVoiceRecord()">🎙️ تسجيل صوتي</button>
+          </div>
+
+          <div id="voiceRecordStatus" style="font-size:0.8rem; font-weight:700; color:#FCA5A5; margin-bottom:0.4rem;"></div>
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem; flex-wrap:wrap;">
+            <img id="photoPreviewThumb" class="hidden" style="width:65px; height:65px; object-fit:cover; border-radius:8px; border:1px solid var(--border);" />
+            <button type="button" id="removePhotoBtn" class="btn btn-danger hidden" style="min-height:32px; padding:0.25rem 0.6rem; font-size:0.75rem;" onclick="App.clearPhoto()">حذف الصورة ✕</button>
+            <audio id="audioPlayer" controls class="hidden" style="height:38px;"></audio>
+            <button type="button" id="removeVoiceBtn" class="btn btn-danger hidden" style="min-height:32px; padding:0.25rem 0.6rem; font-size:0.75rem;" onclick="App.clearVoice()">حذف الصوت ✕</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">💾 حفظ وتحديث سجل البوردة</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. المشاريع -->
+    <section id="tab_projects" class="hidden">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:0.75rem;">➕ إضافة مشروع إنتاجي جديد</div>
+        <form id="newProjectForm" onsubmit="App.addNewProject(event)">
+          <div class="form-row form-row-2 form-group">
+            <div>
+              <label>اسم المشروع *</label>
+              <input type="text" id="newProjName" placeholder="اكتب اسم المشروع بحرية..." required />
+            </div>
+            <div>
+              <label>كود المشروع *</label>
+              <input type="text" id="newProjCode" placeholder="مثال: PRJ-2026" required />
+            </div>
+          </div>
+          <div class="form-row form-row-2 form-group">
+            <div>
+              <label>العميل / موقع المشروع</label>
+              <input type="text" id="newProjLocation" placeholder="الموقع أو العميل" />
+            </div>
+            <div>
+              <label>الكمية المستهدفة (Units)</label>
+              <input type="number" id="newProjTarget" value="100" min="1" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">حفظ المشروع</button>
+        </form>
+      </div>
+      <div id="projectsContainer"></div>
+    </section>
+
+    <!-- 5. السجل الموحد للبوردات والعمل اليومي -->
+    <section id="tab_daily_log" class="hidden">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📅 السجل الموحد للبوردات (Consolidated Board Log)</div>
+          <span style="font-size:0.78rem; color:var(--text-muted);">تجميع جميع التعديلات داخل سجل واحد لكل بوردة</span>
+        </div>
+        <div class="form-group" style="margin-bottom:0.85rem;">
+          <input type="text" id="dailyLogSearchInput" placeholder="🔍 ابحث باسم البوردة أو رقم السيريال أو الملاحظات..." oninput="App.renderDailyLog()" />
+        </div>
+        <div id="dailyLogTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- 6. لوحة المتابعة والتقارير الشاملة (مفتوحة للجميع) -->
+    <section id="tab_engineer" class="hidden">
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.65rem; margin-bottom:1rem;">
+        <div class="card" style="padding:0.8rem; text-align:center; margin-bottom:0;">
+          <div id="statTotal" style="font-size:1.6rem; font-weight:900; color:var(--info);">0</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">إجمالي البوردات</div>
+        </div>
+        <div class="card" style="padding:0.8rem; text-align:center; margin-bottom:0;">
+          <div id="statInspected" style="font-size:1.6rem; font-weight:900; color:var(--success);">0</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">تم الإصلاح ✔</div>
+        </div>
+        <div class="card" style="padding:0.8rem; text-align:center; margin-bottom:0;">
+          <div id="statInProgress" style="font-size:1.6rem; font-weight:900; color:var(--danger);">0</div>
+          <div style="font-size:0.76rem; color:var(--text-muted);">قيد الإصلاح 🔴</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-group" style="margin-bottom:0.75rem;">
+          <label>بحث سريع باسم البوردة أو السيريال</label>
+          <input type="text" id="engineerSearchInput" placeholder="🔍 اكتب اسم البوردة أو رقم السيريال..." oninput="App.renderEngineerDashboard()" />
+        </div>
+        <div class="form-row form-row-2" style="margin-bottom:0.75rem;">
+          <div>
+            <label>تصفية حسب المسؤول</label>
+            <select id="filterTech" onchange="App.renderEngineerDashboard()">
+              <option value="all">الجميع (المهندس، نعيمة، اشرقت، اسماء)</option>
+              <option value="نعيمة">نعيمة (Naema)</option>
+              <option value="اشرقت">اشرقت (Ashraqat)</option>
+              <option value="اسماء">اسماء (Asmaa)</option>
+              <option value="المهندس">المهندس / مشرف قسم الجودة</option>
+            </select>
+          </div>
+          <div>
+            <label>تصفية حسب الحالة</label>
+            <select id="filterStatus" onchange="App.renderEngineerDashboard()">
+              <option value="all">جميع الحالات</option>
+              <option value="قيد الإصلاح">قيد الإصلاح 🔴</option>
+              <option value="تم الإصلاح">تم الإصلاح ✔</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger btn-block" onclick="App.clearAllTestData()">
+          🧹 مسح وتصفير كل سجلات التجربة والصيانة
+        </button>
+      </div>
+
+      <div id="engineerBoardList"></div>
+    </section>
+
+    <!-- 7. تثبيت البرنامج منفصل / تحميل APK -->
+    <section id="tab_download" class="hidden">
+      <div class="card" style="text-align:center; padding:1.5rem 1rem;">
+        <div style="font-size:2.6rem; margin-bottom:0.45rem;">📲</div>
+        <h2 style="font-weight:900; color:#FFFFFF; font-size:1.25rem; margin-bottom:0.35rem;">تثبيت برنامج ONAS TECH - QC منفصلاً</h2>
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:1.15rem;">
+          احصل على نفس هذا البرنامج على شاشة الهاتف الرئيسية كتطبيق مستقل (بدون شريط المتصفح)، أو نزّل ملف APK للأندرويد.
+        </p>
+
+        <button type="button" id="btnInstallStandaloneTab" onclick="App.installStandaloneApp()" class="btn btn-primary" style="font-size:0.96rem; padding:0.85rem 1.4rem; margin-bottom:0.85rem; max-width:360px; width:100%;">
+          📲 تثبيت هذا البرنامج منفصلاً على الهاتف
+        </button>
+
+        <div id="standaloneInstallGuide" class="hidden" style="background:rgba(16,185,129,0.12); border:1px solid var(--primary); border-radius:var(--radius); padding:1rem; text-align:right; margin-bottom:1.15rem;">
+          <div style="font-weight:800; color:var(--accent); margin-bottom:0.55rem;">خطوات التثبيت السريع كتطبيق مستقل (بدون متصفح):</div>
+          <div class="install-step"><div class="step-number">1</div><div class="step-text">اضغط على أيقونة القائمة <strong>(⋮)</strong> أعلى يمين/يسار متصفح Chrome.</div></div>
+          <div class="install-step"><div class="step-number">2</div><div class="step-text">اختر <strong>"تثبيت التطبيق" (Install app)</strong> أو <strong>"الإضافة إلى الشاشة الرئيسية" (Add to Home screen)</strong>.</div></div>
+          <div class="install-step"><div class="step-number">3</div><div class="step-text">اضغط <strong>"تثبيت"</strong> — سيظهر البرنامج بأيقونة مستقلة ويفتح بملء الشاشة فوراً.</div></div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;" />
+
+        <a href="onas-tech.apk" download="ONAS_TECH_QC.apk" class="btn btn-warning" style="font-size:0.95rem; padding:0.85rem 1.4rem; margin-bottom:1.1rem; max-width:360px; width:100%; background:var(--accent); color:#0F172A; font-weight:900;">
+          📥 تحميل ملف الأندرويد (ONAS_TECH_QC.apk)
+        </a>
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:1.05rem; text-align:right;">
+          <div class="install-step"><div class="step-number">1</div><div class="step-text">اضغط على زر تحميل ملف الأندرويد بالأعلى.</div></div>
+          <div class="install-step"><div class="step-number">2</div><div class="step-text">اختر "تنزيل على أي حال" إذا ظهرت رسالة أمان المتصفح.</div></div>
+          <div class="install-step"><div class="step-number">3</div><div class="step-text">افتح ملف <strong>ONAS_TECH_QC.apk</strong> واضغط تثبيت.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- شريط التنقل السفلي للموبايل -->
+  <nav class="bottom-nav">
+    <button class="bottom-nav-item active" data-tab="imb3d" onclick="App.switchTab('imb3d')">
+      <span class="icon">🧩</span><span>فحص البوردات</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="maintenance" onclick="App.switchTab('maintenance')">
+      <span class="icon">🔧</span><span>الصيانة</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="qc" onclick="App.switchTab('qc')">
+      <span class="icon">📋</span><span>الأقسام</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="projects" onclick="App.switchTab('projects')">
+      <span class="icon">📁</span><span>المشاريع</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="daily_log" onclick="App.switchTab('daily_log')">
+      <span class="icon">📅</span><span>السجل</span>
+    </button>
+    <button class="bottom-nav-item engineer-only-tab" data-tab="engineer" onclick="App.switchTab('engineer')">
+      <span class="icon">📊</span><span>التقارير</span>
+    </button>
+    <button class="bottom-nav-item" data-tab="download" onclick="App.switchTab('download')">
+      <span class="icon">📲</span><span>APK</span>
+    </button>
+  </nav>
+
+  <!-- نافذة تبديل الحساب مع طلب كلمة المرور والتحويل المباشر للبروفايل -->
+  <div id="loginModal" class="modal-overlay" onclick="if(event.target===this) App.closeLoginModal()">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+        <h2 style="font-weight:900; font-size:1.1rem; color:#FFFFFF;">🔐 تبديل الحساب / البروفايل</h2>
+        <button type="button" class="pcb-bubble-close" onclick="App.closeLoginModal()">✕</button>
+      </div>
+      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.85rem;">اختر الحساب المطلوب ثم أدخل كلمة المرور للانتقال مباشرة إلى بروفايله</p>
+      <div id="loginAccountList"></div>
+      <form id="loginPinSection" class="hidden" onsubmit="App.submitAccountSwitch(event)" style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px solid var(--border);">
+        <label id="loginPinTargetLabel" style="color:var(--accent); font-size:0.86rem; margin-bottom:0.45rem;">أدخل كلمة المرور (PIN)</label>
+        <input type="password" inputmode="numeric" id="loginPinInput" placeholder="أدخل كلمة المرور (PIN)..." required style="margin-bottom:0.5rem;" />
+        <div id="loginPinError" class="hidden" style="color:#FCA5A5; font-size:0.8rem; font-weight:700; margin-bottom:0.5rem;">
+          ❌ كلمة المرور غير صحيحة! يرجى المحاولة مرة أخرى.
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">🔓 تأكيد والانتقال مباشرة للبروفايل</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

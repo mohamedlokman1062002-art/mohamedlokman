@@ -1,0 +1,141 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An electronic board product manufactured by Onestech",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product code / model name" },
+        "steps": { "type": "array", "description": "QC process checklist steps" },
+        "stages": { "type": "array", "description": "QC process checklist steps (stages)" },
+        "order": { "type": "number", "description": "Display order index" },
+        "orderIndex": { "type": "number", "description": "Display order index legacy" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via serverTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp via serverTimestamp" }
+      },
+      "required": ["name"]
+
+    },
+    "BoardRecord": {
+      "title": "BoardRecord",
+      "description": "Quality control and rework tracking record for a specific electronic board",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "ID of the product" },
+        "productName": { "type": "string", "description": "Name of the product" },
+        "boardSerial": { "type": "string", "description": "Board serial number or batch identifier" },
+        "projectId": { "type": "string", "description": "Shared project ID" },
+        "projectName": { "type": "string", "description": "Shared project name" },
+        "inspectionStatus": { "type": "string", "description": "Inspection status: جاري الفحص or تم الفحص" },
+        "entryTime": { "type": "string", "format": "date-time", "description": "Board entry date/time" },
+        "modifiedTime": { "type": "string", "format": "date-time", "description": "Board modified date/time" },
+        "exitTime": { "type": "string", "format": "date-time", "description": "Board exit date/time" },
+        "checklist": { "type": "array", "description": "Checklist items with status, notes, and isModifiedConfirmed" },
+        "tags": { "type": "array", "description": "Quick select issue tags" },
+        "generalNotes": { "type": "string", "description": "General observations and notes" },
+        "photos": { "type": "array", "description": "Base64 or image URLs" },
+        "voiceNotes": { "type": "array", "description": "Base64 or audio URLs" },
+        "isCompleted": { "type": "boolean", "description": "True if all processes completed" },
+        "technicianName": { "type": "string", "description": "Name of technician logging the record" },
+        "technicianId": { "type": "string", "description": "Technician ID or code" },
+        "userId": { "type": "string", "description": "Firebase Auth user UID" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["productId", "productName", "technicianName", "userId"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Shared project coordinating quality control across boards and departments",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Project name" },
+        "code": { "type": "string", "description": "Project code identifier" },
+        "description": { "type": "string", "description": "Detailed project description" },
+        "clientOrLocation": { "type": "string", "description": "Client or branch location" },
+        "status": { "type": "string", "description": "Status (نشط or مكتمل)" },
+        "targetUnits": { "type": "number", "description": "Target board count" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["name"]
+    },
+    "DailyWorkLog": {
+      "title": "DailyWorkLog",
+      "description": "Interactive daily log documenting all QC activities and board lifecycle events",
+      "type": "object",
+      "properties": {
+        "actionType": { "type": "string", "description": "Type of event/action" },
+        "boardSerial": { "type": "string", "description": "Board serial number" },
+        "productName": { "type": "string", "description": "Product model" },
+        "projectName": { "type": "string", "description": "Project name" },
+        "technicianName": { "type": "string", "description": "Technician who performed action" },
+        "details": { "type": "string", "description": "Event details and notes" },
+        "stageName": { "type": "string", "description": "Stage name (SMT, Through-Hole, Function)" },
+        "dateKey": { "type": "string", "description": "Date formatted yyyy-MM-dd" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Timestamp of action" }
+      },
+      "required": ["actionType"]
+    },
+    "ShippedProduct": {
+      "title": "ShippedProduct",
+      "description": "A record of electronic boards shipped to a client project",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "ID of product" },
+        "productName": { "type": "string", "description": "Name of product" },
+        "quantity": { "type": "number", "description": "Units shipped" },
+        "projectName": { "type": "string", "description": "Project or client destination" },
+        "shippedDate": { "type": "string", "format": "date-time", "description": "Date shipped" },
+        "dayOfWeek": { "type": "string", "description": "Day of the week in Arabic" },
+        "technicianName": { "type": "string", "description": "Technician or engineer who logged" },
+        "userId": { "type": "string", "description": "Firebase Auth user UID" },
+        "notes": { "type": "string", "description": "Notes about the shipment" },
+        "photo": { "type": "string", "description": "Optional shipment photo" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["productName", "quantity", "projectName", "technicianName", "userId"]
+    },
+    "Technician": {
+      "title": "Technician",
+      "description": "Technician or QC engineer profile info",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Technician name" },
+        "role": { "type": "string", "description": "qc_engineer or technician" },
+        "pin": { "type": "string", "description": "Quick login PIN" },
+        "active": { "type": "boolean", "description": "Active status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["name", "role", "active"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "List of electronic board products produced by Onestech"
+    },
+    "/board_records/{recordId}": {
+      "schema": { "$ref": "#/entities/BoardRecord" },
+      "description": "Production and quality records for individual boards"
+    },
+    "/shipped_products/{shippedId}": {
+      "schema": { "$ref": "#/entities/ShippedProduct" },
+      "description": "Log of products dispatched/shipped to projects"
+    },
+    "/technicians/{technicianId}": {
+      "schema": { "$ref": "#/entities/Technician" },
+      "description": "Technician accounts managed by the QC engineer"
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Shared projects coordinating QC work across boards and departments"
+    },
+    "/daily_work_logs/{logId}": {
+      "schema": { "$ref": "#/entities/DailyWorkLog" },
+      "description": "Comprehensive daily work activity log for all boards and departments"
+    }
+  }
+}

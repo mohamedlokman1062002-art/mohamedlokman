@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="عارض البوردة ثلاثي الأبعاد المستقل - الوجه والخلف 12 قناة وESP32" />
+  <title>PCB 3D Inspector</title>
+  <link rel="manifest" href="/pcb-3d/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pcb-3d/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/pcb-3d/icons/icon-192.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1220;
+      color: #f8fafc;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(90deg, #0b1220 0%, #0c4a6e 55%, #075985 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+      z-index: 30;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .brand-name {
+      font-size: 14px;
+      font-weight: 900;
+      color: #f8fafc;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .install-btn {
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    }
+    @media (display-mode: standalone) {
+      #btnInstallPwa { display: none !important; }
+    }
+
+    .pcb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      z-index: 25;
+    }
+    .preset-row, .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 30px;
+    }
+    .chip-btn.active {
+      background: #0369a1;
+      color: #fef08a;
+      border-color: #38bdf8;
+    }
+    .chip-btn:active { transform: scale(0.96); }
+    .control-row input[type="range"] {
+      width: 68px;
+      accent-color: #38bdf8;
+    }
+
+    .channel-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      background: rgba(11, 18, 32, 0.94);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+      overflow-x: auto;
+      scrollbar-width: none;
+      z-index: 20;
+    }
+    .channel-strip::-webkit-scrollbar { display: none; }
+    .ch-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #7dd3fc;
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+    .ch-pill {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ch-pill.active {
+      background: #0284c7;
+      color: #fef08a;
+      border-color: #facc15;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 240px;
+      overflow: hidden;
+    }
+    #pcbCanvasHost {
+      width: 100%;
+      height: 100%;
+    }
+    .hint-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+      font-size: 10.5px;
+      color: #94a3b8;
+      z-index: 10;
+    }
+    .hint-pill {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Floating Glassmorphic Bubble */
+    .pcb-bubble {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      width: min(325px, calc(100vw - 24px));
+      max-height: 78%;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.48);
+      border-radius: 14px;
+      padding: 12px;
+      color: #f8fafc;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      display: none;
+    }
+    .pcb-bubble-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .pcb-bubble-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .pcb-bubble-sub { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
+    .pcb-bubble-close {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pcb-bubble-section-label { font-size: 11px; font-weight: 700; color: #cbd5e1; margin: 6px 0; }
+    .pcb-btn-mode {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(12, 74, 110, 0.55);
+      color: #f8fafc;
+    }
+
+    /* Component Inventory Drawer */
+    .pcb-inv-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(335px, 88vw);
+      background: rgba(11, 18, 32, 0.96);
+      backdrop-filter: blur(14px);
+      border-left: 1px solid rgba(56, 189, 248, 0.42);
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      padding: 10px;
+      box-shadow: -12px 0 32px rgba(0, 0, 0, 0.6);
+    }
+    .pcb-inv-drawer.open { display: flex; }
+    .pcb-inv-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .pcb-inv-search {
+      width: 100%;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      margin-bottom: 7px;
+      outline: none;
+    }
+    .pcb-inv-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .pcb-inv-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pcb-inv-item {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 9px;
+      padding: 7px 9px;
+      cursor: pointer;
+      text-align: right;
+    }
+    .pcb-inv-item:hover {
+      border-color: #38bdf8;
+      background: rgba(12, 74, 110, 0.55);
+    }
+    .pcb-inv-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .pcb-inv-badge {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pcb-inv-badge.bot { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+    .pcb-inv-badge.top { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+    .pcb-inv-role {
+      font-size: 10.5px;
+      color: #cbd5e1;
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <img src="/pcb-3d/icons/icon-192.png" alt="PCB 3D Inspector" class="brand-icon" />
+        <div>
+          <div class="brand-name" dir="ltr">PCB 3D Inspector</div>
+          <div class="brand-sub">الوجه والخلف 12CH (UI/DI/NTC) • ESP32-WROOM</div>
+        </div>
+      </div>
+      <button type="button" id="btnInstallPwa" class="install-btn" onclick="installPwa()">
+        📲 تثبيت التطبيق منفصل
+      </button>
+    </header>
+
+    <div class="pcb-toolbar">
+      <div class="preset-row">
+        <button type="button" class="chip-btn active" onclick="selectPreset(this,'all')">🌐 الكل</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'front')">🟢 الوجه (Front)</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'bottom')">🔄 الخلف 12CH (Back)</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'esp')">📡 ESP32</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'ao')">🟢 AO</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'relays')">🟥 Relays</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'ui')">🔵 UI</button>
+        <button type="button" class="chip-btn" onclick="selectPreset(this,'power')">⚡ Power</button>
+      </div>
+      <div class="control-row">
+        <button type="button" id="btnResetView" class="chip-btn" onclick="resetCameraView()">🎯 إعادة العرض</button>
+        <button type="button" id="btnFlipSide" class="chip-btn" onclick="toggleFlipSide()">🔄 قلب (الوجه/الخلف)</button>
+        <button type="button" id="btnXRay" class="chip-btn" onclick="toggleXRay()">⚡ X-Ray</button>
+        <button type="button" id="btnInvDrawer" class="chip-btn" onclick="toggleInventory()">📋 قائمة المكونات</button>
+        <button type="button" id="btnTopPhoto" class="chip-btn" onclick="togglePhotoOverlay('top')">📷 صورة الوجه</button>
+        <button type="button" id="btnBotPhoto" class="chip-btn" onclick="togglePhotoOverlay('bottom')">📷 صورة الخلف</button>
+        <input id="opacityRange" type="range" min="0.2" max="1" step="0.05" value="0.82" oninput="updateOpacity(this.value)" title="شفافية الصورة" />
+      </div>
+    </div>
+
+    <div class="channel-strip">
+      <span class="ch-label">قنوات الخلف (UI / DI / NTC):</span>
+      <div id="channelStripBtns" style="display:flex; gap:4px;"></div>
+    </div>
+
+    <div class="canvas-wrap">
+      <div id="pcbCanvasHost"></div>
+      <div id="pcbBubble" class="pcb-bubble"></div>
+      <div id="pcbInvDrawer" class="pcb-inv-drawer">
+        <div class="pcb-inv-head">
+          <span>📋 مكونات الوجه والخلف (Back 12CH &amp; Front)</span>
+          <button type="button" class="pcb-bubble-close" onclick="toggleInventory(false)">✕</button>
+        </div>
+        <input id="invSearch" class="pcb-inv-search" type="text" placeholder="🔍 ابحث (UI01, 1001, 2001, 4701, ESP32, C49, R45)..." oninput="renderInventoryList()" />
+        <div class="pcb-inv-tabs">
+          <button type="button" class="chip-btn active" onclick="setInvFilter(this,'bottom')">🔄 الخلف (12CH)</button>
+          <button type="button" class="chip-btn" onclick="setInvFilter(this,'top')">🟢 الوجه (Front)</button>
+          <button type="button" class="chip-btn" onclick="setInvFilter(this,'')">🌐 الكل</button>
+        </div>
+        <div id="pcbInvList" class="pcb-inv-list"></div>
+      </div>
+      <div class="hint-bar">
+        <span class="hint-pill">👆 اسحب للدوران 360° بحرية • اسحب بإصبعين للتحريك والزوم • اضغط على أي مكون للتفاصيل</span>
+        <span class="hint-pill" dir="ltr">PCB 3D Inspector</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/pcb-3d/js/three.min.js"></script>
+  <script src="/pcb-3d/js/OrbitControls.js"></script>
+  <script src="/pcb-3d/js/pcb3d.js"></script>
+  <script>
+    let engine = null;
+    let showTop = false;
+    let showBot = false;
+    let currentOpacity = 0.82;
+    let xRayOn = false;
+    let invFilter = 'bottom';
+    let deferredInstallPrompt = null;
+
+    function buildChannelStrip() {
+      const strip = document.getElementById('channelStripBtns');
+      if (!strip) return;
+      strip.innerHTML = '';
+      for (let ch = 1; ch <= 12; ch++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ch-pill';
+        btn.textContent = 'CH' + ch;
+        btn.onclick = () => {
+          strip.querySelectorAll('.ch-pill').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          if (engine) engine.focusComponentById('BACK_CH' + ch + '_QA');
+        };
+        strip.appendChild(btn);
+      }
+    }
+
+    function initApp() {
+      buildChannelStrip();
+      engine = window.Imb3dEngine.create({
+        container: 'pcbCanvasHost',
+        tooltipEl: 'pcbBubble',
+        topImgUrl: '/pcb-3d/assets/imb_top.jpg',
+        bottomImgUrl: '/pcb-3d/assets/imb_bottom.jpg',
+        mode: 'viewer',
+        defects: []
+      });
+      renderInventoryList();
+    }
+
+    function resetCameraView() {
+      if (engine && engine.resetView) engine.resetView();
+      document.querySelectorAll('.preset-row .chip-btn').forEach((el, idx) => el.classList.toggle('active', idx === 0));
+      const flipBtn = document.getElementById('btnFlipSide');
+      if (flipBtn) {
+        flipBtn.classList.remove('active');
+        flipBtn.textContent = '🔄 قلب (الوجه/الخلف)';
+      }
+    }
+
+    function selectPreset(btn, preset) {
+      document.querySelectorAll('.preset-row .chip-btn').forEach((el) => el.classList.remove('active'));
+      btn.classList.add('active');
+      if (engine) engine.focusView(preset);
+    }
+
+    function toggleFlipSide() {
+      if (!engine || !engine.flipSide) return;
+      const side = engine.flipSide();
+      const btn = document.getElementById('btnFlipSide');
+      if (btn) {
+        btn.classList.toggle('active', side === 'bottom');
+        btn.textContent = side === 'bottom' ? '🟢 العودة للوجه (Front)' : '🔄 قلب للخلف (Back)';
+      }
+    }
+
+    function toggleXRay() {
+      if (!engine || !engine.setXRay) return;
+      xRayOn = !xRayOn;
+      engine.setXRay(xRayOn);
+      document.getElementById('btnXRay').classList.toggle('active', xRayOn);
+    }
+
+    function toggleInventory(force) {
+      const dr = document.getElementById('pcbInvDrawer');
+      if (!dr) return;
+      const open = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+      dr.classList.toggle('open', open);
+      document.getElementById('btnInvDrawer').classList.toggle('active', open);
+      if (open) renderInventoryList();
+    }
+
+    function setInvFilter(btn, side) {
+      btn.parentElement.querySelectorAll('.chip-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      invFilter = side;
+      renderInventoryList();
+    }
+
+    function renderInventoryList() {
+      const host = document.getElementById('pcbInvList');
+      if (!host || !engine || !engine.getComponentsInventory) return;
+      const q = (document.getElementById('invSearch')?.value || '').trim().toLowerCase();
+      const items = engine.getComponentsInventory(invFilter || undefined).filter((item) => {
+        if (!q) return true;
+        return (item.name || '').toLowerCase().includes(q) ||
+          (item.code || '').toLowerCase().includes(q) ||
+          (item.section || '').toLowerCase().includes(q) ||
+          (item.roleSummary || '').toLowerCase().includes(q);
+      });
+      host.innerHTML = '';
+      if (items.length === 0) {
+        host.innerHTML = '<div style="font-size:11px; color:#94a3b8; text-align:center; padding:12px;">لا توجد مكونات مطابقة</div>';
+        return;
+      }
+      items.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'pcb-inv-item';
+        div.onclick = () => {
+          engine.focusComponentById(item.id);
+          toggleInventory(false);
+        };
+        div.innerHTML = `
+          <div class="pcb-inv-item-top">
+            <span>${item.name}</span>
+            <span class="pcb-inv-badge ${item.side === 'bottom' ? 'bot' : 'top'}" dir="ltr">${item.code}</span>
+          </div>
+          ${item.partType ? `<div style="font-size:10px; color:#facc15; margin-top:2px;" dir="ltr">${item.partType}</div>` : ''}
+          ${item.roleSummary ? `<div class="pcb-inv-role">${item.roleSummary}</div>` : ''}
+        `;
+        host.appendChild(div);
+      });
+    }
+
+    function togglePhotoOverlay(side) {
+      if (!engine) return;
+      if (side === 'top') {
+        showTop = !showTop;
+        document.getElementById('btnTopPhoto').classList.toggle('active', showTop);
+        engine.setOverlay('top', showTop, currentOpacity);
+        if (showTop) engine.focusView('front');
+      } else {
+        showBot = !showBot;
+        document.getElementById('btnBotPhoto').classList.toggle('active', showBot);
+        engine.setOverlay('bottom', showBot, currentOpacity);
+        if (showBot) engine.focusView('bottom');
+      }
+    }
+
+    function updateOpacity(val) {
+      currentOpacity = parseFloat(val);
+      if (!engine) return;
+      if (showTop) engine.setOverlay('top', true, currentOpacity);
+      if (showBot) engine.setOverlay('bottom', true, currentOpacity);
+    }
+
+    function installPwa() {
+      if (deferredInstallPrompt) {
+        const evt = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        evt.prompt();
+        evt.userChoice.then((choice) => {
+          if (choice && choice.outcome === 'accepted') {
+            document.getElementById('btnInstallPwa').style.display = 'none';
+          }
+        }).catch(() => {});
+        return;
+      }
+      alert('لتثبيت تطبيق PCB 3D Inspector منفصلاً: اضغط على قائمة Chrome (⋮) ثم اختر "تثبيت التطبيق" (Install app).');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.textContent = '📲 تثبيت PCB 3D الآن';
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/pcb-3d/sw.js', { scope: '/pcb-3d/' }).catch(() => {});
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "id": "/pcb-3d/",
+  "name": "PCB 3D Inspector",
+  "short_name": "PCB 3D",
+  "description": "Standalone Interactive 3D PCB Viewer (Front, Back 12CH UI/DI/NTC, and ESP32-WROOM)",
+  "start_url": "/pcb-3d/index.html",
+  "scope": "/pcb-3d/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#0284c7",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/pcb-3d/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pcb-3d/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

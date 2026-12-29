@@ -1,0 +1,132 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidProduct(data) {
+      return (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 200)) &&
+             (!('order' in data) || data.order is number) &&
+             (!('orderIndex' in data) || data.orderIndex is number) &&
+             (!('steps' in data) || data.steps is list) &&
+             (!('stages' in data) || data.stages is list) &&
+             (!('createdAt' in data) || data.createdAt == null || (data.createdAt is timestamp && data.createdAt <= request.time) || data.createdAt is number || data.createdAt is string) &&
+             (!('updatedAt' in data) || data.updatedAt == null || (data.updatedAt is timestamp && data.updatedAt <= request.time) || data.updatedAt is number || data.updatedAt is string);
+    }
+
+    function isValidBoardRecord(data) {
+      return (!('productId' in data) || data.productId is string) &&
+             (!('productName' in data) || data.productName is string) &&
+             (!('technicianName' in data) || data.technicianName is string) &&
+             (!('userId' in data) || data.userId is string) &&
+             (!('boardSerial' in data) || data.boardSerial is string) &&
+             (!('projectId' in data) || data.projectId is string) &&
+             (!('projectName' in data) || data.projectName is string) &&
+             (!('inspectionStatus' in data) || data.inspectionStatus is string) &&
+             (!('entryTime' in data) || data.entryTime is timestamp || data.entryTime is number || data.entryTime is string) &&
+             (!('modifiedTime' in data) || (data.modifiedTime is timestamp && data.modifiedTime <= request.time) || data.modifiedTime is number || data.modifiedTime is string) &&
+             (!('exitTime' in data) || data.exitTime is timestamp || data.exitTime is number || data.exitTime is string) &&
+             (!('checklist' in data) || data.checklist is list) &&
+             (!('tags' in data) || data.tags is list) &&
+             (!('generalNotes' in data) || data.generalNotes is string) &&
+             (!('photos' in data) || data.photos is list) &&
+             (!('voiceNotes' in data) || data.voiceNotes is list) &&
+             (!('isCompleted' in data) || data.isCompleted is bool) &&
+             (!('technicianId' in data) || data.technicianId is string) &&
+             (!('createdAt' in data) || data.createdAt == null || (data.createdAt is timestamp && data.createdAt <= request.time) || data.createdAt is number || data.createdAt is string) &&
+             (!('updatedAt' in data) || data.updatedAt == null || (data.updatedAt is timestamp && data.updatedAt <= request.time) || data.updatedAt is number || data.updatedAt is string);
+    }
+
+    function isValidShippedProduct(data) {
+      return (!('productName' in data) || data.productName is string) &&
+             (!('quantity' in data) || (data.quantity is number && data.quantity > 0)) &&
+             (!('projectName' in data) || data.projectName is string) &&
+             (!('technicianName' in data) || data.technicianName is string) &&
+             (!('userId' in data) || data.userId is string) &&
+             (!('productId' in data) || data.productId is string) &&
+             (!('shippedDate' in data) || data.shippedDate is timestamp || data.shippedDate is number || data.shippedDate is string) &&
+             (!('dayOfWeek' in data) || data.dayOfWeek is string) &&
+             (!('notes' in data) || data.notes is string) &&
+             (!('photo' in data) || data.photo is string) &&
+             (!('createdAt' in data) || data.createdAt == null || (data.createdAt is timestamp && data.createdAt <= request.time) || data.createdAt is number || data.createdAt is string) &&
+             (!('updatedAt' in data) || data.updatedAt == null || (data.updatedAt is timestamp && data.updatedAt <= request.time) || data.updatedAt is number || data.updatedAt is string);
+    }
+
+    function isValidTechnician(data) {
+      return (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 100)) &&
+             (!('role' in data) || data.role is string) &&
+             (!('active' in data) || data.active is bool) &&
+             (!('pin' in data) || data.pin is string) &&
+             (!('createdAt' in data) || data.createdAt == null || (data.createdAt is timestamp && data.createdAt <= request.time) || data.createdAt is number || data.createdAt is string) &&
+             (!('updatedAt' in data) || data.updatedAt == null || (data.updatedAt is timestamp && data.updatedAt <= request.time) || data.updatedAt is number || data.updatedAt is string);
+    }
+
+    function isValidProject(data) {
+      return (!('name' in data) || (data.name is string && data.name.size() > 0 && data.name.size() <= 200)) &&
+             (!('code' in data) || data.code is string) &&
+             (!('description' in data) || data.description is string) &&
+             (!('clientOrLocation' in data) || data.clientOrLocation is string) &&
+             (!('status' in data) || data.status is string) &&
+             (!('targetUnits' in data) || data.targetUnits is number) &&
+             (!('createdAt' in data) || data.createdAt == null || (data.createdAt is timestamp && data.createdAt <= request.time) || data.createdAt is number || data.createdAt is string) &&
+             (!('updatedAt' in data) || data.updatedAt == null || (data.updatedAt is timestamp && data.updatedAt <= request.time) || data.updatedAt is number || data.updatedAt is string);
+    }
+
+    function isValidDailyWorkLog(data) {
+      return (!('actionType' in data) || (data.actionType is string && data.actionType.size() > 0)) &&
+             (!('boardSerial' in data) || data.boardSerial is string) &&
+             (!('productName' in data) || data.productName is string) &&
+             (!('projectName' in data) || data.projectName is string) &&
+             (!('technicianName' in data) || data.technicianName is string) &&
+             (!('details' in data) || data.details is string) &&
+             (!('stageName' in data) || data.stageName is string) &&
+             (!('dateKey' in data) || data.dateKey is string) &&
+             (!('timestamp' in data) || (data.timestamp is timestamp && data.timestamp <= request.time) || data.timestamp is number || data.timestamp is string) &&
+             (!('serverCreatedAt' in data) || (data.serverCreatedAt is timestamp && data.serverCreatedAt <= request.time) || data.serverCreatedAt is number || data.serverCreatedAt is string);
+    }
+
+    match /products/{productId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidProduct(request.resource.data);
+      allow update: if isAuthenticated() && isValidProduct(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /board_records/{recordId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidBoardRecord(request.resource.data) && request.resource.data.userId == request.auth.uid;
+      allow update: if isAuthenticated() && isValidBoardRecord(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /shipped_products/{shippedId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidShippedProduct(request.resource.data) && request.resource.data.userId == request.auth.uid;
+      allow update: if isAuthenticated() && isValidShippedProduct(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /technicians/{technicianId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidTechnician(request.resource.data);
+      allow update: if isAuthenticated() && isValidTechnician(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /projects/{projectId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidProject(request.resource.data);
+      allow update: if isAuthenticated() && isValidProject(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+
+    match /daily_work_logs/{logId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidDailyWorkLog(request.resource.data);
+      allow update: if isAuthenticated() && isValidDailyWorkLog(request.resource.data);
+      allow delete: if isAuthenticated();
+    }
+  }
+}

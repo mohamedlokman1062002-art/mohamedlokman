@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <title>صفحة فحص البوردات — 3D | ONAS TECH</title>
+  <style>
+    :root {
+      --bg: #070D19;
+      --surface: #0F172A;
+      --surface-2: #1E293B;
+      --surface-3: #273549;
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --cyan: #38BDF8;
+      --amber: #F59E0B;
+      --red: #EF4444;
+      --blue: #3B82F6;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #0F233D 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 2.5rem;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(7, 13, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #059669, #0284C7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #F8FAFC;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .header-status-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      color: #E2E8F0;
+    }
+
+    .sync-pill.synced {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+    }
+
+    .sync-pill.saving {
+      border-color: rgba(245, 158, 11, 0.6);
+      background: rgba(245, 158, 11, 0.16);
+      color: #FDE68A;
+    }
+
+    .sync-pill.offline {
+      border-color: rgba(239, 68, 68, 0.6);
+      background: rgba(239, 68, 68, 0.16);
+      color: #FCA5A5;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .main-container {
+      max-width: 1320px;
+      margin: 1rem auto 0;
+      padding: 0 0.9rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1.45fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #CBD5E1;
+    }
+
+    .input-ctrl {
+      width: 100%;
+      min-height: 42px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: var(--surface-2);
+      color: #F8FAFC;
+      font-size: 0.88rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .input-ctrl:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+
+    .serial-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 42px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 0.32rem 0.65rem;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+
+    .btn-cyan {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #BAE6FD;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #FFFFFF;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #1D4ED8, #2563EB);
+      color: #FFFFFF;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #B45309, #D97706);
+      color: #FFFFFF;
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #B91C1C, #DC2626);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--surface-2);
+      border-color: rgba(148, 163, 184, 0.32);
+      color: #E2E8F0;
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .chip {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #CBD5E1;
+      border-radius: 999px;
+      padding: 0.28rem 0.68rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip.active, .chip:hover {
+      border-color: var(--cyan);
+      color: #FFFFFF;
+      background: rgba(14, 165, 233, 0.22);
+    }
+
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: radial-gradient(circle at center, #0F2744 0%, #060B16 100%);
+      touch-action: none;
+    }
+
+    @media (min-width: 768px) {
+      .viewport-wrap {
+        height: 510px;
+      }
+    }
+
+    #pcbCanvasHost {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .viewport-overlay-top {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .viewport-overlay-top > * {
+      pointer-events: auto;
+    }
+
+    .hud-pill {
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #E2E8F0;
+      border-radius: 999px;
+      padding: 0.3rem 0.68rem;
+      font-size: 0.73rem;
+      font-weight: 800;
+    }
+
+    .viewport-tools {
+      display: flex;
+      gap: 0.32rem;
+      flex-wrap: wrap;
+    }
+
+    .viewport-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .confirmation-badge {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #A7F3D0;
+      font-size: 0.84rem;
+      font-weight: 800;
+      animation: fadePop 0.25s ease;
+    }
+
+    .confirmation-badge.visible {
+      display: flex;
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Visible Maintenance List Panel */
+    .maint-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 0.55rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #F8FAFC;
+    }
+
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .maint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-left: 2px;
+    }
+
+    .maint-item {
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      border-right: 4px solid var(--red);
+      border-radius: 12px;
+      padding: 0.72rem 0.82rem;
+    }
+
+    .maint-item.repaired {
+      border-right-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .maint-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .maint-comp-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #F8FAFC;
+    }
+
+    .maint-status-badge {
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .maint-status-badge.open {
+      background: rgba(239, 68, 68, 0.2);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .maint-status-badge.done {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .maint-meta-line {
+      font-size: 0.76rem;
+      color: #CBD5E1;
+      margin-bottom: 0.22rem;
+    }
+
+    .maint-mode-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7DD3FC;
+      border-radius: 6px;
+      padding: 0.12rem 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-left: 0.3rem;
+    }
+
+    .maint-item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.45rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 0.71rem;
+      color: var(--muted);
+    }
+
+    /* ===================================================================== */
+    /* FLOATING MODAL CARD OVER SCREEN (ALWAYS VISIBLE ABOVE 3D SCENE)       */
+    /* ===================================================================== */
+    .floating-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .floating-modal-backdrop.open {
+      display: flex;
+    }
+
+    .floating-modal-card {
+      position: relative;
+      z-index: 10000;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0F172A;
+      border: 2px solid #38BDF8;
+      border-radius: 18px;
+      padding: 1rem 1.05rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(56, 189, 248, 0.25);
+      color: #F8FAFC;
+      animation: modalZoomIn 0.16s ease-out;
+    }
+
+    @keyframes modalZoomIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-comp-name {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+
+    .modal-comp-sub {
+      font-size: 0.76rem;
+      color: #7DD3FC;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .modal-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.9);
+      color: #F8FAFC;
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: #EF4444;
+    }
+
+    .modal-serial-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.78rem;
+    }
+
+    .modal-section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #BAE6FD;
+      margin-bottom: 0.4rem;
+    }
+
+    .mode-options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.38rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .mode-option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.54rem 0.72rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #1E293B;
+      color: #E2E8F0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mode-option-btn:hover {
+      border-color: var(--cyan);
+    }
+
+    .mode-option-btn.selected {
+      background: rgba(37, 99, 235, 0.35);
+      border-color: #60A5FA;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.65);
+    }
+
+    .submode-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .submode-pill {
+      padding: 0.34rem 0.62rem;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      color: #BAE6FD;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submode-pill.selected {
+      background: rgba(14, 165, 233, 0.32);
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }
+
+    .action-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.48rem;
+      margin-top: 0.35rem;
+    }
+
+    .action-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.65rem;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+
+    .action-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .action-btn-ic { background: linear-gradient(135deg, #6D28D9, #7C3AED); }
+    .action-btn-replace { background: linear-gradient(135deg, #B45309, #D97706); }
+    .action-btn-solder { background: linear-gradient(135deg, #0369A1, #0284C7); }
+    .action-btn-maint { background: linear-gradient(135deg, #B91C1C, #DC2626); }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">🛠️</div>
+        <div>
+          <div class="brand-title">صفحة فحص البوردات — 3D</div>
+          <div class="brand-sub">ONAS TECH • فحص تفاعلي 360° وتوجيه مباشر للصيانة</div>
+        </div>
+      </div>
+      <div class="header-status-row">
+        <span id="syncIndicator" class="sync-pill saving">🟡 جاري الاتصال بالخادم المشترك...</span>
+        <a href="/onas-qc/" class="back-link">🏠 المنظومة الكاملة</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Left / Main: 3D PCB Scene & Controls -->
+    <section class="card">
+      <div class="card-title-row">
+        <div class="card-title">🧩 مجسم البوردة التفاعلي (اضغط على أي روزيتة أو مكون)</div>
+        <span id="activeBoardBadge" class="hud-pill" dir="ltr">IMB-142 • #0001</span>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label class="field-label" for="boardSerialInput">1. سيريال / كود البوردة (مثال: 0001):</label>
+          <div class="serial-row">
+            <input id="boardSerialInput" class="input-ctrl" type="text" dir="ltr" value="0001" placeholder="أدخل السيريال مثل 0001" />
+            <button type="button" class="btn btn-cyan btn-sm" onclick="InspectionApp.setSerial('0001')">0001</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="boardModelSelect">2. موديل البوردة:</label>
+          <select id="boardModelSelect" class="input-ctrl">
+            <option value="IMB-142">IMB-142</option>
+            <option value="FCT">FCT (FCT-XXX v28ONAS)</option>
+            <option value="ODC-341">ODC-341</option>
+            <option value="IOTC-1041">IOTC-1041</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="inspectorNameInput">3. اسم الفاحص / الفني:</label>
+          <input id="inspectorNameInput" class="input-ctrl" type="text" value="فني الجودة" placeholder="اسم الفني..." />
+        </div>
+      </div>
+
+      <div class="quick-bar" aria-label="اختصار اختيار سريع">
+        <span style="font-size:0.74rem; color:#94A3B8; font-weight:800; align-self:center;">وصول سريع:</span>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('UI12')">🔵 روزيتا UI12</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('UI1')">🔵 روزيتا UI1</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('AO1')">🟢 أنالوج أوت AO1</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('K1')">⚡ ريليه K1</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('U22')">🧠 ESP32 (U22)</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('U1')">🎛️ آي سي LM324 (U1)</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('J1')">🔌 كونكتور FPC (J1)</button>
+        <button type="button" class="chip" onclick="InspectionApp.selectById('D1')">🔸 SMD (D1/R10)</button>
+      </div>
+
+      <div id="pcbViewportWrap" class="viewport-wrap">
+        <div class="viewport-overlay-top">
+          <div class="viewport-tools">
+            <button type="button" class="btn btn-outline btn-sm" onclick="InspectionApp.resetCamera()">🎯 إعادة ضبط</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="InspectionApp.focusTop()">⬆️ الوجه</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="InspectionApp.focusSide()">📐 زاوية جانبية</button>
+          </div>
+          <span class="hud-pill" id="partsCountHud">22 مكوناً تفاعلياً</span>
+        </div>
+
+        <div id="pcbCanvasHost"></div>
+
+        <div class="viewport-hint">
+          <span class="hud-pill">👆 اسحب للدوران 360° • اضغط على أي روزيتة أو IC أو ريليه</span>
+          <span class="hud-pill" dir="ltr">Three.js WebGL</span>
+        </div>
+      </div>
+
+      <div id="confirmationBadge" class="confirmation-badge" role="status" aria-live="polite">
+        <span id="confirmationBadgeText">✔ تم تسجيل الإجراء بنجاح</span>
+        <button type="button" class="btn btn-emerald btn-sm" onclick="document.getElementById('confirmationBadge').classList.remove('visible')">إخفاء</button>
+      </div>
+    </section>
+
+    <!-- Right / Bottom: Visible Maintenance ("الصيانة") Panel -->
+    <aside class="card">
+      <div class="card-title-row">
+        <div class="card-title">🔧 قائمة الصيانة (الصيانة) — السجل المباشر</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="InspectionApp.fetchSharedState(true)">🔄 تحديث</button>
+      </div>
+
+      <div class="maint-summary-grid">
+        <div class="stat-box">
+          <div id="statBoardTotal" class="stat-num">0</div>
+          <div class="stat-lbl">سجلات البوردة</div>
+        </div>
+        <div class="stat-box">
+          <div id="statBoardOpen" class="stat-num" style="color:#FCA5A5;">0</div>
+          <div class="stat-lbl">قيد الإصلاح</div>
+        </div>
+        <div class="stat-box">
+          <div id="statBoardDone" class="stat-num" style="color:#6EE7B7;">0</div>
+          <div class="stat-lbl">تم الإصلاح</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.4rem; margin-bottom:0.65rem;">
+        <button type="button" id="filterBoardOnlyBtn" class="chip active" onclick="InspectionApp.setMaintScope('board')">بوردة #0001 فقط</button>
+        <button type="button" id="filterAllBoardsBtn" class="chip" onclick="InspectionApp.setMaintScope('all')">كل البوردات المشتركة</button>
+      </div>
+
+      <div id="maintenanceList" class="maint-list">
+        <div style="text-align:center; padding:1.5rem; color:#94A3B8; font-size:0.84rem;">
+          اضغط على أي مكون أو روزيتة على المجسم ثلاثي الأبعاد لتسجيل عطل وإرساله للصيانة.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- VISIBLE FLOATING MODAL CARD (REAL DOM <div> AT z-index: 9999) -->
+  <div id="floatingComponentModal" class="floating-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalCompName">
+    <div id="floatingModalCard" class="floating-modal-card">
+      <div class="modal-header">
+        <div>
+          <div id="modalCompName" class="modal-comp-name">اسم المكون</div>
+          <div id="modalCompSub" class="modal-comp-sub" dir="ltr">REF • CATEGORY</div>
+        </div>
+        <button type="button" id="modalCloseBtn" class="modal-close-btn" aria-label="إغلاق" onclick="InspectionApp.closeModal()">×</button>
+      </div>
+
+      <div class="modal-serial-bar">
+        <span>سيريال البوردة النشط:</span>
+        <div style="display:flex; align-items:center; gap:0.4rem;">
+          <input id="modalSerialInput" class="input-ctrl" type="text" dir="ltr" style="min-height:32px; width:120px; padding:0.25rem 0.5rem; font-size:0.82rem;" />
+          <span id="modalBoardModelPill" class="maint-mode-pill" dir="ltr">IMB-142</span>
+        </div>
+      </div>
+
+      <div id="modalModeSection">
+        <div id="modalModeTitle" class="modal-section-title">1. اختر النوع / وضع التشغيل:</div>
+        <div id="modalModeList" class="mode-options-list"></div>
+      </div>
+
+      <div id="modalSubModeSection" class="hidden">
+        <div id="modalSubModeTitle" class="modal-section-title">2. خيارات التشخيص التفصيلية:</div>
+        <div id="modalSubModePills" class="submode-row"></div>
+      </div>
+
+      <div class="field-group" style="margin-bottom:0.6rem;">
+        <label class="field-label" for="modalNotesInput">ملاحظات الفحص (اختياري):</label>
+        <input id="modalNotesInput" class="input-ctrl" type="text" style="min-height:36px; font-size:0.8rem;" placeholder="أضف تفاصيل إضافية إن وجدت..." />
+      </div>
+
+      <div class="modal-section-title">إجراءات الصيانة السريعة (اضغط للتنفيذ والحفظ فوراً):</div>
+      <div class="action-buttons-grid">
+        <button type="button" class="action-btn action-btn-ic" onclick="InspectionApp.submitAction('تغيير آي سي')">
+          <span>🧠</span><span>تغيير آي سي</span>
+        </button>
+        <button type="button" class="action-btn action-btn-replace" onclick="InspectionApp.submitAction('استبدال مكون')">
+          <span>🔄</span><span>استبدال مكون</span>
+        </button>
+        <button type="button" class="action-btn action-btn-solder" onclick="InspectionApp.submitAction('إعادة لحام')">
+          <span>🔥</span><span>إعادة لحام</span>
+        </button>
+        <button type="button" class="action-btn action-btn-maint" onclick="InspectionApp.submitAction('إرسال للصيانة')">
+          <span>🔧</span><span>إرسال للصيانة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js & OrbitControls (bundled locally; fallback to CDN if unavailable) -->
+  <script src="/onas-qc/js/three.min.js" onerror="window.__threeLocalFailed=true"></script>
+  <script src="/onas-qc/js/OrbitControls.js" onerror="window.__orbitLocalFailed=true"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'onas_qc_sep_imb_boards';
+      const QUEUE_KEY = 'onas_qc_3d_standalone_queue';
+
+      function normalizeDigits(str) {
+        return String(str == null ? '' : str)
+          .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+          .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+      }
+
+      function nowStr() {
+        const d = new Date();
+        return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getSyncBaseUrl() {
+        if (window.location.hostname === 'onas-qc.local' || window.location.protocol === 'file:') {
+          return 'https://ais-dev-agwmx5r2g7acexvur4fjxa-611670178441.europe-west3.run.app';
+        }
+        return window.location.origin;
+      }
+
+      // Diagnostic menus strictly matched by component type
+      const TYPE_DIAGNOSTICS = {
+        universal_input: {
+          title: '1. اختر وضع القناة (Channel Mode):',
+          modes: [
+            {
+              id: 'Analog Input',
+              label: '📊 Analog Input (أنالوج إنبوت)',
+              subTitle: '2. خيارات Analog Input:',
+              subModes: ['جهد 0-10V (Voltage)', 'تيار 4-20mA (Current)', 'فحص الإشارة وتسجيل العطل']
+            },
+            {
+              id: 'Digital Input',
+              label: '🔌 Digital Input (ديجيتال إنبوت)',
+              subTitle: '2. خيارات Digital Input:',
+              subModes: ['اتصال جاف (Dry Contact)', 'فحص حالة المنطق 0/1', 'عطل قناة الدخل']
+            },
+            {
+              id: 'NTC',
+              label: '🌡️ NTC (حساس حرارة NTC)',
+              subTitle: '2. خيارات حساس NTC:',
+              subModes: ['حساس NTC 10K', 'قراءة الحرارة وعطل الحساس/التوصيل']
+            }
+          ]
+        },
+        analog_output: {
+          title: '1. اختر وضع Analog Output (أنالوج أوت بوت):',
+          modes: [
+            { id: 'AO Voltage Output Test (0-10V)', label: '📊 اختبار خرج الجهد 0-10V (AO Voltage Test)', subModes: ['0-10V سليم', 'عدم استقرار الجهد', 'لا يوجد خرج'] },
+            { id: 'AO Current Output Test (4-20mA)', label: '⚡ اختبار خرج التيار 4-20mA (AO Current Test)', subModes: ['4-20mA سليم', 'تيار منخفض / مفقود'] },
+            { id: 'Output Channel Fault', label: '⚠️ عطل قناة الخرج (Output Channel Fault)', subModes: ['تلف مضخم الخرج', 'قصر بالطرف'] }
+          ]
+        },
+        relay: {
+          title: '1. اختر وضع فحص الريليه (Relay Mode):',
+          modes: [
+            { id: 'Coil / Contact Test', label: '🧲 اختبار الملف ونقاط التلامس (Coil / Contact Test)', subModes: ['فحص تغذية 12V/24V', 'اختبار نقطة NO/NC'] },
+            { id: 'Relay Stuck or Open', label: '🔒 ريليه معلق أو مفتوح (Relay Stuck or Open)', subModes: ['تلامس ملتحم (Stuck)', 'ملف مقطوع (Open)'] },
+            { id: 'Replace Relay', label: '🔄 استبدال الريليه (Replace Relay)', subModes: ['تغيير ريليه 10A', 'فحص دايود الحماية'] }
+          ]
+        },
+        ic: {
+          title: '1. اختر وضع فحص الآي سي / المعالج (IC Mode):',
+          modes: [
+            { id: 'IC Logic / Signal Check', label: '🧪 فحص وظيفة وإشارة الآي سي (IC Check)', subModes: ['فحص التغذية VCC/GND', 'فحص خط الاتصال / I2C / RS485'] },
+            { id: 'IC Thermal / Short Check', label: '🌡️ فحص سخونة أو قصر بالآي سي', subModes: ['سخونة زائدة', 'تلف داخلي'] },
+            { id: 'IC Re-solder / Replace', label: '🔥 إعادة لحام الأرجل أو تغيير الآي سي', subModes: ['لحام جاف (Cold Joint)', 'تغيير كامل للآي سي'] }
+          ]
+        },
+        connector: {
+          title: '1. اختر وضع فحص الكونكتور (Connector Mode):',
+          modes: [
+            { id: 'Connector Continuity & Pins', label: '🔌 فحص أطراف وتثبيت الكونكتور', subModes: ['رجل مكسورة / مثنية', 'فصل متقطع بالفلاتة / السوكيت'] },
+            { id: 'Connector Power / Comms Check', label: '⚡ فحص مسار التغذية والاتصال بالكونكتور', subModes: ['تنظيف تلامسات', 'إعادة لحام القاعدة'] }
+          ]
+        },
+        smd: {
+          title: '1. اختر وضع فحص المكون السطحي (SMD Mode):',
+          modes: [
+            { id: 'SMD Resistance / Capacitance Check', label: '🔬 فحص القيمة الكهربائية (R / C / L / Diode)', subModes: ['قيمة منحرفة', 'قصر (Short)', 'دائرة مفتوحة (Open)'] },
+            { id: 'SMD Missing / Burnt / Solder', label: '🔥 مكون محروق أو مفقود أو لحام ضعيف', subModes: ['مكون محروق', 'مفقود من البوردة', 'إعادة لحام SMD'] }
+          ]
+        }
+      };
+
+      const InspectionApp = {
+        boardsMap: {},
+        selectedComp: null,
+        selectedPrimaryMode: '',
+        selectedSubMode: '',
+        maintScope: 'board',
+        syncRev: 0,
+        sseSource: null,
+        pollTimer: null,
+        sceneCtx: null,
+
+        init() {
+          try {
+            this.boardsMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          } catch (_) {
+            this.boardsMap = {};
+          }
+
+          document.getElementById('boardSerialInput').addEventListener('input', (e) => {
+            const clean = normalizeDigits(e.target.value).trim();
+            this.onSerialUpdated(clean || '0001', false);
+          });
+
+          document.getElementById('boardModelSelect').addEventListener('change', () => {
+            this.updateHeaderBadges();
+          });
+
+          document.getElementById('modalSerialInput').addEventListener('input', (e) => {
+            const clean = normalizeDigits(e.target.value).trim();
+            document.getElementById('boardSerialInput').value = clean;
+            this.updateHeaderBadges();
+          });
+
+          const backdrop = document.getElementById('floatingComponentModal');
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) this.closeModal();
+          });
+          document.getElementById('floatingModalCard').addEventListener('pointerdown', e => e.stopPropagation());
+          document.getElementById('floatingModalCard').addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') this.closeModal();
+          });
+
+          this.updateHeaderBadges();
+          this.init3DScene();
+          this.renderMaintenanceList();
+          this.initSharedSync();
+        },
+
+        getActiveSerial() {
+          const v = normalizeDigits(document.getElementById('boardSerialInput').value || '').trim();
+          return v || '0001';
+        },
+
+        getActiveModel() {
+          return document.getElementById('boardModelSelect').value || 'IMB-142';
+        },
+
+        setSerial(sn) {
+          document.getElementById('boardSerialInput').value = sn;
+          this.onSerialUpdated(sn, true);
+        },
+
+        onSerialUpdated(sn, updateInput) {
+          if (updateInput) {
+            document.getElementById('boardSerialInput').value = sn;
+          }
+          this.updateHeaderBadges();
+          this.renderMaintenanceList();
+          this.refresh3DStatusColors();
+        },
+
+        updateHeaderBadges() {
+          const sn = this.getActiveSerial();
+          const model = this.getActiveModel();
+          document.getElementById('activeBoardBadge').textContent = `${model} • #${sn}`;
+          const filterBtn = document.getElementById('filterBoardOnlyBtn');
+          if (filterBtn) filterBtn.textContent = `بوردة #${sn} فقط`;
+        },
+
+        setMaintScope(scope) {
+          this.maintScope = scope === 'all' ? 'all' : 'board';
+          document.getElementById('filterBoardOnlyBtn').classList.toggle('active', this.maintScope === 'board');
+          document.getElementById('filterAllBoardsBtn').classList.toggle('active', this.maintScope === 'all');
+          this.renderMaintenanceList();
+        },
+
+        setSyncBadge(state, text) {
+          const el = document.getElementById('syncIndicator');
+          if (!el) return;
+          el.className = 'sync-pill ' + state;
+          el.textContent = text;
+        },
+
+        // =====================================================================
+        // SHARED PERSISTENT STORAGE SYNC (/api/qc/state + /api/qc/events + POST)
+        // =====================================================================
+        initSharedSync() {
+          this.fetchSharedState(false);
+          try {
+            const sseUrl = getSyncBaseUrl() + '/api/qc/events';
+            this.sseSource = new EventSource(sseUrl);
+            this.sseSource.addEventListener('connected', () => {
+              this.setSyncBadge('synced', `🟢 متزامن مع الخادم المشترك (v${this.syncRev || 1})`);
+              this.flushPendingQueue();
+            });
+            this.sseSource.addEventListener('state_updated', () => {
+              this.fetchSharedState(false);
+            });
+            this.sseSource.onerror = () => {
+              this.setSyncBadge('offline', '🟡 إعادة الاتصال بالمزامنة...');
+            };
+          } catch (_) {
+            this.setSyncBadge('offline', '🔴 وضع محلي (بانتظار الخادم)');
+          }
+
+          this.pollTimer = setInterval(() => {
+            this.fetchSharedState(false);
+          }, 4500);
+        },
+
+        async fetchSharedState(showToast) {
+          try {
+            const since = this.syncRev ? `?sinceRev=${this.syncRev}` : '';
+            const res = await fetch(getSyncBaseUrl() + '/api/qc/state' + since, { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (data.revision) this.syncRev = data.revision;
+            if (data.changed && data.imbBoards && typeof data.imbBoards === 'object') {
+              this.boardsMap = data.imbBoards;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(this.boardsMap));
+              this.renderMaintenanceList();
+              this.refresh3DStatusColors();
+            }
+            this.setSyncBadge('synced', `🟢 متزامن مع الخادم المشترك (rev ${this.syncRev})`);
+            if (showToast) {
+              this.showConfirmation(`🔄 تم تحديث البيانات المشتركة من الخادم (rev ${this.syncRev})`);
+            }
+          } catch (_) {
+            this.setSyncBadge('offline', '🔴 أوفلاين (حفظ محلي مؤقت)');
+          }
+        },
+
+        async postSharedEndpoint(path, payload) {
+          this.setSyncBadge('saving', '🟡 جاري الحفظ في القاعدة المشتركة...');
+          try {
+            const res = await fetch(getSyncBaseUrl() + path, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (data.revision) this.syncRev = data.revision;
+            this.setSyncBadge('synced', `🟢 محفوظ ومُتزامن (rev ${this.syncRev})`);
+            return true;
+          } catch (_) {
+            const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+            q.push({ path, payload });
+            localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
+            this.setSyncBadge('offline', '🔴 محفوظ محلياً (سيُرفع تلقائياً)');
+            return false;
+          }
+        },
+
+        async flushPendingQueue() {
+          let q = [];
+          try { q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (_) { q = []; }
+          if (!q.length) return;
+          const remaining = [];
+          for (const item of q) {
+            try {
+              const res = await fetch(getSyncBaseUrl() + item.path, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(item.payload)
+              });
+              if (!res.ok) remaining.push(item);
+            } catch (_) {
+              remaining.push(item);
+            }
+          }
+          localStorage.setItem(QUEUE_KEY, JSON.stringify(remaining));
+        },
+
+        // =====================================================================
+        // FRESH THREE.JS 3D PCB BOARD & CLICK/TAP RAYCASTER
+        // =====================================================================
+        init3DScene() {
+          const host = document.getElementById('pcbCanvasHost');
+          if (!host || typeof THREE === 'undefined') {
+            host.innerHTML = '<div style="padding:2rem;text-align:center;color:#FCA5A5;">تعذر تحميل محرك Three.js</div>';
+            return;
+          }
+
+          const width = host.clientWidth || 640;
+          const height = host.clientHeight || 440;
+
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 200);
+          camera.position.set(0, 14.5, 13.5);
+
+          const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(width, height);
+          renderer.shadowMap.enabled = true;
+          host.innerHTML = '';
+          host.appendChild(renderer.domElement);
+
+          const controls = new THREE.OrbitControls(camera, renderer.domElement);
+          controls.enableDamping = true;
+          controls.dampingFactor = 0.08;
+          controls.minDistance = 6;
+          controls.maxDistance = 30;
+          controls.maxPolarAngle = Math.PI * 0.48;
+          controls.target.set(0, 0, 0);
+
+          // Studio lighting
+          scene.add(new THREE.AmbientLight(0xffffff, 0.78));
+          const keyLight = new THREE.DirectionalLight(0xffffff, 1.05);
+          keyLight.position.set(8, 16, 10);
+          keyLight.castShadow = true;
+          scene.add(keyLight);
+          const fillLight = new THREE.DirectionalLight(0x7dd3fc, 0.45);
+          fillLight.position.set(-10, 8, -8);
+          scene.add(fillLight);
+
+          // Main Green PCB Substrate
+          const pcbGroup = new THREE.Group();
+          scene.add(pcbGroup);
+
+          const boardGeo = new THREE.BoxGeometry(16, 0.32, 10.6);
+          const boardMat = new THREE.MeshStandardMaterial({ color: 0x0f5132, roughness: 0.42, metalness: 0.12 });
+          const boardMesh = new THREE.Mesh(boardGeo, boardMat);
+          boardMesh.receiveShadow = true;
+          pcbGroup.add(boardMesh);
+
+          // Subtle copper silkscreen frame
+          const rimGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(15.8, 0.34, 10.4));
+          pcbGroup.add(new THREE.LineSegments(rimGeo, new THREE.LineBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.45 })));
+
+          // Mounting holes with gold pads
+          const padMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.85, roughness: 0.22 });
+          [[-7.4, -4.7], [7.4, -4.7], [-7.4, 4.7], [7.4, 4.7]].forEach(([hx, hz]) => {
+            const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.35, 20), padMat);
+            pad.position.set(hx, 0, hz);
+            pcbGroup.add(pad);
+          });
+
+          const components = [];
+          const hitTargets = [];
+
+          function makeLabelTexture(text, bgColor, textColor) {
+            const c = document.createElement('canvas');
+            c.width = 256; c.height = 96;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = bgColor || '#1E293B';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.fillStyle = textColor || '#F8FAFC';
+            ctx.font = 'bold 38px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, c.width / 2, c.height / 2);
+            const tex = new THREE.CanvasTexture(c);
+            tex.needsUpdate = true;
+            return tex;
+          }
+
+          function addClickablePart(meta, meshGroup, hitSize) {
+            const record = {
+              ...meta,
+              group: meshGroup,
+              basePosY: meshGroup.position.y,
+              pulse: 0,
+              materials: []
+            };
+
+            meshGroup.traverse((child) => {
+              if (child.isMesh && child.material && !child.userData.isHitBox) {
+                if (typeof child.material.emissive !== 'undefined') {
+                  record.materials.push(child.material);
+                }
+              }
+            });
+
+            // Generous invisible hitbox so finger taps on mobile never miss
+            const hb = new THREE.Mesh(
+              new THREE.BoxGeometry(hitSize[0], hitSize[1], hitSize[2]),
+              new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+            );
+            hb.position.y = hitSize[1] * 0.45;
+            hb.userData.compRef = record;
+            hb.userData.isHitBox = true;
+            meshGroup.add(hb);
+            hitTargets.push(hb);
+
+            // Also attach direct reference to visible child meshes
+            meshGroup.traverse((child) => {
+              if (child.isMesh) {
+                child.userData.compRef = record;
+                hitTargets.push(child);
+              }
+            });
+
+            pcbGroup.add(meshGroup);
+            components.push(record);
+            return record;
+          }
+
+          // 1. Universal Input Terminal Blocks ("روزتات" UI1..UI12 along bottom edge)
+          const uiCount = 6; // UI1, UI2, UI4, UI6, UI8, UI12 cleanly spaced + clickable
+          const uiRefs = [
+            { id: 'UI1', ref: 'UI1', name: 'روزيتا إنبوت 1 (UI1)', x: -6.2 },
+            { id: 'UI2', ref: 'UI2', name: 'روزيتا إنبوت 2 (UI2)', x: -4.4 },
+            { id: 'UI4', ref: 'UI4', name: 'روزيتا إنبوت 4 (UI4)', x: -2.6 },
+            { id: 'UI6', ref: 'UI6', name: 'روزيتا إنبوت 6 (UI6)', x: -0.8 },
+            { id: 'UI8', ref: 'UI8', name: 'روزيتا إنبوت 8 (UI8)', x: 1.0 },
+            { id: 'UI12', ref: 'UI12', name: 'روزيتا إنبوت 12 (UI12)', x: 2.8 }
+          ];
+          uiRefs.forEach((u) => {
+            const g = new THREE.Group();
+            g.position.set(u.x, 0.16, 4.15);
+            const body = new THREE.Mesh(
+              new THREE.BoxGeometry(1.45, 0.9, 1.15),
+              new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.35 })
+            );
+            body.position.y = 0.45; body.castShadow = true; g.add(body);
+            const topLbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(1.2, 0.45),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture(u.ref, '#0369a1', '#ffffff') })
+            );
+            topLbl.rotation.x = -Math.PI / 2;
+            topLbl.position.set(0, 0.91, 0);
+            g.add(topLbl);
+            // Screw heads
+            [-0.36, 0.36].forEach((sx) => {
+              const screw = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 14), padMat);
+              screw.position.set(sx, 0.92, 0.28);
+              g.add(screw);
+            });
+            addClickablePart({
+              id: u.id, ref: u.ref, name: u.name, type: 'universal_input', categoryLabel: 'Universal Inputs (روزيتا دخل)'
+            }, g, [1.65, 1.35, 1.45]);
+          });
+
+          // 2. Analog Output Terminals (AO1, AO2) on bottom-right
+          [
+            { id: 'AO1', ref: 'AO1', name: 'روزيتا أنالوج أوت 1 (AO1)', x: 4.8 },
+            { id: 'AO2', ref: 'AO2', name: 'روزيتا أنالوج أوت 2 (AO2)', x: 6.4 }
+          ].forEach((a) => {
+            const g = new THREE.Group();
+            g.position.set(a.x, 0.16, 4.15);
+            const body = new THREE.Mesh(
+              new THREE.BoxGeometry(1.35, 0.9, 1.15),
+              new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.35 })
+            );
+            body.position.y = 0.45; body.castShadow = true; g.add(body);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(1.1, 0.45),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture(a.ref, '#15803d', '#ffffff') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.set(0, 0.91, 0); g.add(lbl);
+            addClickablePart({
+              id: a.id, ref: a.ref, name: a.name, type: 'analog_output', categoryLabel: 'Analog Output (خرج تناظري)'
+            }, g, [1.55, 1.35, 1.45]);
+          });
+
+          // 3. Relays (K1..K4) along top-left
+          [
+            { id: 'K1', ref: 'K1', name: 'ريليه 1 (Relay K1)', x: -6.0 },
+            { id: 'K2', ref: 'K2', name: 'ريليه 2 (Relay K2)', x: -3.6 },
+            { id: 'K3', ref: 'K3', name: 'ريليه 3 (Relay K3)', x: -1.2 },
+            { id: 'K4', ref: 'K4', name: 'ريليه 4 (Relay K4)', x: 1.2 }
+          ].forEach((r) => {
+            const g = new THREE.Group();
+            g.position.set(r.x, 0.16, -3.3);
+            const body = new THREE.Mesh(
+              new THREE.BoxGeometry(1.75, 1.25, 1.55),
+              new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.32 })
+            );
+            body.position.y = 0.625; body.castShadow = true; g.add(body);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(1.4, 0.6),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture(r.ref + ' 10A', '#172554', '#bae6fd') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.y = 1.26; g.add(lbl);
+            addClickablePart({
+              id: r.id, ref: r.ref, name: r.name, type: 'relay', categoryLabel: 'Relays (الريليهات)'
+            }, g, [2.0, 1.65, 1.85]);
+          });
+
+          // 4. Main MCU ESP32-WROOM-32E (U22)
+          (function () {
+            const g = new THREE.Group();
+            g.position.set(5.2, 0.16, -1.6);
+            const base = new THREE.Mesh(
+              new THREE.BoxGeometry(2.6, 0.16, 3.3),
+              new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 })
+            );
+            base.position.y = 0.08; g.add(base);
+            const shield = new THREE.Mesh(
+              new THREE.BoxGeometry(2.25, 0.42, 2.2),
+              new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.25 })
+            );
+            shield.position.set(0, 0.35, 0.4); shield.castShadow = true; g.add(shield);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(2.0, 0.8),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture('U22 ESP32', '#334155', '#ffffff') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.set(0, 0.57, 0.4); g.add(lbl);
+            addClickablePart({
+              id: 'U22', ref: 'U22', name: 'وحدة المعالج ESP32-WROOM-32E (U22)', type: 'ic', categoryLabel: 'Main MCU (المعالج الرئيسي)'
+            }, g, [2.9, 1.2, 3.6]);
+          })();
+
+          // 5. ICs (U1 LM324, U7 Relay Driver, U12 74HC04, U20 MAX3485)
+          [
+            { id: 'U1', ref: 'U1', name: 'آي سي مضخم العمليات LM324N (U1)', x: -3.2, z: 1.5, w: 1.55, d: 0.85 },
+            { id: 'U7', ref: 'U7', name: 'آي سي تشغيل الريليه ULN2003 (U7)', x: -2.4, z: -1.1, w: 1.65, d: 0.85 },
+            { id: 'U12', ref: 'U12', name: 'آي سي البوابات 74HC04 (U12)', x: 0.5, z: 0.4, w: 1.4, d: 0.8 },
+            { id: 'U20', ref: 'U20', name: 'آي سي اتصال RS-485 MAX3485 (U20)', x: 2.3, z: -0.2, w: 1.05, d: 0.78 }
+          ].forEach((ic) => {
+            const g = new THREE.Group();
+            g.position.set(ic.x, 0.16, ic.z);
+            const chip = new THREE.Mesh(
+              new THREE.BoxGeometry(ic.w, 0.3, ic.d),
+              new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.45 })
+            );
+            chip.position.y = 0.15; chip.castShadow = true; g.add(chip);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(ic.w * 0.86, ic.d * 0.68),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture(ic.ref, '#18181b', '#e2e8f0') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.y = 0.31; g.add(lbl);
+            addClickablePart({
+              id: ic.id, ref: ic.ref, name: ic.name, type: 'ic', categoryLabel: 'Integrated Circuit (آي سي)'
+            }, g, [ic.w + 0.45, 0.9, ic.d + 0.45]);
+          });
+
+          // 6. Connectors (J1 FPC Ribbon, J2 Comms Header, PWR_IN Power Connector)
+          (function () {
+            const g = new THREE.Group();
+            g.position.set(0.5, 0.16, 2.2);
+            const base = new THREE.Mesh(
+              new THREE.BoxGeometry(2.6, 0.42, 0.72),
+              new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.4 })
+            );
+            base.position.y = 0.21; g.add(base);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(2.0, 0.42),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture('FPC J1', '#78350f', '#fef3c7') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.y = 0.43; g.add(lbl);
+            addClickablePart({
+              id: 'J1', ref: 'J1', name: 'كونكتور الفلاتة الرئيسي FPC (J1)', type: 'connector', categoryLabel: 'FPC Connector'
+            }, g, [2.8, 1.0, 1.1]);
+          })();
+
+          (function () {
+            const g = new THREE.Group();
+            g.position.set(5.4, 0.16, -4.1);
+            const header = new THREE.Mesh(
+              new THREE.BoxGeometry(2.8, 0.68, 0.85),
+              new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4 })
+            );
+            header.position.y = 0.34; g.add(header);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(2.2, 0.5),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture('J2 COMMS', '#0f172a', '#38bdf8') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.y = 0.69; g.add(lbl);
+            addClickablePart({
+              id: 'J2', ref: 'J2', name: 'كونكتور الاتصال والراسبيري (J2)', type: 'connector', categoryLabel: 'Comms Connector'
+            }, g, [3.0, 1.1, 1.2]);
+          })();
+
+          // 7. SMD Parts (L1 Inductor, D1 Protection Diode, R10 Resistor Net, C12 Power Cap)
+          [
+            { id: 'L1', ref: 'L1', name: 'ملف الباور الرئيسي L1 (15µH)', x: -5.8, z: -0.3, w: 0.9, d: 0.9, h: 0.45, color: 0x475569 },
+            { id: 'D1', ref: 'D1', name: 'دايود الحماية SMD (D1 / TVS)', x: 2.8, z: 1.9, w: 0.8, d: 0.45, h: 0.25, color: 0x1e293b },
+            { id: 'R10', ref: 'R10', name: 'مقاومة التكييف SMD (R10 - 10kΩ)', x: -5.4, z: 1.7, w: 0.75, d: 0.38, h: 0.18, color: 0x0f172a },
+            { id: 'C12', ref: 'C12', name: 'مكثف تنعيم الباور (C12)', x: 5.5, z: 1.8, w: 0.75, d: 0.75, h: 0.55, color: 0xb45309 }
+          ].forEach((s) => {
+            const g = new THREE.Group();
+            g.position.set(s.x, 0.16, s.z);
+            const mesh = new THREE.Mesh(
+              new THREE.BoxGeometry(s.w, s.h, s.d),
+              new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.38 })
+            );
+            mesh.position.y = s.h / 2; mesh.castShadow = true; g.add(mesh);
+            const lbl = new THREE.Mesh(
+              new THREE.PlaneGeometry(s.w * 0.88, s.d * 0.78),
+              new THREE.MeshBasicMaterial({ map: makeLabelTexture(s.ref, '#0f172a', '#fde68a') })
+            );
+            lbl.rotation.x = -Math.PI / 2; lbl.position.y = s.h + 0.02; g.add(lbl);
+            addClickablePart({
+              id: s.id, ref: s.ref, name: s.name, type: 'smd', categoryLabel: 'SMD Part (مكون سطحي)'
+            }, g, [s.w + 0.6, Math.max(0.9, s.h + 0.4), s.d + 0.6]);
+          });
+
+          document.getElementById('partsCountHud').textContent = `${components.length} مكوناً تفاعلياً`;
+
+          // Fresh click vs orbit-drag raycaster on renderer.domElement
+          const raycaster = new THREE.Raycaster();
+          const pointer = new THREE.Vector2();
+          let downInfo = null;
+
+          function pickAtClientXY(clientX, clientY) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(hitTargets, false);
+            if (!hits || hits.length === 0) return;
+            // Prefer visible solid mesh hit first, fallback to invisible hitbox
+            const solid = hits.find(h => !h.object.userData.isHitBox);
+            const chosen = (solid || hits[0]).object.userData.compRef;
+            if (chosen) {
+              InspectionApp.openComponentModal(chosen);
+            }
+          }
+
+          renderer.domElement.addEventListener('pointerdown', (e) => {
+            downInfo = { x: e.clientX, y: e.clientY, t: performance.now() };
+          });
+
+          renderer.domElement.addEventListener('pointerup', (e) => {
+            if (!downInfo) return;
+            const dist = Math.hypot(e.clientX - downInfo.x, e.clientY - downInfo.y);
+            const dt = performance.now() - downInfo.t;
+            downInfo = null;
+            if (dist < 12 && dt < 650) {
+              pickAtClientXY(e.clientX, e.clientY);
+            }
+          });
+
+          // Resize handling
+          window.addEventListener('resize', () => {
+            const nw = host.clientWidth || 640;
+            const nh = host.clientHeight || 440;
+            camera.aspect = nw / nh;
+            camera.updateProjectionMatrix();
+            renderer.setSize(nw, nh);
+          });
+
+          // Animation loop (orbit + pulse highlight on selected component)
+          const clock = new THREE.Clock();
+          function animate() {
+            requestAnimationFrame(animate);
+            const dt = clock.getDelta();
+            controls.update();
+
+            components.forEach((c) => {
+              if (c.pulse > 0) {
+                c.pulse = Math.max(0, c.pulse - dt * 1.4);
+                const wave = 1 + Math.sin((1 - c.pulse) * Math.PI * 2) * 0.14 * c.pulse;
+                c.group.scale.setScalar(wave);
+                c.group.position.y = c.basePosY + Math.sin((1 - c.pulse) * Math.PI) * 0.18;
+              } else {
+                c.group.scale.setScalar(1);
+                c.group.position.y = c.basePosY;
+              }
+            });
+
+            renderer.render(scene, camera);
+          }
+          animate();
+
+          this.sceneCtx = { camera, controls, components };
+          this.refresh3DStatusColors();
+        },
+
+        refresh3DStatusColors() {
+          if (!this.sceneCtx) return;
+          const sn = this.getActiveSerial();
+          const board = this.boardsMap[sn];
+          const defects = board && Array.isArray(board.defects) ? board.defects : [];
+
+          this.sceneCtx.components.forEach((comp) => {
+            const compDefs = defects.filter(d => d.componentId === comp.id || d.componentRef === comp.ref);
+            const hasOpen = compDefs.some(d => d.status !== 'تم الإصلاح');
+            const hasFixed = !hasOpen && compDefs.length > 0;
+            const isSelected = this.selectedComp && this.selectedComp.id === comp.id;
+
+            comp.materials.forEach((mat) => {
+              if (isSelected) {
+                mat.emissive.setHex(0x0284c7);
+                mat.emissiveIntensity = 0.75;
+              } else if (hasOpen) {
+                mat.emissive.setHex(0xdc2626);
+                mat.emissiveIntensity = 0.6;
+              } else if (hasFixed) {
+                mat.emissive.setHex(0x16a34a);
+                mat.emissiveIntensity = 0.45;
+              } else {
+                mat.emissive.setHex(0x000000);
+                mat.emissiveIntensity = 0;
+              }
+            });
+          });
+        },
+
+        resetCamera() {
+          if (!this.sceneCtx) return;
+          this.sceneCtx.camera.position.set(0, 14.5, 13.5);
+          this.sceneCtx.controls.target.set(0, 0, 0);
+          this.sceneCtx.controls.update();
+        },
+
+        focusTop() {
+          if (!this.sceneCtx) return;
+          this.sceneCtx.camera.position.set(0, 18.5, 0.2);
+          this.sceneCtx.controls.target.set(0, 0, 0);
+          this.sceneCtx.controls.update();
+        },
+
+        focusSide() {
+          if (!this.sceneCtx) return;
+          this.sceneCtx.camera.position.set(11, 7.5, 11);
+          this.sceneCtx.controls.target.set(0, 0, 0);
+          this.sceneCtx.controls.update();
+        },
+
+        selectById(id) {
+          if (!this.sceneCtx) return;
+          const comp = this.sceneCtx.components.find(c => c.id === id || c.ref === id);
+          if (comp) {
+            this.openComponentModal(comp);
+          }
+        },
+
+        // =====================================================================
+        // FLOATING MODAL INTERACTION
+        // =====================================================================
+        openComponentModal(comp) {
+          this.selectedComp = comp;
+          comp.pulse = 1.0;
+          this.refresh3DStatusColors();
+
+          const sn = this.getActiveSerial();
+          const model = this.getActiveModel();
+
+          document.getElementById('modalCompName').textContent = comp.name;
+          document.getElementById('modalCompSub').textContent = `${comp.ref} • ${comp.categoryLabel}`;
+          document.getElementById('modalSerialInput').value = sn;
+          document.getElementById('modalBoardModelPill').textContent = model;
+          document.getElementById('modalNotesInput').value = '';
+
+          const profile = TYPE_DIAGNOSTICS[comp.type] || TYPE_DIAGNOSTICS.smd;
+          document.getElementById('modalModeTitle').textContent = profile.title;
+
+          const modeList = document.getElementById('modalModeList');
+          modeList.innerHTML = profile.modes.map((m, idx) => `
+            <button type="button" class="mode-option-btn ${idx === 0 ? 'selected' : ''}" data-mode-id="${esc(m.id)}">
+              ${esc(m.label)}
+            </button>
+          `).join('');
+
+          modeList.querySelectorAll('.mode-option-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const modeId = btn.getAttribute('data-mode-id');
+              this.selectPrimaryMode(profile, modeId, btn);
+            });
+          });
+
+          // Pre-select first mode cleanly
+          if (profile.modes.length > 0) {
+            this.selectPrimaryMode(profile, profile.modes[0].id, modeList.querySelector('.mode-option-btn'));
+          }
+
+          // Guarantee modal visibility on top of screen
+          const modalBackdrop = document.getElementById('floatingComponentModal');
+          modalBackdrop.classList.add('open');
+        },
+
+        selectPrimaryMode(profile, modeId, btnEl) {
+          this.selectedPrimaryMode = modeId;
+          document.querySelectorAll('#modalModeList .mode-option-btn').forEach(b => b.classList.remove('selected'));
+          if (btnEl) btnEl.classList.add('selected');
+
+          const picked = profile.modes.find(m => m.id === modeId);
+          const subWrap = document.getElementById('modalSubModeSection');
+          const subTitle = document.getElementById('modalSubModeTitle');
+          const subPills = document.getElementById('modalSubModePills');
+
+          if (picked && picked.subModes && picked.subModes.length > 0) {
+            subWrap.classList.remove('hidden');
+            subTitle.textContent = picked.subTitle || '2. اختر تفاصيل الوضع:';
+            this.selectedSubMode = picked.subModes[0];
+            subPills.innerHTML = picked.subModes.map((sm, i) => `
+              <button type="button" class="submode-pill ${i === 0 ? 'selected' : ''}" data-sub="${esc(sm)}">${esc(sm)}</button>
+            `).join('');
+            subPills.querySelectorAll('.submode-pill').forEach((p) => {
+              p.addEventListener('click', () => {
+                subPills.querySelectorAll('.submode-pill').forEach(x => x.classList.remove('selected'));
+                p.classList.add('selected');
+                this.selectedSubMode = p.getAttribute('data-sub') || '';
+              });
+            });
+          } else {
+            subWrap.classList.add('hidden');
+            this.selectedSubMode = '';
+          }
+        },
+
+        closeModal() {
+          document.getElementById('floatingComponentModal').classList.remove('open');
+          this.selectedComp = null;
+          this.refresh3DStatusColors();
+        },
+
+        // =====================================================================
+        // SUBMIT ACTION -> UPDATE VISIBLE MAINTENANCE LIST + SHARED BACKEND
+        // =====================================================================
+        async submitAction(actionLabel) {
+          if (!this.selectedComp) return;
+          const comp = this.selectedComp;
+          const serial = normalizeDigits(document.getElementById('modalSerialInput').value || this.getActiveSerial()).trim() || '0001';
+          document.getElementById('boardSerialInput').value = serial;
+          this.updateHeaderBadges();
+
+          const boardModel = this.getActiveModel();
+          const inspector = (document.getElementById('inspectorNameInput').value || '').trim() || 'فني الجودة';
+          const notes = (document.getElementById('modalNotesInput').value || '').trim();
+          const channelMode = this.selectedPrimaryMode && this.selectedSubMode
+            ? `${this.selectedPrimaryMode} • ${this.selectedSubMode}`
+            : (this.selectedPrimaryMode || this.selectedSubMode || comp.categoryLabel);
+
+          const tsMs = Date.now();
+          const tsStr = nowStr();
+
+          const record = {
+            id: `def_${tsMs}_${Math.floor(Math.random() * 1000)}`,
+            boardSerial: serial,
+            boardModel,
+            model: boardModel,
+            componentId: comp.id,
+            componentRef: comp.ref,
+            componentName: comp.name,
+            section: comp.categoryLabel,
+            channelMode,
+            channelType: channelMode,
+            defectAction: actionLabel,
+            notes,
+            severity: actionLabel === 'إرسال للصيانة' || actionLabel === 'تغيير آي سي' ? 'حرج' : 'متوسط',
+            status: 'قيد الإصلاح',
+            loggedBy: inspector,
+            loggedAt: tsStr,
+            updatedBy: inspector,
+            updatedAt: tsStr,
+            updatedAtMs: tsMs
+          };
+
+          if (!this.boardsMap[serial]) {
+            this.boardsMap[serial] = {
+              boardSerial: serial,
+              model: boardModel,
+              status: 'قيد الإصلاح',
+              createdAt: tsStr,
+              updatedAt: tsStr,
+              updatedAtMs: tsMs,
+              defects: []
+            };
+          }
+          this.boardsMap[serial].model = boardModel;
+          this.boardsMap[serial].defects.unshift(record);
+          this.boardsMap[serial].status = 'قيد الإصلاح';
+          this.boardsMap[serial].updatedAt = tsStr;
+          this.boardsMap[serial].updatedAtMs = tsMs;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.boardsMap));
+
+          this.closeModal();
+          this.renderMaintenanceList();
+          this.refresh3DStatusColors();
+          this.showConfirmation(`✅ تم تسجيل "${actionLabel}" على ${comp.ref} (${channelMode}) للبوردة #${serial} وإضافته لقائمة الصيانة`);
+
+          await this.postSharedEndpoint('/api/qc/defect', record);
+        },
+
+        async markRepaired(serial, defectId) {
+          const board = this.boardsMap[serial];
+          if (!board || !Array.isArray(board.defects)) return;
+          const target = board.defects.find(d => d.id === defectId);
+          if (!target) return;
+
+          const actor = (document.getElementById('inspectorNameInput').value || '').trim() || 'فني الصيانة';
+          const fixedAt = nowStr();
+          const fixedMs = Date.now();
+
+          target.status = 'تم الإصلاح';
+          target.repairedBy = actor;
+          target.repairedAt = fixedAt;
+          target.updatedBy = actor;
+          target.updatedAt = fixedAt;
+          target.updatedAtMs = fixedMs;
+          target.repairedNotes = 'تمت الصيانة وتأكيد الاختبار ✔';
+
+          const anyOpen = board.defects.some(d => d.status !== 'تم الإصلاح');
+          board.status = anyOpen ? 'قيد الإصلاح' : 'تم الإصلاح';
+          board.updatedAt = fixedAt;
+          board.updatedAtMs = fixedMs;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(this.boardsMap));
+
+          this.renderMaintenanceList();
+          this.refresh3DStatusColors();
+          this.showConfirmation(`✅ تم تأكيد إصلاح ${target.componentRef} على البوردة #${serial}`);
+
+          await this.postSharedEndpoint('/api/qc/repair', {
+            boardSerial: serial,
+            defectId,
+            repairedBy: actor,
+            repairedNotes: target.repairedNotes
+          });
+        },
+
+        showConfirmation(msg) {
+          const box = document.getElementById('confirmationBadge');
+          const txt = document.getElementById('confirmationBadgeText');
+          if (!box || !txt) return;
+          txt.textContent = msg;
+          box.classList.add('visible');
+        },
+
+        renderMaintenanceList() {
+          const host = document.getElementById('maintenanceList');
+          const sn = this.getActiveSerial();
+
+          let items = [];
+          if (this.maintScope === 'board') {
+            const b = this.boardsMap[sn];
+            if (b && Array.isArray(b.defects)) {
+              items = b.defects.map(d => ({ ...d, _sn: sn, _model: b.model || d.boardModel || 'IMB-142' }));
+            }
+          } else {
+            Object.keys(this.boardsMap).forEach((k) => {
+              const b = this.boardsMap[k];
+              (b.defects || []).forEach(d => {
+                items.push({ ...d, _sn: k, _model: b.model || d.boardModel || 'IMB-142' });
+              });
+            });
+            items.sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
+          }
+
+          const total = items.length;
+          const openCount = items.filter(x => x.status !== 'تم الإصلاح').length;
+          const doneCount = total - openCount;
+
+          document.getElementById('statBoardTotal').textContent = total;
+          document.getElementById('statBoardOpen').textContent = openCount;
+          document.getElementById('statBoardDone').textContent = doneCount;
+
+          if (!items.length) {
+            host.innerHTML = `
+              <div style="text-align:center; padding:1.6rem; color:#94A3B8; font-size:0.84rem; border:1px dashed rgba(148,163,184,0.28); border-radius:12px;">
+                لا توجد سجلات صيانة ${this.maintScope === 'board' ? 'للبوردة #' + esc(sn) : ''} حتى الآن.<br/>
+                اضغط على أي روزيتة أو مكون في المجسم لإضافته فوراً هنا.
+              </div>
+            `;
+            return;
+          }
+
+          host.innerHTML = items.map((d) => {
+            const isDone = d.status === 'تم الإصلاح';
+            return `
+              <div class="maint-item ${isDone ? 'repaired' : ''}">
+                <div class="maint-item-head">
+                  <div class="maint-comp-title">${esc(d.componentName || d.componentRef)} <span dir="ltr" style="color:#7DD3FC;">(${esc(d.componentRef)})</span></div>
+                  <span class="maint-status-badge ${isDone ? 'done' : 'open'}">${isDone ? 'تم الإصلاح ✔' : esc(d.status || 'قيد الإصلاح')}</span>
+                </div>
+                <div class="maint-meta-line">
+                  <span class="maint-mode-pill">${esc(d.channelMode || 'فحص عام')}</span>
+                  <strong style="color:#FDE68A;">⚡ ${esc(d.defectAction)}</strong>
+                </div>
+                ${d.notes ? `<div class="maint-meta-line" style="color:#CBD5E1;">📝 ${esc(d.notes)}</div>` : ''}
+                <div class="maint-item-footer">
+                  <span dir="ltr">${esc(d._model)} #${esc(d._sn)} • ${esc(d.updatedBy || d.loggedBy || '-')} • ${esc(d.updatedAt || d.loggedAt || '')}</span>
+                  ${!isDone
+                    ? `<button type="button" class="btn btn-emerald btn-sm" onclick="InspectionApp.markRepaired('${esc(d._sn)}', '${esc(d.id)}')">✅ تأكيد الإصلاح</button>`
+                    : `<span style="color:#6EE7B7; font-weight:800;">تم بواسطة: ${esc(d.repairedBy || '-')}</span>`
+                  }
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      };
+
+      window.InspectionApp = InspectionApp;
+
+      // Start immediately once DOM and Three.js are ready (or load CDN fallback if local script missing)
+      function boot() {
+        if (typeof THREE !== 'undefined' && typeof THREE.OrbitControls !== 'undefined') {
+          InspectionApp.init();
+          return;
+        }
+        // Fallback CDN loader if opened outside /onas-qc/ path
+        const s1 = document.createElement('script');
+        s1.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';
+        s1.onload = () => {
+          const s2 = document.createElement('script');
+          s2.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js';
+          s2.onload = () => InspectionApp.init();
+          document.head.appendChild(s2);
+        };
+        document.head.appendChild(s1);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
