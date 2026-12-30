@@ -917,7 +917,14 @@
 
       function nowStr() {
         const d = new Date();
-        return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const yyyy = d.getFullYear();
+        let h = d.getHours();
+        const m = String(d.getMinutes()).padStart(2, '0');
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${dd}/${mm}/${yyyy} ${h}:${m} ${ampm}`;
       }
 
       function esc(val) {
@@ -929,8 +936,10 @@
       }
 
       function getSyncBaseUrl() {
+        const saved = (localStorage.getItem('onas_qc_sync_url') || '').trim().replace(/\/+$/, '');
+        if (saved) return saved;
         if (window.location.hostname === 'onas-qc.local' || window.location.protocol === 'file:') {
-          return 'https://ais-dev-agwmx5r2g7acexvur4fjxa-611670178441.europe-west3.run.app';
+          return '';
         }
         return window.location.origin;
       }
@@ -1095,36 +1104,36 @@
         },
 
         // =====================================================================
-        // SHARED PERSISTENT STORAGE SYNC (/api/qc/state + /api/qc/events + POST)
+        // SHARED PERSISTENT STORAGE SYNC (authenticated REST via main app)
         // =====================================================================
         initSharedSync() {
-          this.fetchSharedState(false);
-          try {
-            const sseUrl = getSyncBaseUrl() + '/api/qc/events';
-            this.sseSource = new EventSource(sseUrl);
-            this.sseSource.addEventListener('connected', () => {
-              this.setSyncBadge('synced', `🟢 متزامن مع الخادم المشترك (v${this.syncRev || 1})`);
-              this.flushPendingQueue();
-            });
-            this.sseSource.addEventListener('state_updated', () => {
-              this.fetchSharedState(false);
-            });
-            this.sseSource.onerror = () => {
-              this.setSyncBadge('offline', '🟡 إعادة الاتصال بالمزامنة...');
-            };
-          } catch (_) {
-            this.setSyncBadge('offline', '🔴 وضع محلي (بانتظار الخادم)');
+          const base = getSyncBaseUrl();
+          if (!base) {
+            this.setSyncBadge('offline', '⚠️ افتح المنظومة الكاملة واضبط رابط السيرفر');
+            return;
           }
-
+          this.fetchSharedState(false);
           this.pollTimer = setInterval(() => {
             this.fetchSharedState(false);
           }, 4500);
         },
 
         async fetchSharedState(showToast) {
+          const base = getSyncBaseUrl();
+          if (!base) {
+            this.setSyncBadge('offline', '⚠️ لم يتم ضبط رابط السيرفر');
+            return;
+          }
           try {
             const since = this.syncRev ? `?sinceRev=${this.syncRev}` : '';
-            const res = await fetch(getSyncBaseUrl() + '/api/qc/state' + since, { cache: 'no-store' });
+            const res = await fetch(base + '/api/qc/state' + since, { cache: 'no-store' });
+            if (res.status === 401) {
+              this.setSyncBadge('offline', '🔒 سجّل الدخول من المنظومة الكاملة للمزامنة');
+              if (showToast) {
+                this.showConfirmation('🔒 المزامنة محمية بتسجيل الدخول — يرجى الدخول من المنظومة الكاملة.');
+              }
+              return;
+            }
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             if (data.revision) this.syncRev = data.revision;
@@ -1144,13 +1153,22 @@
         },
 
         async postSharedEndpoint(path, payload) {
+          const base = getSyncBaseUrl();
+          if (!base) {
+            this.setSyncBadge('offline', '🔒 محفوظ محلياً — اربط السيرفر من المنظومة الكاملة');
+            return false;
+          }
           this.setSyncBadge('saving', '🟡 جاري الحفظ في القاعدة المشتركة...');
           try {
-            const res = await fetch(getSyncBaseUrl() + path, {
+            const res = await fetch(base + path, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
+            if (res.status === 401) {
+              this.setSyncBadge('offline', '🔒 سجّل الدخول من المنظومة الكاملة لحفظ البيانات على السيرفر');
+              return false;
+            }
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             if (data.revision) this.syncRev = data.revision;
@@ -1166,13 +1184,15 @@
         },
 
         async flushPendingQueue() {
+          const base = getSyncBaseUrl();
+          if (!base) return;
           let q = [];
           try { q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch (_) { q = []; }
           if (!q.length) return;
           const remaining = [];
           for (const item of q) {
             try {
-              const res = await fetch(getSyncBaseUrl() + item.path, {
+              const res = await fetch(base + item.path, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(item.payload)

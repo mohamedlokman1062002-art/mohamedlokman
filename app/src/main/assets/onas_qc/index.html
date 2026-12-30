@@ -956,6 +956,185 @@
       flex-shrink: 0;
     }
     .step-text { font-size: 0.86rem; color: #CBD5E1; }
+
+    /* Mandatory Auth Gate & Onboarding Animations */
+    @keyframes authFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes authCardRise {
+      from { opacity: 0; transform: translateY(22px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes authPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.28); }
+      50% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+    }
+    .auth-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: radial-gradient(circle at 20% 20%, rgba(16,185,129,0.22), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(250,204,21,0.14), transparent 45%),
+                  #060b16;
+      animation: authFadeIn 0.28s ease-out;
+      overflow-y: auto;
+    }
+    .auth-gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 22px;
+      padding: 1.5rem 1.35rem;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+      animation: authCardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-brand-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 0.75rem;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #0F5132, #10B981);
+      color: var(--accent);
+      border: 1.5px solid rgba(250,204,21,0.5);
+      animation: authPulseGlow 2.4s infinite;
+    }
+    .onboarding-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(6, 11, 22, 0.88);
+      backdrop-filter: blur(8px);
+      animation: authFadeIn 0.25s ease-out;
+      overflow-y: auto;
+    }
+    .onboarding-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid rgba(16,185,129,0.45);
+      border-radius: 20px;
+      padding: 1.3rem;
+      box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+      animation: authCardRise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-locked {
+      filter: blur(6px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Classification pills & Redesigned Report/Log Cards */
+    .cls-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .cls-replace { background: rgba(59,130,246,0.22); color: #93C5FD; border: 1px solid rgba(59,130,246,0.45); }
+    .cls-repair  { background: rgba(16,185,129,0.2);  color: #86EFAC; border: 1px solid rgba(16,185,129,0.45); }
+    .cls-issue   { background: rgba(239,68,68,0.22);  color: #FCA5A5; border: 1px solid rgba(239,68,68,0.45); }
+
+    .report-card-modern {
+      background: linear-gradient(180deg, rgba(15,23,42,0.98), rgba(15,23,42,0.92));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.28);
+    }
+    .report-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+      margin-bottom: 0.65rem;
+    }
+    .report-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .report-meta-chip {
+      background: var(--surface-2);
+      border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 10px;
+      padding: 0.42rem 0.6rem;
+      font-size: 0.76rem;
+      color: #CBD5E1;
+    }
+    .report-meta-chip strong { color: #F8FAFC; display: block; font-size: 0.8rem; }
+    .defect-row-card {
+      background: rgba(30,41,59,0.72);
+      border: 1px solid rgba(148,163,184,0.18);
+      border-right: 3px solid var(--danger);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.8rem;
+    }
+    .defect-row-card.fixed { border-right-color: var(--success); }
+    .log-card-modern {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+    .log-entry-row {
+      background: rgba(15,23,42,0.7);
+      border: 1px solid rgba(148,163,184,0.14);
+      border-radius: 9px;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      margin-bottom: 0.35rem;
+      line-height: 1.55;
+    }
+    .stage-pill.issue { background: rgba(239,68,68,0.2); color: #FCA5A5; border-color: rgba(239,68,68,0.45); }
+    .placeholder-warn {
+      background: rgba(245,158,11,0.14);
+      border: 1px dashed rgba(250,204,21,0.55);
+      color: #FDE68A;
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .team-user-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+    }
   </style>
 
   <!-- Three.js & OrbitControls + Interactive PCB 3D Engine + Offline QR + ODC-4L & FCT BOMs -->
@@ -985,57 +1164,33 @@
       "OAM-251", "OAM-250", "OAM-252", "ODM-250", "INB", "OTC", "UI"
     ];
 
-    const ACCOUNTS = [
-      {
-        id: "acc_engineer",
-        name: "المهندس / مشرف قسم الجودة",
-        role: "engineer",
-        pin: "1234",
-        badge: "👨‍💼",
-        desc: "مطلوب كلمة المرور عند التبديل • صلاحية كاملة"
-      },
-      {
-        id: "acc_naema",
-        name: "نعيمة (Naema)",
-        role: "worker",
-        pin: "1111",
-        badge: "👷‍♀️",
-        desc: "مطلوب كلمة المرور عند التبديل • فحص وصيانة"
-      },
-      {
-        id: "acc_ashraqat",
-        name: "اشرقت (Ashraqat)",
-        role: "worker",
-        pin: "2222",
-        badge: "👷‍♀️",
-        desc: "مطلوب كلمة المرور عند التبديل • فحص وصيانة"
-      },
-      {
-        id: "acc_asmaa",
-        name: "اسماء (Asmaa)",
-        role: "worker",
-        pin: "3333",
-        badge: "👷‍♀️",
-        desc: "مطلوب كلمة المرور عند التبديل • فحص وصيانة"
-      }
+    const TEAM_TEMPLATES = [
+      { username: "naema", name: "نعيمة (Naema)", role: "worker", badge: "👷‍♀️" },
+      { username: "ashraqat", name: "أشرقت (Ashraqat)", role: "worker", badge: "👷‍♀️" },
+      { username: "asmaa", name: "أسماء (Asmaa)", role: "worker", badge: "👷‍♀️" }
     ];
 
-    // One-time clean-slate reset so previously tested board numbers and maintenance logs are wiped
-    if (localStorage.getItem('onas_qc_sep_clean_v1') !== '1') {
-      localStorage.removeItem('onas_qc_sep_projects');
-      localStorage.removeItem('onas_qc_sep_boards');
-      localStorage.removeItem('onas_qc_sep_logs');
-      localStorage.removeItem('onas_qc_sep_imb_boards');
-      localStorage.setItem('onas_qc_sep_clean_v1', '1');
+    // Zero-seed clean slate reset (v2): wipe old local demo/test records & never auto-login
+    if (localStorage.getItem('onas_qc_clean_v2') !== '1') {
+      [
+        'onas_qc_sep_projects', 'onas_qc_sep_boards', 'onas_qc_sep_logs',
+        'onas_qc_sep_imb_boards', 'onas_qc_sep_dispatches', 'onas_qc_sep_active_user',
+        'onas_qc_pending_queue', 'onas_qc_shared_rev', 'onas_qc_last_sync_at'
+      ].forEach(k => localStorage.removeItem(k));
+      localStorage.setItem('onas_qc_clean_v2', '1');
     }
 
-    let localProjects = JSON.parse(localStorage.getItem('onas_qc_sep_projects') || '[]');
-    let localBoards = JSON.parse(localStorage.getItem('onas_qc_sep_boards') || '[]');
-    let localWorkLogs = JSON.parse(localStorage.getItem('onas_qc_sep_logs') || '[]');
-    let imbBoards = JSON.parse(localStorage.getItem('onas_qc_sep_imb_boards') || '{}');
-    let localDispatches = JSON.parse(localStorage.getItem('onas_qc_sep_dispatches') || '[]');
-    let customDatasheets = JSON.parse(localStorage.getItem('onas_qc_sep_datasheets') || '[]');
-    let customPartsByModel = JSON.parse(localStorage.getItem('onas_qc_sep_custom_parts') || '{}');
+    // Strict in-memory state until server authentication succeeds (zero pre-login data exposure)
+    let authToken = null;
+    let serverUsers = [];
+    let storageBackendLabel = '';
+    let localProjects = [];
+    let localBoards = [];
+    let localWorkLogs = [];
+    let imbBoards = {};
+    let localDispatches = [];
+    let customDatasheets = [];
+    let customPartsByModel = {};
     let selectedReportSerials = new Set();
     let currentFilteredReportList = [];
     let pendingActionContext = null;
@@ -1175,8 +1330,8 @@
       { id: 'fct_bi_rtc', ref: 'BT1 / Y1 / U25 / U26', marking: 'RTC & Battery', value: 'Battery Holder + 32.768KHz + DS1307Z+ + AT24C32', footprint: 'BS-621 + SOIC-8', mpn: 'DS1307Z+', side: 'Top (RTC)', board: 'FCT-XXX v28ONAS', compFocusId: 'FCT_BT1', role: 'دائرة الساعة والذاكرة: قاعدة البطارية BT1 وكريستالة Y1 وآي سي DS1307 (U25) وEEPROM (U26).' }
     ];
 
-    // Default active profile on first open; switching to any other profile requires its PIN
-    let currentUser = JSON.parse(localStorage.getItem('onas_qc_sep_active_user') || 'null') || { ...ACCOUNTS[1] };
+    // Authenticated user lives strictly in JS memory (never auto-logged in)
+    let currentUser = null;
     let pendingLoginAccount = null;
 
     let imbEngine = null;
@@ -1194,9 +1349,55 @@
     let currentVoiceData = null;
     let currentPhotoData = null;
 
+    function formatTime12h(dateInput) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput || Date.now());
+      if (isNaN(d.getTime())) return '';
+      let h = d.getHours();
+      const m = String(d.getMinutes()).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12;
+      if (h === 0) h = 12;
+      return `${h}:${m} ${ampm}`;
+    }
+
+    function formatDateEn(dateInput) {
+      const d = dateInput instanceof Date ? dateInput : new Date(dateInput || Date.now());
+      if (isNaN(d.getTime())) return '';
+      return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    function formatDateTime12h(value, fallbackMs) {
+      if (typeof fallbackMs === 'number' && fallbackMs > 0) {
+        const d = new Date(fallbackMs);
+        if (!isNaN(d.getTime())) return `${formatDateEn(d)} • ${formatTime12h(d)}`;
+      }
+      if (!value) return '-';
+      const s = String(value).trim();
+      if (/\b(AM|PM)\b/i.test(s)) return s;
+      const m = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/);
+      if (m) {
+        let h = parseInt(m[4], 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${m[1]}/${m[2]}/${m[3]} • ${h}:${m[5]} ${ampm}`;
+      }
+      return s;
+    }
+
+    function getClassificationMeta(cls, actionText) {
+      const raw = String(cls || '').trim();
+      if (raw === 'تغيير') return { label: 'تغيير', css: 'cls-replace', icon: '🔄' };
+      if (raw === 'إصلاح') return { label: 'إصلاح', css: 'cls-repair', icon: '🔧' };
+      if (raw === 'مشكلة') return { label: 'مشكلة', css: 'cls-issue', icon: '⚠️' };
+      const act = String(actionText || '');
+      if (/تغيير|استبدال|replace/i.test(act)) return { label: 'تغيير', css: 'cls-replace', icon: '🔄' };
+      if (/إعادة لحام|إصلاح|re-solder|repair/i.test(act)) return { label: 'إصلاح', css: 'cls-repair', icon: '🔧' };
+      return { label: 'مشكلة', css: 'cls-issue', icon: '⚠️' };
+    }
+
     function nowFormatted() {
       const d = new Date();
-      return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      return `${formatDateEn(d)} ${formatTime12h(d)}`;
     }
 
     function escapeHtml(str) {
@@ -1311,23 +1512,209 @@
     localWorkLogs = consolidateLogsArray(localWorkLogs);
 
     window.App = {
-      ACCOUNTS,
+      TEAM_TEMPLATES,
       BOARD_MODELS,
       stageStatus: {
         smt: { notes: '', confirmed: false },
         tht: { notes: '', confirmed: false },
-        func: { notes: '', confirmed: false }
+        func: { notes: '', confirmed: false },
+        issue: { notes: '', confirmed: false }
       },
 
       init() {
-        this.renderAccountList('loginAccountList');
         this.renderImbModelSelector();
         this.populateEngineerFilters();
         this.populateDispatchSelects();
         this.renderReferenceStrip();
-        this.onAuthenticated(false);
+        this.lockAppToAuthGate();
+        this.checkServerAuthStatus();
+      },
 
-        // Initialize main 3D PCB viewport; maintenance engine initializes lazily on tab switch
+      getDefaultSyncOrigin() {
+        const saved = (localStorage.getItem('onas_qc_sync_url') || '').trim().replace(/\/+$/, '');
+        if (saved) return saved;
+        if (window.location.hostname === 'onas-qc.local' || window.location.protocol === 'file:') {
+          return '';
+        }
+        return window.location.origin;
+      },
+
+      authHeaders(extra = {}) {
+        const h = { ...extra };
+        if (authToken) h['Authorization'] = `Bearer ${authToken}`;
+        return h;
+      },
+
+      async authFetch(url, opts = {}) {
+        return fetch(url, {
+          ...opts,
+          cache: 'no-store',
+          headers: this.authHeaders(opts.headers || {})
+        });
+      },
+
+      lockAppToAuthGate(noticeMsg) {
+        authToken = null;
+        currentUser = null;
+        serverUsers = [];
+        localProjects = [];
+        localBoards = [];
+        localWorkLogs = [];
+        imbBoards = {};
+        localDispatches = [];
+        customDatasheets = [];
+        customPartsByModel = {};
+        if (this.syncState.pollTimer) {
+          clearInterval(this.syncState.pollTimer);
+          this.syncState.pollTimer = null;
+        }
+        document.querySelector('header.navbar')?.classList.add('app-locked');
+        document.querySelector('main.container')?.classList.add('app-locked');
+        document.querySelector('nav.bottom-nav')?.classList.add('app-locked');
+        document.getElementById('onboardingOverlay')?.classList.add('hidden');
+        document.getElementById('loginModal')?.classList.remove('open');
+        const gate = document.getElementById('authGateOverlay');
+        if (gate) gate.classList.remove('hidden');
+        const serverInp = document.getElementById('authServerUrlInput');
+        if (serverInp) serverInp.value = this.getDefaultSyncOrigin();
+        const errBox = document.getElementById('authGateError');
+        if (errBox) {
+          if (noticeMsg) {
+            errBox.textContent = noticeMsg;
+            errBox.classList.remove('hidden');
+          } else {
+            errBox.classList.add('hidden');
+          }
+        }
+        this.updateSyncBadge('offline', '🔒 يتطلب تسجيل الدخول');
+      },
+
+      async checkServerAuthStatus() {
+        const origin = this.getDefaultSyncOrigin();
+        const statusEl = document.getElementById('authServerStatusBadge');
+        const setupForm = document.getElementById('authSetupForm');
+        const loginForm = document.getElementById('authLoginForm');
+        const serverWrap = document.getElementById('authServerConfigWrap');
+        if (!origin) {
+          if (statusEl) statusEl.textContent = '⚠️ أدخل رابط أو IP سيرفر ONAS QC للاتصال';
+          if (serverWrap) serverWrap.classList.remove('hidden');
+          if (setupForm) setupForm.classList.add('hidden');
+          if (loginForm) loginForm.classList.remove('hidden');
+          return;
+        }
+        try {
+          const resp = await fetch(`${origin}/api/qc/auth/status`, { cache: 'no-store' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const data = await resp.json();
+          storageBackendLabel = data.storageBackend || 'json-file';
+          if (statusEl) {
+            statusEl.textContent = storageBackendLabel === 'postgres'
+              ? '🟢 متصل بقاعدة بيانات سحابية (PostgreSQL)'
+              : '🟢 متصل بسيرفر المزامنة (تخزين مشترك على السيرفر)';
+          }
+          if (data.needsSetup) {
+            setupForm?.classList.remove('hidden');
+            loginForm?.classList.add('hidden');
+            document.getElementById('authModeSubtitle').textContent = 'الإعداد الأول — أنشئ حساب المهندس / مدير الجودة';
+          } else {
+            setupForm?.classList.add('hidden');
+            loginForm?.classList.remove('hidden');
+            document.getElementById('authModeSubtitle').textContent = 'سجّل الدخول للوصول إلى منظومة الفحص والصيانة';
+          }
+        } catch (err) {
+          if (statusEl) statusEl.textContent = '🔴 تعذر الاتصال بالسيرفر — تأكد من الرابط أو IP';
+          if (serverWrap) serverWrap.classList.remove('hidden');
+          setupForm?.classList.add('hidden');
+          loginForm?.classList.remove('hidden');
+        }
+      },
+
+      toggleAuthServerConfig() {
+        document.getElementById('authServerConfigWrap')?.classList.toggle('hidden');
+      },
+
+      async saveAuthServerUrl() {
+        const val = (document.getElementById('authServerUrlInput')?.value || '').trim().replace(/\/+$/, '');
+        if (val) localStorage.setItem('onas_qc_sync_url', val);
+        else localStorage.removeItem('onas_qc_sync_url');
+        await this.checkServerAuthStatus();
+      },
+
+      async submitFirstRunSetup(e) {
+        e.preventDefault();
+        const origin = this.getDefaultSyncOrigin();
+        const errBox = document.getElementById('authGateError');
+        if (!origin) {
+          errBox.textContent = '⚠️ أدخل رابط السيرفر أو عنوان IP أولاً.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        const username = (document.getElementById('setupUsername')?.value || '').trim();
+        const name = (document.getElementById('setupDisplayName')?.value || '').trim() || 'المهندس / مدير الجودة';
+        const password = document.getElementById('setupPassword')?.value || '';
+        const btn = document.getElementById('btnSubmitSetup');
+        if (btn) btn.disabled = true;
+        errBox.classList.add('hidden');
+        try {
+          const resp = await fetch(`${origin}/api/qc/auth/setup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, name, password })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) throw new Error(data.error || 'تعذر إنشاء الحساب');
+          await this.completeLoginSession(data.token, data.user, data.storageBackend);
+        } catch (err) {
+          errBox.textContent = '❌ ' + err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      },
+
+      async submitServerLogin(e) {
+        e.preventDefault();
+        const origin = this.getDefaultSyncOrigin();
+        const errBox = document.getElementById('authGateError');
+        if (!origin) {
+          errBox.textContent = '⚠️ أدخل رابط السيرفر أو عنوان IP أولاً.';
+          errBox.classList.remove('hidden');
+          document.getElementById('authServerConfigWrap')?.classList.remove('hidden');
+          return;
+        }
+        const username = (document.getElementById('loginUsername')?.value || '').trim();
+        const password = document.getElementById('loginPassword')?.value || '';
+        const btn = document.getElementById('btnSubmitLogin');
+        if (btn) btn.disabled = true;
+        errBox.classList.add('hidden');
+        try {
+          const resp = await fetch(`${origin}/api/qc/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) throw new Error(data.error || 'بيانات الدخول غير صحيحة');
+          document.getElementById('loginPassword').value = '';
+          await this.completeLoginSession(data.token, data.user, data.storageBackend);
+        } catch (err) {
+          errBox.textContent = '❌ ' + err.message;
+          errBox.classList.remove('hidden');
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      },
+
+      async completeLoginSession(token, user, backendKind) {
+        authToken = token;
+        currentUser = user;
+        storageBackendLabel = backendKind || storageBackendLabel || 'json-file';
+        document.getElementById('authGateOverlay')?.classList.add('hidden');
+        document.querySelector('header.navbar')?.classList.remove('app-locked');
+        document.querySelector('main.container')?.classList.remove('app-locked');
+        document.querySelector('nav.bottom-nav')?.classList.remove('app-locked');
+
+        this.onAuthenticated(false);
         this.initImb3dEngines();
         this.updateBoardModeNotice();
         this.renderCustomPartsStrip();
@@ -1340,46 +1727,85 @@
         this.renderImbDefectSheet();
         this.renderMaintenanceBoardList();
 
-        // Start live multi-user shared sync (REST + SSE + offline write-ahead queue)
-        this.initSharedSync();
+        await this.initSharedSync();
+        if (currentUser && currentUser.role === 'engineer') {
+          this.loadServerUsers();
+        }
+        this.openOnboardingHub();
       },
 
-      getDefaultSyncOrigin() {
-        const saved = (localStorage.getItem('onas_qc_sync_url') || '').trim().replace(/\/+$/, '');
-        if (saved) return saved;
-        if (window.location.hostname === 'onas-qc.local' || window.location.protocol === 'file:') {
-          return 'https://ais-dev-agwmx5r2g7acexvur4fjxa-611670178441.europe-west3.run.app';
+      async logoutUser() {
+        const origin = this.getDefaultSyncOrigin();
+        if (origin && authToken) {
+          try {
+            await this.authFetch(`${origin}/api/qc/auth/logout`, { method: 'POST' });
+          } catch (_) {}
         }
-        return window.location.origin;
+        this.closeLoginModal();
+        this.lockAppToAuthGate();
+        this.checkServerAuthStatus();
+      },
+
+      openOnboardingHub() {
+        const hub = document.getElementById('onboardingOverlay');
+        if (!hub) return;
+        const sel = document.getElementById('onbModelSelect');
+        if (sel) {
+          sel.innerHTML = BOARD_MODELS.map(m => `<option value="${escapeHtml(m)}" ${m === currentImbModel ? 'selected' : ''}>${escapeHtml(m)}</option>`).join('');
+        }
+        const snInp = document.getElementById('onbSerialInput');
+        if (snInp) snInp.value = currentImbSerial || '';
+        const srvEl = document.getElementById('onbServerStatusText');
+        if (srvEl) {
+          const origin = this.getDefaultSyncOrigin() || 'غير محدد';
+          srvEl.textContent = `${this.syncState.mode === 'online' ? '🟢 متصل' : '🔴 غير متصل'} • ${origin} (${storageBackendLabel === 'postgres' ? 'PostgreSQL' : 'Server DB'})`;
+        }
+        const userEl = document.getElementById('onbWelcomeUser');
+        if (userEl && currentUser) {
+          userEl.textContent = `أهلاً ${currentUser.badge || ''} ${currentUser.name}`;
+        }
+        hub.classList.remove('hidden');
+      },
+
+      launchFromOnboarding(targetTab) {
+        const mod = document.getElementById('onbModelSelect')?.value || currentImbModel;
+        const sn = (document.getElementById('onbSerialInput')?.value || '').trim();
+        this.onImbModelChange(mod);
+        if (sn) {
+          const imbSnInp = document.getElementById('imbSerialInput');
+          if (imbSnInp) imbSnInp.value = sn;
+          this.onImbSerialChange(sn);
+          const qcSn = document.getElementById('boardSerial');
+          if (qcSn) qcSn.value = sn;
+        }
+        const qcMod = document.getElementById('boardModel');
+        if (qcMod && mod) qcMod.value = mod;
+        document.getElementById('onboardingOverlay')?.classList.add('hidden');
+        this.switchTab(targetTab || 'imb3d');
       },
 
       syncState: {
-        revision: parseInt(localStorage.getItem('onas_qc_shared_rev') || '0', 10) || 0,
-        lastSyncAt: localStorage.getItem('onas_qc_last_sync_at') || '-',
+        revision: 0,
+        lastSyncAt: '-',
         mode: 'saving', // 'online' | 'saving' | 'offline'
-        eventSource: null,
         pollTimer: null,
         flushing: false
       },
 
+      pendingQueue: [],
+
       getPendingQueue() {
-        try {
-          const arr = JSON.parse(localStorage.getItem('onas_qc_pending_queue') || '[]');
-          return Array.isArray(arr) ? arr : [];
-        } catch (_) {
-          return [];
-        }
+        return Array.isArray(this.pendingQueue) ? this.pendingQueue : [];
       },
 
       setPendingQueue(queue) {
-        localStorage.setItem('onas_qc_pending_queue', JSON.stringify(queue || []));
+        this.pendingQueue = Array.isArray(queue) ? queue : [];
         this.updateSyncBadge();
       },
 
       enqueueSyncOp(path, payload) {
-        const q = this.getPendingQueue();
-        q.push({ id: 'q_' + Date.now() + '_' + Math.floor(Math.random() * 1000), path, payload, ts: Date.now() });
-        this.setPendingQueue(q);
+        this.pendingQueue.push({ id: 'q_' + Date.now() + '_' + Math.floor(Math.random() * 1000), path, payload, ts: Date.now() });
+        this.updateSyncBadge();
       },
 
       updateSyncBadge(modeOverride, customLabel) {
@@ -1392,11 +1818,11 @@
           if (customLabel) {
             badge.textContent = customLabel;
           } else if (this.syncState.mode === 'online') {
-            badge.textContent = pendingLen > 0 ? `🟡 متزامن (${pendingLen} معلق)` : '🟢 متزامن';
+            badge.textContent = pendingLen > 0 ? `🟡 متزامن (${pendingLen} معلق)` : '🟢 متصل بالسيرفر';
           } else if (this.syncState.mode === 'saving') {
             badge.textContent = '🟡 جاري الحفظ...';
           } else {
-            badge.textContent = pendingLen > 0 ? `🔴 أوفلاين (${pendingLen})` : '🔴 أوفلاين (محلي)';
+            badge.textContent = pendingLen > 0 ? `🔴 غير متصل (${pendingLen} معلق)` : '🔴 غير متصل بالسيرفر';
           }
         }
         const modalRev = document.getElementById('syncModalRevision');
@@ -1408,57 +1834,28 @@
         if (modalPending) modalPending.textContent = String(pendingLen);
         if (modalStatus) {
           modalStatus.textContent = this.syncState.mode === 'online'
-            ? '🟢 متصل بالسيرفر المشترك — التزامن الفوري نشط بين جميع المستخدمين'
-            : (this.syncState.mode === 'saving' ? '🟡 جاري الاتصال والمزامنة...' : '🔴 تعذر الوصول للسيرفر — التعديلات محفوظة محلياً وستُرفع تلقائياً عند الاتصال');
+            ? `🟢 متصل بالسيرفر المشترك (${storageBackendLabel === 'postgres' ? 'PostgreSQL' : 'Server JSON DB'}) — التزامن الفوري نشط`
+            : (this.syncState.mode === 'saving' ? '🟡 جاري الاتصال وحفظ البيانات...' : '🔴 تعذر الوصول للسيرفر — تحقق من رابط/IP السيرفر');
         }
       },
 
       applySharedState(data, forceRender) {
         if (!data || typeof data !== 'object') return;
         const incomingRev = typeof data.revision === 'number' ? data.revision : 0;
-        const serverHasMoreData =
-          (data.imbBoards && Object.keys(data.imbBoards).length > Object.keys(imbBoards || {}).length) ||
-          (Array.isArray(data.localWorkLogs) && data.localWorkLogs.length > (localWorkLogs || []).length) ||
-          (Array.isArray(data.localDispatches) && data.localDispatches.length > (localDispatches || []).length);
-
-        if (!forceRender && incomingRev > 0 && incomingRev === this.syncState.revision && !serverHasMoreData) {
+        if (!forceRender && incomingRev > 0 && incomingRev === this.syncState.revision) {
           return;
         }
-
-        if (data.imbBoards && typeof data.imbBoards === 'object') {
-          imbBoards = data.imbBoards;
-          localStorage.setItem('onas_qc_sep_imb_boards', JSON.stringify(imbBoards));
-        }
-        if (Array.isArray(data.localBoards)) {
-          localBoards = data.localBoards;
-          localStorage.setItem('onas_qc_sep_boards', JSON.stringify(localBoards));
-        }
-        if (Array.isArray(data.localWorkLogs)) {
-          localWorkLogs = consolidateLogsArray(data.localWorkLogs);
-          localStorage.setItem('onas_qc_sep_logs', JSON.stringify(localWorkLogs));
-        }
-        if (Array.isArray(data.localProjects)) {
-          localProjects = data.localProjects;
-          localStorage.setItem('onas_qc_sep_projects', JSON.stringify(localProjects));
-        }
-        if (Array.isArray(data.localDispatches)) {
-          localDispatches = data.localDispatches;
-          localStorage.setItem('onas_qc_sep_dispatches', JSON.stringify(localDispatches));
-        }
-        if (Array.isArray(data.customDatasheets)) {
-          customDatasheets = data.customDatasheets;
-          localStorage.setItem('onas_qc_sep_datasheets', JSON.stringify(customDatasheets));
-        }
-        if (data.customPartsByModel && typeof data.customPartsByModel === 'object') {
-          customPartsByModel = data.customPartsByModel;
-          localStorage.setItem('onas_qc_sep_custom_parts', JSON.stringify(customPartsByModel));
-        }
+        if (data.storageBackend) storageBackendLabel = data.storageBackend;
+        if (data.imbBoards && typeof data.imbBoards === 'object') imbBoards = data.imbBoards;
+        if (Array.isArray(data.localBoards)) localBoards = data.localBoards;
+        if (Array.isArray(data.localWorkLogs)) localWorkLogs = consolidateLogsArray(data.localWorkLogs);
+        if (Array.isArray(data.localProjects)) localProjects = data.localProjects;
+        if (Array.isArray(data.localDispatches)) localDispatches = data.localDispatches;
+        if (Array.isArray(data.customDatasheets)) customDatasheets = data.customDatasheets;
+        if (data.customPartsByModel && typeof data.customPartsByModel === 'object') customPartsByModel = data.customPartsByModel;
 
         this.syncState.revision = incomingRev || this.syncState.revision;
         this.syncState.lastSyncAt = data.updatedAt || nowFormatted();
-        localStorage.setItem('onas_qc_shared_rev', String(this.syncState.revision));
-        localStorage.setItem('onas_qc_last_sync_at', this.syncState.lastSyncAt);
-
         this.refreshAllViewsFromState();
       },
 
@@ -1468,9 +1865,7 @@
         this.renderCustomPartsStrip();
         this.syncCustomPartsToEngine(imbEngine, currentImbModel);
         this.renderImbDefectSheet();
-        if (imbEngine) {
-          imbEngine.setDefects(this.getImbDefectsForSerial(currentImbSerial));
-        }
+        if (imbEngine) imbEngine.setDefects(this.getImbDefectsForSerial(currentImbSerial));
         this.renderMaintenanceBoardList();
         this.renderDispatchLog();
         this.renderDailyLog();
@@ -1478,13 +1873,23 @@
       },
 
       async pullSharedState(forceFull) {
+        if (!authToken) return false;
         const origin = this.getDefaultSyncOrigin();
+        if (!origin) {
+          this.updateSyncBadge('offline');
+          return false;
+        }
         const revParam = forceFull ? '' : `?sinceRev=${this.syncState.revision || 0}`;
         try {
-          const resp = await fetch(`${origin}/api/qc/state${revParam}`, { cache: 'no-store' });
+          const resp = await this.authFetch(`${origin}/api/qc/state${revParam}`);
+          if (resp.status === 401) {
+            this.lockAppToAuthGate('انتهت جلسة الدخول — يرجى تسجيل الدخول مرة أخرى.');
+            return false;
+          }
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           const json = await resp.json();
           if (json && json.ok) {
+            if (json.storageBackend) storageBackendLabel = json.storageBackend;
             if (json.changed !== false) {
               this.applySharedState(json, !!forceFull);
             } else {
@@ -1493,24 +1898,36 @@
             this.updateSyncBadge('online');
             return true;
           }
-        } catch (err) {
+        } catch (_) {
           this.updateSyncBadge('offline');
         }
         return false;
       },
 
       async postSharedOp(path, payload, skipQueueOnFail) {
+        if (!authToken) {
+          this.lockAppToAuthGate('يجب تسجيل الدخول لحفظ البيانات.');
+          return { ok: false, unauthorized: true };
+        }
         const origin = this.getDefaultSyncOrigin();
+        if (!origin) {
+          this.updateSyncBadge('offline');
+          return { ok: false, offline: true, error: 'رابط السيرفر غير محدد' };
+        }
         this.updateSyncBadge('saving');
         try {
-          const resp = await fetch(`${origin}${path}`, {
+          const resp = await this.authFetch(`${origin}${path}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
+          if (resp.status === 401) {
+            this.lockAppToAuthGate('انتهت جلسة الدخول — يرجى تسجيل الدخول مرة أخرى.');
+            return { ok: false, unauthorized: true };
+          }
           const json = await resp.json().catch(() => ({}));
           if (!resp.ok || !json.ok) {
-            if (resp.status === 400 && json.error) {
+            if ((resp.status === 400 || resp.status === 403) && json.error) {
               this.updateSyncBadge('online');
               this.showSwitchToast('⚠️ ' + json.error);
               return { ok: false, error: json.error, validationError: true };
@@ -1520,8 +1937,6 @@
           if (typeof json.revision === 'number') {
             this.syncState.revision = json.revision;
             this.syncState.lastSyncAt = json.updatedAt || nowFormatted();
-            localStorage.setItem('onas_qc_shared_rev', String(this.syncState.revision));
-            localStorage.setItem('onas_qc_last_sync_at', this.syncState.lastSyncAt);
           }
           this.updateSyncBadge('online');
           return json;
@@ -1530,12 +1945,13 @@
             this.enqueueSyncOp(path, payload);
           }
           this.updateSyncBadge('offline');
+          this.showSwitchToast('🔴 تعذر الحفظ في السيرفر — تحقق من الاتصال');
           return { ok: false, offline: true, error: err.message };
         }
       },
 
       async flushPendingQueue() {
-        if (this.syncState.flushing) return;
+        if (!authToken || this.syncState.flushing) return;
         const queue = this.getPendingQueue();
         if (queue.length === 0) return;
         this.syncState.flushing = true;
@@ -1553,7 +1969,7 @@
           this.setPendingQueue(remaining);
           if (remaining.length === 0) {
             await this.pullSharedState(true);
-            this.showSwitchToast('🟢 تمت مزامنة جميع التعديلات المعلقة مع السيرفر المشترك');
+            this.showSwitchToast('🟢 تمت مزامنة جميع التعديلات المعلقة مع السيرفر');
           }
         } finally {
           this.syncState.flushing = false;
@@ -1575,76 +1991,23 @@
         });
       },
 
-      connectSseStream() {
-        const origin = this.getDefaultSyncOrigin();
-        if (this.syncState.eventSource) {
-          try { this.syncState.eventSource.close(); } catch (_) {}
-          this.syncState.eventSource = null;
-        }
-        if (typeof EventSource === 'undefined') return;
-        try {
-          const es = new EventSource(`${origin}/api/qc/events`);
-          this.syncState.eventSource = es;
-          es.addEventListener('connected', (ev) => {
-            this.updateSyncBadge('online');
-            this.flushPendingQueue();
-            try {
-              const info = JSON.parse(ev.data || '{}');
-              if (info.revision && info.revision !== this.syncState.revision) {
-                this.pullSharedState(true);
-              }
-            } catch (_) {}
-          });
-          es.addEventListener('state_updated', (ev) => {
-            try {
-              const info = JSON.parse(ev.data || '{}');
-              if (!info.revision || info.revision > this.syncState.revision) {
-                this.pullSharedState(true);
-              } else {
-                this.updateSyncBadge('online');
-              }
-            } catch (_) {
-              this.pullSharedState(true);
-            }
-          });
-          es.onerror = () => {
-            this.updateSyncBadge('offline');
-          };
-        } catch (_) {}
-      },
-
       async initSharedSync() {
         this.updateSyncBadge('saving');
-        const hasLocalPendingData =
-          Object.keys(imbBoards || {}).length > 0 ||
-          (localBoards || []).length > 0 ||
-          (localWorkLogs || []).length > 0 ||
-          (localDispatches || []).length > 0;
-
-        // First pull full state from shared backend
-        const pulled = await this.pullSharedState(true);
-        if (pulled) {
-          // If this device had offline data created before server existed, merge it upward cleanly
-          if (hasLocalPendingData && this.syncState.revision <= 1 && Object.keys(imbBoards || {}).length > 0) {
-            await this.pushLocalSnapshotToShared();
-          }
-          await this.flushPendingQueue();
-        }
-
-        this.connectSseStream();
+        await this.pullSharedState(true);
+        await this.flushPendingQueue();
 
         if (this.syncState.pollTimer) clearInterval(this.syncState.pollTimer);
         this.syncState.pollTimer = setInterval(() => {
+          if (!authToken) return;
           this.pullSharedState(false).then((ok) => {
             if (ok && this.getPendingQueue().length > 0) {
               this.flushPendingQueue();
             }
           });
-        }, 4000);
+        }, 3500);
 
         window.addEventListener('online', () => {
-          this.flushPendingQueue().then(() => this.pullSharedState(true));
-          this.connectSseStream();
+          if (authToken) this.flushPendingQueue().then(() => this.pullSharedState(true));
         });
         window.addEventListener('offline', () => {
           this.updateSyncBadge('offline');
@@ -1667,29 +2030,24 @@
         if (e) e.preventDefault();
         const inp = document.getElementById('syncEndpointInput');
         const val = (inp?.value || '').trim().replace(/\/+$/, '');
-        if (!val) {
-          localStorage.removeItem('onas_qc_sync_url');
-        } else {
-          localStorage.setItem('onas_qc_sync_url', val);
-        }
-        this.connectSseStream();
+        if (!val) localStorage.removeItem('onas_qc_sync_url');
+        else localStorage.setItem('onas_qc_sync_url', val);
         await this.flushPendingQueue();
         const ok = await this.pullSharedState(true);
-        this.showSwitchToast(ok ? '🟢 تم الاتصال بالسيرفر المشترك ومزامنة البيانات' : '🔴 تعذر الاتصال بالرابط المدخل — جاري العمل أوفلاين');
+        this.showSwitchToast(ok ? '🟢 تم الاتصال بالسيرفر المشترك ومزامنة البيانات' : '🔴 تعذر الاتصال بالرابط المدخل');
       },
 
       resetSyncEndpoint() {
         localStorage.removeItem('onas_qc_sync_url');
         const inp = document.getElementById('syncEndpointInput');
         if (inp) inp.value = this.getDefaultSyncOrigin();
-        this.connectSseStream();
         this.pullSharedState(true);
       },
 
       async triggerManualSync() {
         await this.flushPendingQueue();
         const ok = await this.pullSharedState(true);
-        this.showSwitchToast(ok ? '🟢 تم تحديث البيانات من السيرفر المشترك' : '🔴 السيرفر غير متاح حالياً — محفوظ محلياً');
+        this.showSwitchToast(ok ? '🟢 تم تحديث البيانات من السيرفر المشترك' : '🔴 السيرفر غير متاح حالياً');
       },
 
       initImb3dEngines(includeMaint) {
@@ -1742,83 +2100,113 @@
         }
       },
 
+      async loadServerUsers() {
+        const origin = this.getDefaultSyncOrigin();
+        if (!origin || !authToken || !currentUser || currentUser.role !== 'engineer') return;
+        try {
+          const resp = await this.authFetch(`${origin}/api/qc/users`);
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok && Array.isArray(data.users)) {
+            serverUsers = data.users;
+            this.renderTeamUsersList();
+          }
+        } catch (_) {}
+      },
+
+      renderTeamUsersList() {
+        const host = document.getElementById('teamUsersList');
+        if (!host) return;
+        if (!serverUsers.length) {
+          host.innerHTML = '<div style="font-size:0.78rem; color:#94A3B8; text-align:center; padding:0.5rem;">لا توجد حسابات إضافية بعد. استخدم القوالب أدناه لإضافة حسابات الفريق.</div>';
+          return;
+        }
+        host.innerHTML = serverUsers.map(u => `
+          <div class="team-user-row">
+            <div>
+              <strong>${escapeHtml(u.badge || '👷‍♀️')} ${escapeHtml(u.name)}</strong>
+              <div style="font-size:0.72rem; color:#94A3B8;" dir="ltr">${escapeHtml(u.username)} • ${u.role === 'engineer' ? 'مهندس / إدارة' : 'فنية / فحص وصيانة'}</div>
+            </div>
+            ${currentUser && u.id === currentUser.id
+              ? '<span style="font-size:0.72rem; color:#86EFAC; font-weight:800;">حسابك الحالي</span>'
+              : `<button type="button" class="btn btn-danger" style="min-height:30px; font-size:0.72rem; padding:0.2rem 0.55rem;" onclick="App.deleteTeamUser('${escapeHtml(u.id)}')">حذف</button>`
+            }
+          </div>
+        `).join('');
+      },
+
+      prefillTeamTemplate(username, name, role) {
+        const u = document.getElementById('newTeamUsername');
+        const n = document.getElementById('newTeamName');
+        const r = document.getElementById('newTeamRole');
+        const p = document.getElementById('newTeamPassword');
+        if (u) u.value = username;
+        if (n) n.value = name;
+        if (r) r.value = role || 'worker';
+        if (p) { p.value = ''; p.focus(); }
+      },
+
+      async createTeamUser(e) {
+        e.preventDefault();
+        const origin = this.getDefaultSyncOrigin();
+        const username = (document.getElementById('newTeamUsername')?.value || '').trim();
+        const name = (document.getElementById('newTeamName')?.value || '').trim();
+        const role = document.getElementById('newTeamRole')?.value || 'worker';
+        const password = document.getElementById('newTeamPassword')?.value || '';
+        try {
+          const resp = await this.authFetch(`${origin}/api/qc/users`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, name, role, password, badge: role === 'engineer' ? '👨‍💼' : '👷‍♀️' })
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            this.showSwitchToast('⚠️ ' + (data.error || 'تعذر إضافة الحساب'));
+            return;
+          }
+          serverUsers = data.users || serverUsers;
+          this.renderTeamUsersList();
+          document.getElementById('createTeamUserForm')?.reset();
+          this.showSwitchToast(`✔ تم إنشاء حساب: ${name}`);
+        } catch (err) {
+          this.showSwitchToast('🔴 تعذر الاتصال بالسيرفر');
+        }
+      },
+
+      async deleteTeamUser(userId) {
+        if (!confirm('هل تريد حذف هذا الحساب؟')) return;
+        const origin = this.getDefaultSyncOrigin();
+        try {
+          const resp = await this.authFetch(`${origin}/api/qc/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok) {
+            serverUsers = data.users || [];
+            this.renderTeamUsersList();
+            this.showSwitchToast('✔ تم حذف الحساب');
+          } else {
+            this.showSwitchToast('⚠️ ' + (data.error || 'تعذر حذف الحساب'));
+          }
+        } catch (_) {}
+      },
+
       renderAccountList(containerId) {
         const host = document.getElementById(containerId);
         if (!host) return;
-        host.innerHTML = '';
-        ACCOUNTS.forEach(acc => {
-          const isCurrent = currentUser && currentUser.id === acc.id;
-          const isPending = pendingLoginAccount && pendingLoginAccount.id === acc.id;
-          const div = document.createElement('div');
-          div.className = 'account-card' + ((isPending || (!pendingLoginAccount && isCurrent)) ? ' selected' : '');
-          div.onclick = () => this.selectLoginAccount(acc.id);
-          div.innerHTML = `
+        if (!currentUser) {
+          host.innerHTML = '';
+          return;
+        }
+        host.innerHTML = `
+          <div class="account-card selected">
             <div style="display:flex; align-items:center; gap:0.65rem;">
-              <div style="font-size:1.45rem;">${acc.badge}</div>
+              <div style="font-size:1.55rem;">${escapeHtml(currentUser.badge || '👤')}</div>
               <div>
-                <div style="font-weight:800; font-size:0.9rem; color:#F8FAFC;">${acc.name}</div>
-                <div style="font-size:0.74rem; color:#94A3B8;">${isCurrent ? 'الحساب النشط حالياً' : acc.desc}</div>
+                <div style="font-weight:900; font-size:0.95rem; color:#F8FAFC;">${escapeHtml(currentUser.name)}</div>
+                <div style="font-size:0.74rem; color:#94A3B8;" dir="ltr">${escapeHtml(currentUser.username || '')} • ${currentUser.role === 'engineer' ? 'صلاحية كاملة (مهندس/مدير)' : 'فحص وصيانة'}</div>
               </div>
             </div>
-            <span style="font-size:0.72rem; color:${isCurrent ? 'var(--primary)' : 'var(--accent)'}; font-weight:800;">
-              ${isCurrent ? 'نشط ✔' : '🔐 يتطلب باسورد'}
-            </span>
-          `;
-          host.appendChild(div);
-        });
-      },
-
-      selectLoginAccount(accId) {
-        const chosen = ACCOUNTS.find(a => a.id === accId);
-        if (!chosen) return;
-        if (currentUser && chosen.id === currentUser.id) {
-          this.closeLoginModal();
-          return;
-        }
-        pendingLoginAccount = chosen;
-        this.renderAccountList('loginAccountList');
-
-        const pinSec = document.getElementById('loginPinSection');
-        const targetLbl = document.getElementById('loginPinTargetLabel');
-        const pinInput = document.getElementById('loginPinInput');
-        const errEl = document.getElementById('loginPinError');
-
-        if (targetLbl) targetLbl.textContent = `🔐 أدخل كلمة المرور (PIN) لحساب: ${chosen.name}`;
-        if (errEl) errEl.classList.add('hidden');
-        if (pinSec) pinSec.classList.remove('hidden');
-        if (pinInput) {
-          pinInput.value = '';
-          setTimeout(() => pinInput.focus(), 60);
-        }
-      },
-
-      submitAccountSwitch(e) {
-        e.preventDefault();
-        if (!pendingLoginAccount) return;
-        const pinInput = document.getElementById('loginPinInput');
-        const errEl = document.getElementById('loginPinError');
-        const entered = (pinInput?.value || '').trim();
-        const isValid = entered === pendingLoginAccount.pin || (pendingLoginAccount.role === 'engineer' && entered === '2026');
-
-        if (!isValid) {
-          if (errEl) errEl.classList.remove('hidden');
-          if (pinInput) {
-            pinInput.focus();
-            pinInput.select();
-          }
-          return;
-        }
-
-        currentUser = { ...pendingLoginAccount };
-        pendingLoginAccount = null;
-        localStorage.setItem('onas_qc_sep_active_user', JSON.stringify(currentUser));
-        this.closeLoginModal();
-        this.onAuthenticated(false);
-        this.renderImbDefectSheet();
-        this.renderMaintenanceBoardList();
-        this.renderEngineerDashboard();
-        this.renderDailyLog();
-        this.showSwitchToast(`✔ تم التحويل مباشرة إلى بروفايل: ${currentUser.name}`);
+            <span style="font-size:0.74rem; color:var(--primary); font-weight:800;">نشط ✔</span>
+          </div>
+        `;
       },
 
       showSwitchToast(msg) {
@@ -1826,7 +2214,7 @@
         if (!toast) {
           toast = document.createElement('div');
           toast.id = 'onasProfileToast';
-          toast.style.cssText = 'position:fixed; top:86px; left:50%; transform:translateX(-50%); background:#0F5132; color:#FACC15; border:1px solid #10B981; padding:0.6rem 1.2rem; border-radius:12px; font-weight:800; font-size:0.85rem; z-index:1100; box-shadow:0 10px 25px rgba(0,0,0,0.45); transition:opacity 0.25s;';
+          toast.style.cssText = 'position:fixed; top:86px; left:50%; transform:translateX(-50%); background:#0F5132; color:#FACC15; border:1px solid #10B981; padding:0.6rem 1.2rem; border-radius:12px; font-weight:800; font-size:0.85rem; z-index:2700; box-shadow:0 10px 25px rgba(0,0,0,0.45); transition:opacity 0.25s;';
           document.body.appendChild(toast);
         }
         toast.textContent = msg;
@@ -1838,30 +2226,23 @@
       },
 
       openLoginSwitch() {
-        pendingLoginAccount = null;
-        document.getElementById('loginPinSection')?.classList.add('hidden');
-        document.getElementById('loginPinError')?.classList.add('hidden');
-        const pinInput = document.getElementById('loginPinInput');
-        if (pinInput) pinInput.value = '';
         this.renderAccountList('loginAccountList');
+        const isEng = !!(currentUser && currentUser.role === 'engineer');
+        document.getElementById('teamManagementPanel')?.classList.toggle('hidden', !isEng);
+        if (isEng) this.loadServerUsers();
         document.getElementById('loginModal').classList.add('open');
       },
 
       closeLoginModal() {
-        pendingLoginAccount = null;
-        document.getElementById('loginPinSection')?.classList.add('hidden');
-        document.getElementById('loginPinError')?.classList.add('hidden');
         document.getElementById('loginModal').classList.remove('open');
       },
 
       async clearAllTestData() {
-        if (!confirm('هل تريد مسح جميع البوردات وسجلات الصيانة والمشاريع وسجل الخروج من قاعدة البيانات المشتركة؟')) return;
-        localStorage.removeItem('onas_qc_sep_projects');
-        localStorage.removeItem('onas_qc_sep_boards');
-        localStorage.removeItem('onas_qc_sep_logs');
-        localStorage.removeItem('onas_qc_sep_imb_boards');
-        localStorage.removeItem('onas_qc_sep_dispatches');
-        localStorage.setItem('onas_qc_sep_clean_v1', '1');
+        if (!currentUser || currentUser.role !== 'engineer') {
+          this.showSwitchToast('⚠️ مسح البيانات متاح للمهندس / المدير فقط');
+          return;
+        }
+        if (!confirm('هل تريد مسح جميع البوردات وسجلات الصيانة والمشاريع وسجل الخروج من السيرفر المشترك؟')) return;
         localProjects = [];
         localBoards = [];
         localWorkLogs = [];
@@ -1880,8 +2261,8 @@
         this.renderDailyLog();
         this.renderDispatchLog();
         this.renderEngineerDashboard();
-        await this.postSharedOp('/api/qc/reset', { actor: currentUser ? currentUser.name : 'المهندس' });
-        this.showSwitchToast('✔ تم تصفير ومسح جميع السجلات في السيرفر المشترك بنجاح');
+        const res = await this.postSharedOp('/api/qc/reset', { actor: currentUser.name });
+        if (res && res.ok) this.showSwitchToast('✔ تم تصفير ومسح جميع السجلات في السيرفر بنجاح');
       },
 
       onAuthenticated(showWelcome) {
@@ -2193,7 +2574,6 @@
           customPartsByModel[currentImbModel] = [];
         }
         customPartsByModel[currentImbModel].push(spec);
-        localStorage.setItem('onas_qc_sep_custom_parts', JSON.stringify(customPartsByModel));
         this.pushLocalSnapshotToShared({ replaceCustomParts: true });
 
         this.syncCustomPartsToEngine(imbEngine, currentImbModel);
@@ -2208,7 +2588,6 @@
       deleteCustomPart(partId) {
         const arr = customPartsByModel[currentImbModel] || [];
         customPartsByModel[currentImbModel] = arr.filter(p => p.id !== partId);
-        localStorage.setItem('onas_qc_sep_custom_parts', JSON.stringify(customPartsByModel));
         this.pushLocalSnapshotToShared({ replaceCustomParts: true });
         this.syncCustomPartsToEngine(imbEngine, currentImbModel);
         this.renderCustomPartsStrip();
@@ -2221,42 +2600,36 @@
 
         // 1. Universal Input / Back Channel with selected Primary Mode (AI / DI / NTC)
         if (primaryChannelMode === 'Analog Input (أنالوج إنبوت)') {
+          const grpNum = comp && comp.uiGroup ? comp.uiGroup : (comp && comp.channelNum ? Math.ceil(comp.channelNum / 4) : 1);
+          const lmRef = grpNum === 1 ? 'U1' : (grpNum === 2 ? 'U2' : 'U3');
           return {
-            title: 'اختر وضع اختبار Analog Input (أنالوج إنبوت):',
+            title: `2. خيارات Analog Input — مرتبط بشريحة ${lmRef} (LM324NSRG4):`,
             subModes: [
-              { id: 'ai_0_10v', label: '📊 جهد 0-10V (Voltage 0-10V)', modeValue: 'Voltage (0-10V)', defaultAction: 'فحص دخل الجهد 0-10V / تغيير LM (0-10V Voltage Check)', actions: ['فحص دخل الجهد 0-10V (Voltage 0-10V Check)', 'تغيير LM (Replace LM IC)', 'إعادة لحام (Re-solder)', 'تغيير ESP (Replace ESP module)', 'استبدال مكون (Replace Component)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ai_4_20ma', label: '⚡ تيار 4-20mA (Current 4-20mA)', modeValue: 'Current (4-20mA)', defaultAction: 'فحص دخل التيار 4-20mA / مقاومة التحويل (Current 4-20mA Check)', actions: ['فحص دخل التيار 4-20mA (Current 4-20mA Check)', 'تغيير مقاومة التحويل / LM (Replace Shunt/LM)', 'إعادة لحام (Re-solder)', 'استبدال مكون (Replace Component)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ai_signal_fault', label: '🔍 فحص الإشارة وتسجيل العطل (Signal Check & Fault)', modeValue: 'Signal Check & Fault', defaultAction: 'عطل إشارة Analog Input (Signal Check & Fault)', actions: ['عطل إشارة Analog Input (Signal Check & Fault)', 'تغيير LM (Replace LM IC)', 'إعادة لحام (Re-solder)', 'تغيير ESP (Replace ESP module)', 'إرسال للصيانة (Send to Maintenance)'] }
+              { id: 'ai_lm', label: `🔄 تغيير LM (${lmRef} — LM324NSRG4)`, modeValue: `Analog Input • ${lmRef} (LM324NSRG4)`, defaultAction: `تغيير LM (${lmRef} — LM324NSRG4)`, actions: [`تغيير LM (${lmRef} — LM324NSRG4)`, 'تغيير Capacitor (0.1uF — C*)', 'تغيير [Placeholder: SB — غير موجود في BOM الحالي، يرجى التأكيد]', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'ai_cap', label: '⚡ تغيير Capacitor (0.1uF — C*)', modeValue: `Analog Input • Capacitor (${lmRef})`, defaultAction: 'تغيير Capacitor (0.1uF — C*)', actions: ['تغيير Capacitor (0.1uF — C*)', `تغيير LM (${lmRef} — LM324NSRG4)`, 'تغيير [Placeholder: SB — غير موجود في BOM الحالي، يرجى التأكيد]', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'ai_sb', label: '⚠️ Placeholder: SB (غير موجود في BOM الحالي — يرجى التأكيد)', modeValue: 'Analog Input • SB [Placeholder]', defaultAction: 'تغيير [Placeholder: SB — غير موجود في BOM الحالي، يرجى التأكيد]', actions: ['تغيير [Placeholder: SB — غير موجود في BOM الحالي، يرجى التأكيد]', `تغيير LM (${lmRef} — LM324NSRG4)`, 'تغيير Capacitor (0.1uF — C*)', 'إرسال للصيانة (Send to Maintenance)'] }
             ]
           };
         }
-        if (primaryChannelMode === 'Digital Input (ديجيتال إنبوت 0/1)') {
+        if (primaryChannelMode === 'Digital Input (ديجيتال إنبوت 0/1)' || primaryChannelMode === 'NTC (درجة الحرارة)') {
+          const modeLabel = primaryChannelMode === 'NTC (درجة الحرارة)' ? 'NTC' : 'Digital Input';
           return {
-            title: 'اختر وضع اختبار Digital Input (ديجيتال إنبوت):',
+            title: `2. خيارات ${modeLabel} (مكونات الخلف / Back Side):`,
             subModes: [
-              { id: 'di_dry', label: '🔗 اتصال جاف (Dry Contact)', modeValue: 'Dry Contact', defaultAction: 'فحص الاتصال الجاف (Dry Contact Check)', actions: ['فحص الاتصال الجاف (Dry Contact Check)', 'إعادة لحام (Re-solder)', 'تغيير الترانزيستور (Replace Transistor)', 'تغيير مقاومة / مقاومات (Replace Resistor / Resistors)', 'استبدال مكون (Replace Component)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'di_logic', label: '0️⃣1️⃣ فحص حالة المنطق 0-1 (0-1 Logic State Check)', modeValue: '0-1 Logic State Check', defaultAction: 'فحص حالة المنطق 0-1 (0-1 Logic State Check)', actions: ['فحص حالة المنطق 0-1 (0-1 Logic State Check)', 'تغيير الترانزيستور (Replace Transistor)', 'تغيير دايود (Replace Diode)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'di_fault', label: '⚠️ عطل قناة الدخل (Input Channel Fault)', modeValue: 'Input Channel Fault', defaultAction: 'عطل قناة الدخل الرقمية (Input Channel Fault)', actions: ['عطل قناة الدخل الرقمية (Input Channel Fault)', 'تغيير مقاومة / مكثف (Replace Resistor / Cap)', 'تغيير الترانزيستور (Replace Transistor)', 'تغيير LM (Replace LM IC)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
+              { id: 'di_tr', label: '🔄 تغيير Transistor (S8550 / MMBT2222A)', modeValue: `${modeLabel} • Transistor`, defaultAction: 'تغيير Transistor (S8550 / MMBT2222A)', actions: ['تغيير Transistor (S8550 / MMBT2222A)', 'تغيير Resistor (10K / 20K / 4.7K / 1K)', 'تغيير Capacitors (0.1uF — C*)', 'تغيير Diode (BZT52C3V6S / M7 / SS34)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'di_res', label: '⚡ تغيير Resistor (10K / 20K / 4.7K / 1K)', modeValue: `${modeLabel} • Resistor`, defaultAction: 'تغيير Resistor (10K / 20K / 4.7K / 1K)', actions: ['تغيير Resistor (10K / 20K / 4.7K / 1K)', 'تغيير Capacitors (0.1uF — C*)', 'تغيير Transistor (S8550 / MMBT2222A)', 'تغيير Diode (BZT52C3V6S / M7 / SS34)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'di_cap', label: '🔋 تغيير Capacitors (0.1uF — C*)', modeValue: `${modeLabel} • Capacitor`, defaultAction: 'تغيير Capacitors (0.1uF — C*)', actions: ['تغيير Capacitors (0.1uF — C*)', 'تغيير Resistor (10K / 20K / 4.7K / 1K)', 'تغيير Transistor (S8550 / MMBT2222A)', 'تغيير Diode (BZT52C3V6S / M7 / SS34)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'di_diode', label: '🔺 تغيير Diode (BZT52C3V6S / M7 / SS34)', modeValue: `${modeLabel} • Diode`, defaultAction: 'تغيير Diode (BZT52C3V6S / M7 / SS34)', actions: ['تغيير Diode (BZT52C3V6S / M7 / SS34)', 'تغيير Transistor (S8550 / MMBT2222A)', 'تغيير Resistor (10K / 20K / 4.7K / 1K)', 'تغيير Capacitors (0.1uF — C*)', 'إرسال للصيانة (Send to Maintenance)'] }
             ]
           };
         }
-        if (primaryChannelMode === 'NTC (درجة الحرارة)') {
+        if (primaryChannelMode && primaryChannelMode.startsWith('AO')) {
           return {
-            title: 'اختر وضع اختبار حساس الحرارة NTC:',
+            title: '2. اختر الاستبدال / الإصلاح (مرتبط بـ U13 / U14 — LM324NSRG4):',
             subModes: [
-              { id: 'ntc_10k', label: '🌡️ حساس NTC 10K', modeValue: 'NTC 10K', defaultAction: 'فحص قراءة حساس NTC 10K', actions: ['فحص قراءة حساس NTC 10K', 'تغيير مقاومة السحب 10kΩ (Replace Pull-up Resistor)', 'إعادة لحام (Re-solder)', 'تغيير مكثف (Replace Capacitor)', 'استبدال مكون (Replace Component)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ntc_fault', label: '📈 قراءة الحرارة وعطل الحساس/التوصيل (Temp & Sensor Fault)', modeValue: 'Temp Reading & Sensor/Wiring Fault', defaultAction: 'عطل قراءة الحرارة أو توصيل حساس NTC (Sensor/Wiring Fault)', actions: ['عطل قراءة الحرارة أو توصيل حساس NTC (Sensor/Wiring Fault)', 'فحص أطراف الروزيتة والتوصيل (Wiring / Terminal Check)', 'تغيير مقاومة / مكثف (Replace Resistor / Cap)', 'تغيير الترانزيستور (Replace Transistor)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
-            ]
-          };
-        }
-        if (primaryChannelMode === 'Analog Out (أنالوج أوت)') {
-          return {
-            title: 'اختر وضع اختبار Analog Output (أنالوج أوت بوت):',
-            subModes: [
-              { id: 'ao_volt', label: '📊 اختبار خرج جهد 0-10V (AO Voltage Test)', modeValue: 'Analog Output • Voltage Test (0-10V)', defaultAction: 'اختبار خرج جهد AO 0-10V (AO Voltage Test)', actions: ['اختبار خرج جهد AO 0-10V (AO Voltage Test)', 'تغيير LM (Replace LM IC)', 'تغيير أوب أمب (Replace Op-Amp)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ao_curr', label: '⚡ اختبار خرج تيار 4-20mA (AO Current Test)', modeValue: 'Analog Output • Current Test (4-20mA)', defaultAction: 'اختبار خرج تيار AO 4-20mA (AO Current Test)', actions: ['اختبار خرج تيار AO 4-20mA (AO Current Test)', 'تغيير مقاومة / مكثف (Replace Resistor / Cap)', 'تغيير أوب أمب (Replace Op-Amp)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ao_fault', label: '⚠️ عطل قناة الخرج (Output Channel Fault)', modeValue: 'Analog Output • Output Channel Fault', defaultAction: 'عطل قناة الخرج التناظرية (Output Channel Fault)', actions: ['عطل قناة الخرج التناظرية (Output Channel Fault)', 'تغيير LM (Replace LM IC)', 'تغيير أوب أمب (Replace Op-Amp)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ao_replace', label: '🔄 استبدال مكوّن الخرج (AO Replacement)', modeValue: 'Analog Output • Replacement', defaultAction: 'استبدال مكون قناة الخرج (Replace Component)', actions: ['استبدال مكون قناة الخرج (Replace Component)', 'تغيير LM (Replace LM IC)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
+              { id: 'ao_ic', label: '🔄 تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', modeValue: `${primaryChannelMode} • LM324NSRG4`, defaultAction: 'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', actions: ['تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', 'تغيير Resistor (0805 SMD — R*)', 'تغيير Capacitor (0.1uF / 4.7uF — C*)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'ao_res', label: '⚡ تغيير Resistor (0805 SMD — R*)', modeValue: `${primaryChannelMode} • Resistor`, defaultAction: 'تغيير Resistor (0805 SMD — R*)', actions: ['تغيير Resistor (0805 SMD — R*)', 'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', 'تغيير Capacitor (0.1uF / 4.7uF — C*)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'ao_cap', label: '🔋 تغيير Capacitor (0.1uF / 4.7uF — C*)', modeValue: `${primaryChannelMode} • Capacitor`, defaultAction: 'تغيير Capacitor (0.1uF / 4.7uF — C*)', actions: ['تغيير Capacitor (0.1uF / 4.7uF — C*)', 'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', 'تغيير Resistor (0805 SMD — R*)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
             ]
           };
         }
@@ -2264,24 +2637,24 @@
         // 2. Direct Analog Output terminals / LM output chips
         if (cat === 'ao_terminal' || cat === 'lm_output' || (!isFct && sec === 'ao')) {
           return {
-            title: '1. وضع / فحص Analog Output (أنالوج أوت بوت):',
+            title: '2. خيارات الاستبدال (مرتبطة بالـ BOM: U13 / U14 — LM324NSRG4):',
             subModes: [
-              { id: 'ao_vc', label: '📊 اختبار خرج جهد/تيار (AO Voltage/Current Output Test)', modeValue: 'Analog Output • Voltage/Current Test', defaultAction: 'اختبار خرج جهد/تيار AO (AO Voltage/Current Test)', actions: ['اختبار خرج جهد/تيار AO (AO Voltage/Current Test)', 'تغيير LM (Replace LM IC)', 'تغيير أوب أمب (Replace Op-Amp)', 'إعادة لحام (Re-solder)', 'استبدال مكون (Replace Component)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ao_fault', label: '⚠️ عطل قناة الخرج (Output Channel Fault)', modeValue: 'Analog Output • Output Channel Fault', defaultAction: 'عطل قناة الخرج (Output Channel Fault)', actions: ['عطل قناة الخرج (Output Channel Fault)', 'تغيير LM (Replace LM IC)', 'تغيير أوب أمب (Replace Op-Amp)', 'تغيير مكثف / مقاومة (Replace Cap / Resistor)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'ao_replace', label: '🔄 استبدال / تغيير آي سي الخرج (Replacement)', modeValue: 'Analog Output • Replacement', defaultAction: 'استبدال مكون (Replace Component)', actions: ['استبدال مكون (Replace Component)', 'تغيير آي سي (Replace IC / LM / Op-Amp)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
+              { id: 'ao_ic', label: '🔄 تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', modeValue: 'Analog Output • LM324NSRG4', defaultAction: 'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', actions: ['تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', 'تغيير Resistor (0805 SMD — R*)', 'تغيير Capacitor (0.1uF / 4.7uF — C*)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'ao_res', label: '⚡ تغيير Resistor (0805 SMD — R*)', modeValue: 'Analog Output • Resistor', defaultAction: 'تغيير Resistor (0805 SMD — R*)', actions: ['تغيير Resistor (0805 SMD — R*)', 'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', 'تغيير Capacitor (0.1uF / 4.7uF — C*)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'ao_cap', label: '🔋 تغيير Capacitor (0.1uF / 4.7uF — C*)', modeValue: 'Analog Output • Capacitor', defaultAction: 'تغيير Capacitor (0.1uF / 4.7uF — C*)', actions: ['تغيير Capacitor (0.1uF / 4.7uF — C*)', 'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)', 'تغيير Resistor (0805 SMD — R*)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
             ]
           };
         }
 
-        // 3. Relays & Relay Driver Section
+        // 3. Relays & Relay Driver Section (K1..K8 — ODC-4L BOM)
         if (cat === 'relay_section' || (!isFct && sec === 'relays')) {
           return {
-            title: '1. وضع / فحص الريليه (Relay Diagnostics):',
+            title: '1. خيارات الريليه المرتبطة بالـ BOM (K1..K8):',
             subModes: [
-              { id: 'rly_coil', label: '🧲 اختبار الملف ونقاط التلامس (Coil / Contact Test)', modeValue: 'Relay • Coil / Contact Test', defaultAction: 'اختبار الملف ونقاط التلامس (Coil / Contact Test)', actions: ['اختبار الملف ونقاط التلامس (Coil / Contact Test)', 'تغيير الريليه (Replace Relay)', 'تغيير IC الريليه (Replace Relay IC / Driver)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'rly_stuck', label: '🔒 ريليه معلق أو مفتوح (Relay Stuck or Open)', modeValue: 'Relay • Stuck or Open', defaultAction: 'ريليه معلق أو مفتوح (Relay Stuck or Open)', actions: ['ريليه معلق أو مفتوح (Relay Stuck or Open)', 'تغيير الريليه (Replace Relay)', 'تغيير دايود (Replace Diode)', 'تغيير الترانزيستور (Replace Transistor)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'rly_replace', label: '🔄 تغيير الريليه (Replace Relay)', modeValue: 'Relay • Replace Relay', defaultAction: 'تغيير الريليه (Replace Relay)', actions: ['تغيير الريليه (Replace Relay)', 'تغيير IC الريليه (Replace Relay IC / Driver)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
-              { id: 'rly_maint', label: '🔧 إرسال للصيانة (Send to Maintenance)', modeValue: 'Relay • Send to Maintenance', defaultAction: 'إرسال للصيانة (Send to Maintenance)', actions: ['إرسال للصيانة (Send to Maintenance)', 'تغيير الريليه (Replace Relay)', 'إعادة لحام (Re-solder)'] }
+              { id: 'rly_relay', label: '🔄 تغيير Relay (932-5VDC-SL-A 10A/0.2W)', modeValue: 'Relay • 932-5VDC-SL-A', defaultAction: 'تغيير Relay (932-5VDC-SL-A 10A/0.2W)', actions: ['تغيير Relay (932-5VDC-SL-A 10A/0.2W)', 'تغيير Transistor (MMBT2222A / U4..U20 / Q*)', 'تغيير Resistor (0805 SMD — R*)', 'تغيير Capacitor (0.1uF — C*)', 'تغيير IC (U7 — 74HC164 Shift Register)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'rly_tr', label: '⚡ تغيير Transistor (MMBT2222A / U4..U20 / Q*)', modeValue: 'Relay • Transistor MMBT2222A', defaultAction: 'تغيير Transistor (MMBT2222A / U4..U20 / Q*)', actions: ['تغيير Transistor (MMBT2222A / U4..U20 / Q*)', 'تغيير Relay (932-5VDC-SL-A 10A/0.2W)', 'تغيير Resistor (0805 SMD — R*)', 'تغيير IC (U7 — 74HC164 Shift Register)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'rly_ic', label: '🧩 تغيير IC (U7 — 74HC164 Shift Register)', modeValue: 'Relay • IC U7 (74HC164)', defaultAction: 'تغيير IC (U7 — 74HC164 Shift Register)', actions: ['تغيير IC (U7 — 74HC164 Shift Register)', 'تغيير Relay (932-5VDC-SL-A 10A/0.2W)', 'تغيير Transistor (MMBT2222A / U4..U20 / Q*)', 'تغيير Capacitor (0.1uF — C*)', 'إرسال للصيانة (Send to Maintenance)'] },
+              { id: 'rly_rc', label: '🔋 تغيير Resistor / Capacitor (0805 / 0.1uF)', modeValue: 'Relay • R / C', defaultAction: 'تغيير Resistor (0805 SMD — R*)', actions: ['تغيير Resistor (0805 SMD — R*)', 'تغيير Capacitor (0.1uF — C*)', 'تغيير Diode (M7 / SS34)', 'إعادة لحام (Re-solder)', 'إرسال للصيانة (Send to Maintenance)'] }
             ]
           };
         }
@@ -2476,25 +2849,37 @@
             }
           }
 
-          // Step 1 vs Step 2 toggle: Multi-mode Universal / Back Channel points ask Channel Mode FIRST
+          // Step 1 vs Step 2 toggle: Universal Input asks AI/DI/NTC first; Analog Output asks Problem first
           const channelCats = ['ui_terminal', 'universal_point', 'back_transistor', 'back_resistor_net', 'back_diode', 'back_pins'];
           const isChannelComp = channelCats.includes(comp.category) || comp.channelNum != null;
+          const isAoComp = comp.category === 'ao_terminal' || comp.category === 'lm_output' || comp.sectionKey === 'ao';
           const step1Wrap = document.getElementById('daStep1Wrap');
+          const step1AoWrap = document.getElementById('daStep1AoWrap');
           const step2Wrap = document.getElementById('daStep2Wrap');
           const chosenBar = document.getElementById('daChosenModeBar');
+          const clsSel = document.getElementById('daClassificationSelect');
+          if (clsSel) clsSel.value = isAoComp ? 'مشكلة' : 'تغيير';
 
-          document.querySelectorAll('#daStep1Wrap .pcb-btn-mode').forEach(b => b.classList.remove('active', 'selected'));
+          document.querySelectorAll('#daStep1Wrap .pcb-btn-mode, #daStep1AoWrap .pcb-btn-mode').forEach(b => b.classList.remove('active', 'selected'));
 
           if (isChannelComp) {
             if (roleEl) roleEl.classList.add('hidden');
             if (step1Wrap) step1Wrap.classList.remove('hidden');
+            if (step1AoWrap) step1AoWrap.classList.add('hidden');
             if (step2Wrap) step2Wrap.classList.add('hidden');
             if (chosenBar) chosenBar.classList.add('hidden');
             const linkHint = document.getElementById('daChannelLinkHint');
             if (linkHint) linkHint.classList.add('hidden');
+          } else if (isAoComp) {
+            if (roleEl && comp.roleSummary) roleEl.classList.remove('hidden');
+            if (step1Wrap) step1Wrap.classList.add('hidden');
+            if (step1AoWrap) step1AoWrap.classList.remove('hidden');
+            if (step2Wrap) step2Wrap.classList.add('hidden');
+            if (chosenBar) chosenBar.classList.add('hidden');
           } else {
             if (roleEl && comp.roleSummary) roleEl.classList.remove('hidden');
             if (step1Wrap) step1Wrap.classList.add('hidden');
+            if (step1AoWrap) step1AoWrap.classList.add('hidden');
             if (step2Wrap) step2Wrap.classList.remove('hidden');
             if (chosenBar) chosenBar.classList.add('hidden');
             const defaultSub = this.renderDiagSubModes(comp, '', true);
@@ -2522,11 +2907,19 @@
 
       backToChannelModeStep() {
         if (!pendingActionContext) return;
+        const comp = pendingActionContext.comp;
+        const isAoComp = comp && (comp.category === 'ao_terminal' || comp.category === 'lm_output' || comp.sectionKey === 'ao');
         pendingActionContext.selectedChannelType = '';
         pendingActionContext.selectedSubMode = '';
         pendingActionContext._activeSubModes = [];
-        document.getElementById('daCompRole')?.classList.add('hidden');
-        document.getElementById('daStep1Wrap')?.classList.remove('hidden');
+        if (isAoComp) {
+          document.getElementById('daStep1AoWrap')?.classList.remove('hidden');
+          document.getElementById('daStep1Wrap')?.classList.add('hidden');
+        } else {
+          document.getElementById('daCompRole')?.classList.add('hidden');
+          document.getElementById('daStep1Wrap')?.classList.remove('hidden');
+          document.getElementById('daStep1AoWrap')?.classList.add('hidden');
+        }
         document.getElementById('daStep2Wrap')?.classList.add('hidden');
         document.getElementById('daChosenModeBar')?.classList.add('hidden');
         document.getElementById('daDiagSubModeWrap')?.classList.add('hidden');
@@ -2765,6 +3158,7 @@
         }
         const notes = (document.getElementById('daNotesInput')?.value || '').trim();
         const severity = (document.getElementById('daSeveritySelect')?.value || 'متوسط').trim();
+        const classification = (document.getElementById('daClassificationSelect')?.value || 'مشكلة').trim();
         let chosenStatus = (document.getElementById('daStatusSelect')?.value || 'قيد الإصلاح').trim();
         if (openMaintAfter && chosenStatus === 'تم الإصلاح') {
           chosenStatus = 'قيد الإصلاح';
@@ -2780,6 +3174,7 @@
           section: comp.section,
           channelType,
           channelMode: channelType,
+          classification,
           severity,
           status: chosenStatus,
           defectAction: actionText,
@@ -2991,7 +3386,6 @@
         board.status = stillOpen ? 'قيد الإصلاح' : 'تم الإصلاح';
         board.updatedAt = fixedTime;
         board.updatedAtMs = tsMs;
-        localStorage.setItem('onas_qc_sep_imb_boards', JSON.stringify(imbBoards));
 
         const lbIdx = findLocalBoardIndex(serial);
         if (lbIdx >= 0) {
@@ -3000,7 +3394,6 @@
           localBoards[lbIdx].exitTimeStr = stillOpen ? 'قيد الإصلاح' : fixedTime;
           localBoards[lbIdx].history = [`[${fixedTime} - ${actorName}] صيانة (${newEntry.componentName}): ${actionText} → ${board.status}`, ...(localBoards[lbIdx].history || [])].slice(0, 15);
           localBoards[lbIdx].timestamp = tsMs;
-          localStorage.setItem('onas_qc_sep_boards', JSON.stringify(localBoards));
         }
 
         this.pushWorkLog({
@@ -3111,6 +3504,7 @@
         const chMode = payload.channelMode || payload.channelType || '';
         const compRef = payload.componentRef || payload.componentId;
         const severity = ['حرج', 'متوسط', 'منخفض'].includes(payload.severity) ? payload.severity : 'متوسط';
+        const classification = ['تغيير', 'إصلاح', 'مشكلة'].includes(payload.classification) ? payload.classification : 'مشكلة';
         const validStatuses = ['قيد الإصلاح', 'تم الإصلاح', 'تالف', 'مرفوض'];
         const defectStatus = validStatuses.includes(payload.status) ? payload.status : 'قيد الإصلاح';
         const isFixedNow = defectStatus === 'تم الإصلاح';
@@ -3125,6 +3519,7 @@
           section: payload.section || '',
           channelMode: chMode,
           channelType: chMode,
+          classification,
           severity,
           defectAction: payload.defectAction,
           notes: payload.notes || '',
@@ -3145,7 +3540,6 @@
         imbBoards[serial].status = anyOpen ? 'قيد الإصلاح' : 'تم الإصلاح';
         imbBoards[serial].updatedAt = defectObj.updatedAt;
         imbBoards[serial].updatedAtMs = tsMs;
-        localStorage.setItem('onas_qc_sep_imb_boards', JSON.stringify(imbBoards));
 
         const lbIdx = findLocalBoardIndex(serial);
         if (lbIdx >= 0) {
@@ -3153,7 +3547,6 @@
           localBoards[lbIdx].modifiedTimeStr = nowStr;
           localBoards[lbIdx].exitTimeStr = anyOpen ? 'قيد الإصلاح' : nowStr;
           localBoards[lbIdx].timestamp = tsMs;
-          localStorage.setItem('onas_qc_sep_boards', JSON.stringify(localBoards));
         }
 
         // Consolidated Work Log entry per board (local immediate render; server /api/qc/defect appends shared log)
@@ -3602,7 +3995,6 @@
         }
 
         customDatasheets = customDatasheets.slice(0, 250);
-        localStorage.setItem('onas_qc_sep_datasheets', JSON.stringify(customDatasheets));
         this.pushLocalSnapshotToShared({ replaceDatasheets: true });
         this.renderDatasheetList();
         return added;
@@ -3634,7 +4026,6 @@
 
       deleteCustomDatasheet(id) {
         customDatasheets = customDatasheets.filter(d => d.id !== id);
-        localStorage.setItem('onas_qc_sep_datasheets', JSON.stringify(customDatasheets));
         this.pushLocalSnapshotToShared({ replaceDatasheets: true });
         this.renderDatasheetList();
       },
@@ -3934,7 +4325,8 @@
           if (existing) {
             const hasPendingStage = (existing.smtNotes && !existing.smtConfirmed) ||
               (existing.thtNotes && !existing.thtConfirmed) ||
-              (existing.funcNotes && !existing.funcConfirmed);
+              (existing.funcNotes && !existing.funcConfirmed) ||
+              (existing.issueNotes && !existing.issueConfirmed);
             const resolvedStatus = imbStatus === 'قيد الإصلاح'
               ? 'قيد الإصلاح'
               : (hasPendingStage ? existing.inspectionStatus : 'تم الإصلاح');
@@ -4386,7 +4778,6 @@
         board.status = stillOpen ? 'قيد الإصلاح' : 'تم الإصلاح';
         board.updatedAt = fixedTime;
         board.updatedAtMs = fixedMs;
-        localStorage.setItem('onas_qc_sep_imb_boards', JSON.stringify(imbBoards));
 
         const lbIdx = findLocalBoardIndex(sn);
         if (lbIdx >= 0) {
@@ -4398,7 +4789,6 @@
             ...(localBoards[lbIdx].history || [])
           ].slice(0, 15);
           localBoards[lbIdx].timestamp = fixedMs;
-          localStorage.setItem('onas_qc_sep_boards', JSON.stringify(localBoards));
         }
 
         this.pushWorkLog({
@@ -4481,7 +4871,6 @@
           localWorkLogs.unshift(mergedEntry);
         }
 
-        localStorage.setItem('onas_qc_sep_logs', JSON.stringify(localWorkLogs));
         this.renderDailyLog();
 
         if (!skipRemoteSync) {
@@ -4513,7 +4902,8 @@
         const hasUnconfirmedNotes =
           (s.smt.notes && !s.smt.confirmed) ||
           (s.tht.notes && !s.tht.confirmed) ||
-          (s.func.notes && !s.func.confirmed);
+          (s.func.notes && !s.func.confirmed) ||
+          (s.issue.notes && !s.issue.confirmed);
 
         const badge = document.getElementById('boardStatusBadge');
         if (badge) {
@@ -4606,14 +4996,16 @@
         const hasUnconfirmedNotes =
           (s.smt.notes && !s.smt.confirmed) ||
           (s.tht.notes && !s.tht.confirmed) ||
-          (s.func.notes && !s.func.confirmed);
+          (s.func.notes && !s.func.confirmed) ||
+          (s.issue.notes && !s.issue.confirmed);
 
         const status = hasUnconfirmedNotes ? 'قيد الإصلاح' : 'تم الإصلاح';
         const nowStr = nowFormatted();
         const summaryNote = `[${nowStr} - ${techName}] الحالة: ${status}` +
           (s.smt.notes ? ` | SMT: ${s.smt.notes}` : '') +
           (s.tht.notes ? ` | THT: ${s.tht.notes}` : '') +
-          (s.func.notes ? ` | Function: ${s.func.notes}` : '');
+          (s.func.notes ? ` | Function: ${s.func.notes}` : '') +
+          (s.issue.notes ? ` | مشكلة/Issue: ${s.issue.notes}` : '');
 
         // Consolidate into ONE single record per boardSerial
         const existingIdx = findLocalBoardIndex(serial);
@@ -4635,9 +5027,11 @@
             thtConfirmed: s.tht.confirmed || prev.thtConfirmed,
             funcNotes: s.func.notes || prev.funcNotes,
             funcConfirmed: s.func.confirmed || prev.funcConfirmed,
+            issueNotes: s.issue.notes || prev.issueNotes || '',
+            issueConfirmed: s.issue.confirmed || prev.issueConfirmed || false,
             photo: currentPhotoData || prev.photo,
             voiceNote: currentVoiceData || prev.voiceNote,
-            history: [summaryNote, ...prevHist].slice(0, 15),
+            history: [summaryNote, ...prevHist].slice(0, 20),
             timestamp: Date.now()
           };
           localBoards.splice(existingIdx, 1);
@@ -4660,6 +5054,8 @@
             thtConfirmed: s.tht.confirmed,
             funcNotes: s.func.notes,
             funcConfirmed: s.func.confirmed,
+            issueNotes: s.issue.notes,
+            issueConfirmed: s.issue.confirmed,
             photo: currentPhotoData,
             voiceNote: currentVoiceData,
             history: [summaryNote],
@@ -4668,10 +5064,8 @@
           localBoards.unshift(record);
         }
 
-        localStorage.setItem('onas_qc_sep_boards', JSON.stringify(localBoards));
-
         await this.pushWorkLog({
-          actionType: 'فحص وتحديث بوردة',
+          actionType: s.issue.notes ? 'مشكلة / فحص مراحل' : 'فحص وتحديث بوردة',
           boardSerial: serial,
           productName: model,
           projectName: projectName,
@@ -4681,19 +5075,21 @@
 
         await this.pushLocalSnapshotToShared();
 
-        alert(`✅ تم حفظ/دمج فحص البوردة (${serial}) بنجاح ضمن (${projectName}) بحالة: [${status}]`);
+        this.showSwitchToast(`✅ تم حفظ فحص البوردة (${serial}) بحالة: ${status}`);
 
         document.getElementById('boardSerial').value = '';
         document.getElementById('smtNotes').value = '';
         document.getElementById('thtNotes').value = '';
         document.getElementById('funcNotes').value = '';
+        if (document.getElementById('issueNotes')) document.getElementById('issueNotes').value = '';
         if (document.getElementById('customProjectName')) document.getElementById('customProjectName').value = '';
         this.stageStatus = {
           smt: { notes: '', confirmed: false },
           tht: { notes: '', confirmed: false },
-          func: { notes: '', confirmed: false }
+          func: { notes: '', confirmed: false },
+          issue: { notes: '', confirmed: false }
         };
-        ['smt', 'tht', 'func'].forEach(k => {
+        ['smt', 'tht', 'func', 'issue'].forEach(k => {
           const btn = document.getElementById(`btn_stage_${k}`);
           if (btn) {
             btn.classList.remove('confirmed');
@@ -4722,7 +5118,6 @@
         };
 
         localProjects.push(newP);
-        localStorage.setItem('onas_qc_sep_projects', JSON.stringify(localProjects));
         this.pushLocalSnapshotToShared();
         this.populateProjectSelects();
         this.renderProjects();
@@ -4799,27 +5194,32 @@
             );
 
         if (filtered.length === 0) {
-          container.innerHTML = `<div style="text-align:center; padding:2rem 1rem; color:var(--text-muted);">لا توجد سجلات مطابقة.</div>`;
+          container.innerHTML = `<div style="text-align:center; padding:2.2rem 1rem; color:var(--text-muted); border:1px dashed var(--border); border-radius:14px;">لا توجد سجلات بعد — ستظهر هنا كل حركة فحص أو صيانة أو مشكلة بوقت 12 ساعة (AM/PM).</div>`;
           return;
         }
-        filtered.slice(0, 80).forEach(log => {
+        filtered.slice(0, 100).forEach(log => {
           const histLines = Array.isArray(log.history) && log.history.length
             ? log.history
             : (log.details || '').split('\n').filter(Boolean);
+          const cls = getClassificationMeta(log.classification, log.actionType + ' ' + (log.details || ''));
+          const timeDisplay = formatDateTime12h(log.dateStr && log.timeStr ? `${log.dateStr} ${log.timeStr}` : '', log.timestamp);
           const item = document.createElement('div');
-          item.className = 'timeline-item';
+          item.className = 'log-card-modern';
           item.innerHTML = `
-            <div class="timeline-header">
-              <span>⚡ ${log.productName || 'PCB'} (<span dir="ltr">${log.boardSerial}</span>) — ${log.actionType}</span>
-              <span class="timeline-time">🕒 آخر تحديث: ${log.timeStr || ''} | ${log.dateStr || ''}</span>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.55rem; padding-bottom:0.5rem; border-bottom:1px solid rgba(148,163,184,0.16);">
+              <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                <span style="font-weight:900; font-size:0.96rem; color:#F8FAFC;">📟 ${escapeHtml(log.productName || 'PCB')} • <span dir="ltr" style="color:var(--accent);">#${escapeHtml(log.boardSerial)}</span></span>
+                <span class="cls-pill ${cls.css}">${cls.icon} ${cls.label}</span>
+              </div>
+              <span dir="ltr" style="font-size:0.75rem; font-weight:800; color:#93C5FD; background:rgba(37,99,235,0.16); border:1px solid rgba(59,130,246,0.35); border-radius:999px; padding:0.18rem 0.6rem;">🕒 ${escapeHtml(timeDisplay)}</span>
             </div>
-            <div style="font-size:0.84rem; color:#E2E8F0; margin-bottom:0.3rem; line-height:1.65;">
-              ${histLines.map(line => `<div>${line}</div>`).join('')}
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; font-size:0.76rem; color:#CBD5E1; margin-bottom:0.55rem;">
+              <span>👤 الفني: <strong style="color:#F8FAFC;">${escapeHtml(log.technicianName || '-')}</strong></span>
+              <span>📁 المسار: <strong>${escapeHtml(log.projectName || '-')}</strong></span>
+              <span>⚡ نوع الحركة: <strong style="color:#FDE68A;">${escapeHtml(log.actionType || '-')}</strong></span>
             </div>
-            <div class="timeline-meta">
-              <span>👤 آخر معدل: <strong>${log.technicianName}</strong></span>
-              <span>📁 القسم/المشروع: <strong>${log.projectName}</strong></span>
-              ${histLines.length > 1 ? `<span style="color:var(--accent);">🔄 ${histLines.length} تحديثات مجمّعة</span>` : ''}
+            <div>
+              ${histLines.map(line => `<div class="log-entry-row">${escapeHtml(line)}</div>`).join('')}
             </div>
           `;
           container.appendChild(item);
@@ -4885,6 +5285,7 @@
             if (filterStage === 'smt') return !!(b.smtNotes || b.smtConfirmed);
             if (filterStage === 'tht') return !!(b.thtNotes || b.thtConfirmed);
             if (filterStage === 'func') return !!(b.funcNotes || b.funcConfirmed);
+            if (filterStage === 'issue') return !!(b.issueNotes || b.issueConfirmed);
             if (filterStage === '3d') return !!(b.defects3d && b.defects3d.length > 0);
             if (filterStage === 'pending_repair') return b.inspectionStatus === 'قيد الإصلاح';
             return true;
@@ -5030,63 +5431,80 @@
 
         list.forEach(b => {
           const card = document.createElement('div');
-          card.className = 'card';
+          card.className = 'report-card-modern';
           const isDone = b.inspectionStatus === 'تم الإصلاح' || b.inspectionStatus === 'تم الفحص';
           const contribs = (b.contributors || []).join('، ') || b.technicianName || '-';
           const snKey = serialCanonicalKey(b.boardSerial) || b.id;
           const isChecked = selectedReportSerials.has(snKey);
+          const time12 = formatDateTime12h(b.modifiedTimeStr || b.entryTimeStr, b.timestamp);
           card.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.4rem;">
-              <label style="display:inline-flex; align-items:center; gap:0.5rem; cursor:pointer; margin:0; color:#FFFFFF;">
+            <div class="report-card-header">
+              <label style="display:inline-flex; align-items:center; gap:0.55rem; cursor:pointer; margin:0; color:#FFFFFF;">
                 <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="App.toggleReportSelection('${escapeHtml(snKey)}', this.checked)" style="width:20px; height:20px; min-height:20px; accent-color:#10B981;" />
-                <span style="font-weight:900; font-size:1.02rem;">📟 ${escapeHtml(b.productName)} - [<span dir="ltr">${escapeHtml(b.boardSerial)}</span>]</span>
+                <div>
+                  <div style="font-weight:900; font-size:1.05rem;">📟 ${escapeHtml(b.productName)} — <span dir="ltr" style="color:var(--accent);">#${escapeHtml(b.boardSerial)}</span></div>
+                  <div dir="ltr" style="font-size:0.74rem; color:#93C5FD; font-weight:700;">🕒 ${escapeHtml(time12)}</div>
+                </div>
               </label>
               <span class="status-badge ${isDone ? 'status-inspected' : 'status-in-progress'}">${escapeHtml(b.inspectionStatus)}</span>
             </div>
-            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
-              <span>👥 المشاركون: <strong style="color:#F8FAFC;">${escapeHtml(contribs)}</strong></span>
-              <span>📁 المشروع: <strong>${escapeHtml(b.projectName || '-')}</strong></span>
-              <span>🕒 آخر تعديل: <span dir="ltr">${escapeHtml(b.modifiedTimeStr || b.entryTimeStr || '-')}</span></span>
+            <div class="report-meta-grid">
+              <div class="report-meta-chip"><span>👥 الفني / المشاركون</span><strong>${escapeHtml(contribs)}</strong></div>
+              <div class="report-meta-chip"><span>📁 المشروع</span><strong>${escapeHtml(b.projectName || '-')}</strong></div>
+              <div class="report-meta-chip"><span>🔢 أعطال 3D</span><strong>${(b.defects3d || []).length}</strong></div>
             </div>
-            <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.55rem;">
-              <span class="stage-pill ${b.smtConfirmed ? 'done' : (b.smtNotes ? 'pending' : 'none')}">SMT ${b.smtConfirmed ? '✔' : (b.smtNotes ? '⏳' : '-')}</span>
-              <span class="stage-pill ${b.thtConfirmed ? 'done' : (b.thtNotes ? 'pending' : 'none')}">THT ${b.thtConfirmed ? '✔' : (b.thtNotes ? '⏳' : '-')}</span>
-              <span class="stage-pill ${b.funcConfirmed ? 'done' : (b.funcNotes ? 'pending' : 'none')}">Function ${b.funcConfirmed ? '✔' : (b.funcNotes ? '⏳' : '-')}</span>
+            <div style="display:flex; gap:0.38rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+              <span class="stage-pill ${b.smtConfirmed ? 'done' : (b.smtNotes ? 'pending' : 'none')}">SMT ${b.smtConfirmed ? '✔' : (b.smtNotes ? '⏳' : '—')}</span>
+              <span class="stage-pill ${b.thtConfirmed ? 'done' : (b.thtNotes ? 'pending' : 'none')}">THT ${b.thtConfirmed ? '✔' : (b.thtNotes ? '⏳' : '—')}</span>
+              <span class="stage-pill ${b.funcConfirmed ? 'done' : (b.funcNotes ? 'pending' : 'none')}">Function ${b.funcConfirmed ? '✔' : (b.funcNotes ? '⏳' : '—')}</span>
+              <span class="stage-pill ${b.issueConfirmed ? 'done' : (b.issueNotes ? 'issue' : 'none')}">مشكلة / Issue ${b.issueConfirmed ? '✔' : (b.issueNotes ? '⚠️' : '—')}</span>
               ${b.defects3d && b.defects3d.length ? `<span class="stage-pill ${isDone ? 'done' : 'pending'}">3D (${b.defects3d.length})</span>` : ''}
             </div>
             ${b.defects3d && b.defects3d.length ? `
-              <div style="background:var(--surface-2); padding:0.65rem; border-radius:8px; font-size:0.8rem; margin-bottom:0.5rem;">
-                ${b.defects3d.map(d => `
-                  <div style="margin-bottom:3px;">
-                    ${d.status === 'تم الإصلاح' ? '✅' : '🔴'} <strong>${escapeHtml(d.componentName)}</strong>: ${escapeHtml(d.defectAction)}
-                    ${d.notes ? `<span style="color:#CBD5E1;"> — ${escapeHtml(d.notes)}</span>` : ''}
-                    ${d.repairedNotes ? `<span style="color:#86EFAC;"> (إصلاح: ${escapeHtml(d.repairedNotes)})</span>` : ''}
-                    <span style="color:#94A3B8;">(فحص: ${escapeHtml(d.loggedBy)}${d.repairedBy ? ` • إصلاح: ${escapeHtml(d.repairedBy)}` : ''})</span>
+              <div style="margin-bottom:0.6rem;">
+                ${b.defects3d.map(d => {
+                  const dFixed = d.status === 'تم الإصلاح';
+                  const cls = getClassificationMeta(d.classification, d.defectAction);
+                  const dTime = formatDateTime12h(d.updatedAt || d.loggedAt, d.updatedAtMs);
+                  return `
+                  <div class="defect-row-card ${dFixed ? 'fixed' : ''}">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.25rem;">
+                      <strong style="color:#F8FAFC;">${dFixed ? '✅' : '🔴'} ${escapeHtml(d.componentName)} <span dir="ltr" style="color:#7DD3FC;">(${escapeHtml(d.componentRef || d.componentId || '-')})</span></strong>
+                      <div style="display:flex; gap:0.3rem; align-items:center; flex-wrap:wrap;">
+                        <span class="cls-pill ${cls.css}">${cls.icon} ${cls.label}</span>
+                        <span dir="ltr" style="font-size:0.7rem; color:#94A3B8;">${escapeHtml(dTime)}</span>
+                      </div>
+                    </div>
+                    <div style="color:${dFixed ? '#86EFAC' : '#FECACA'}; font-weight:700;">${escapeHtml(d.defectAction)}</div>
+                    ${(d.channelMode || d.channelType) ? `<div style="font-size:0.72rem; color:#93C5FD;">الوضع: ${escapeHtml(d.channelMode || d.channelType)}</div>` : ''}
+                    ${d.notes ? `<div style="font-size:0.72rem; color:#CBD5E1;">📝 ${escapeHtml(d.notes)}</div>` : ''}
+                    <div style="font-size:0.71rem; color:#94A3B8; margin-top:2px;">فحص: ${escapeHtml(d.loggedBy || '-')}${d.repairedBy ? ` • إصلاح: ${escapeHtml(d.repairedBy)}` : ''}</div>
                   </div>
-                `).join('')}
+                `;
+                }).join('')}
               </div>
             ` : ''}
-            ${(b.smtNotes || b.thtNotes || b.funcNotes || (b.history && b.history.length)) ? `
-              <div style="background:var(--surface-2); padding:0.6rem; border-radius:8px; font-size:0.8rem; margin:0.4rem 0;">
-                ${b.smtNotes ? `<div>🔹 SMT: ${escapeHtml(b.smtNotes)} ${b.smtConfirmed ? '✔' : ''}</div>` : ''}
-                ${b.thtNotes ? `<div>🔸 THT: ${escapeHtml(b.thtNotes)} ${b.thtConfirmed ? '✔' : ''}</div>` : ''}
-                ${b.funcNotes ? `<div>⚡ Function: ${escapeHtml(b.funcNotes)} ${b.funcConfirmed ? '✔' : ''}</div>` : ''}
-                ${b.history && b.history.length > 1 ? `<div style="margin-top:4px; color:var(--accent); font-size:0.74rem;">🔄 سجل التعديلات المجمّعة (${b.history.length})</div>` : ''}
+            ${(b.smtNotes || b.thtNotes || b.funcNotes || b.issueNotes) ? `
+              <div style="background:var(--surface-2); padding:0.65rem; border-radius:10px; font-size:0.8rem; margin-bottom:0.6rem; display:flex; flex-direction:column; gap:0.28rem;">
+                ${b.smtNotes ? `<div>🔹 <strong>SMT:</strong> ${escapeHtml(b.smtNotes)} ${b.smtConfirmed ? '✔' : ''}</div>` : ''}
+                ${b.thtNotes ? `<div>🔸 <strong>THT:</strong> ${escapeHtml(b.thtNotes)} ${b.thtConfirmed ? '✔' : ''}</div>` : ''}
+                ${b.funcNotes ? `<div>⚡ <strong>Function:</strong> ${escapeHtml(b.funcNotes)} ${b.funcConfirmed ? '✔' : ''}</div>` : ''}
+                ${b.issueNotes ? `<div style="color:#FCA5A5;">⚠️ <strong>مشكلة / Issue:</strong> ${escapeHtml(b.issueNotes)} ${b.issueConfirmed ? '✔' : ''}</div>` : ''}
               </div>
             ` : ''}
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.4rem;">
-              <button type="button" class="btn btn-primary" style="min-height:36px; font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="App.openBoardReport('${escapeHtml(b.boardSerial)}')">
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-top:0.35rem;">
+              <button type="button" class="btn btn-primary" style="min-height:38px; font-size:0.78rem; padding:0.35rem 0.8rem;" onclick="App.openBoardReport('${escapeHtml(b.boardSerial)}')">
                 📄 التقرير والتدقيق الكامل
               </button>
-              <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="App.exportSingleBoardPdf('${escapeHtml(b.boardSerial)}')">
+              <button type="button" class="btn btn-outline" style="min-height:38px; font-size:0.78rem; padding:0.35rem 0.8rem;" onclick="App.exportSingleBoardPdf('${escapeHtml(b.boardSerial)}')">
                 📤 PDF
               </button>
               ${b.defects3d && b.defects3d.length ? `
-                <button type="button" class="btn btn-outline" style="min-height:36px; font-size:0.78rem; padding:0.35rem 0.75rem;" onclick="App.openMaintFor('${escapeHtml(b.boardSerial)}')">
-                  🔧 صفحة الصيانة
+                <button type="button" class="btn btn-outline" style="min-height:38px; font-size:0.78rem; padding:0.35rem 0.8rem;" onclick="App.openMaintFor('${escapeHtml(b.boardSerial)}')">
+                  🔧 الصيانة
                 </button>
               ` : ''}
-              ${!isDone && !(b.defects3d && b.defects3d.length) ? `<button class="btn btn-success" style="padding:0.4rem 0.8rem; font-size:0.8rem; min-height:36px;" onclick="App.approveBoard('${escapeHtml(b.id)}')">اعتماد الإصلاح والفحص ✔</button>` : ''}
+              ${!isDone && !(b.defects3d && b.defects3d.length) ? `<button class="btn btn-success" style="padding:0.4rem 0.8rem; font-size:0.8rem; min-height:38px;" onclick="App.approveBoard('${escapeHtml(b.id)}')">اعتماد الفحص ✔</button>` : ''}
             </div>
           `;
           container.appendChild(card);
@@ -5481,8 +5899,13 @@
 
         const techSel = document.getElementById('dispatchTechSelect');
         if (techSel) {
-          techSel.innerHTML = ACCOUNTS.map(a =>
-            `<option value="${escapeHtml(a.name)}">${escapeHtml(a.name)}</option>`
+          const names = Array.from(new Set([
+            ...(Array.isArray(serverUsers) ? serverUsers.map(u => u.name) : []),
+            ...(currentUser && currentUser.name ? [currentUser.name] : []),
+            ...TEAM_TEMPLATES.map(a => a.name)
+          ].filter(Boolean)));
+          techSel.innerHTML = names.map(n =>
+            `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`
           ).join('');
           if (currentUser && currentUser.name) techSel.value = currentUser.name;
         }
@@ -5546,7 +5969,6 @@
         };
 
         localDispatches.unshift(entry);
-        localStorage.setItem('onas_qc_sep_dispatches', JSON.stringify(localDispatches));
 
         await this.pushWorkLog({
           actionType: 'تسجيل خروج منتج',
@@ -5659,7 +6081,6 @@
       deleteDispatchLog(id) {
         if (!confirm('هل تريد حذف سجل الخروج هذا؟')) return;
         localDispatches = localDispatches.filter(d => d.id !== id);
-        localStorage.setItem('onas_qc_sep_dispatches', JSON.stringify(localDispatches));
         this.pushLocalSnapshotToShared({ replaceDispatches: true });
         this.renderDispatchLog();
         this.renderEngineerDashboard();
@@ -5812,11 +6233,11 @@
           item.smtConfirmed = true;
           item.thtConfirmed = true;
           item.funcConfirmed = true;
+          item.issueConfirmed = true;
           item.modifiedTimeStr = nowStr;
           item.exitTimeStr = nowStr;
           item.history = [`[${nowStr} - ${actor}] اعتماد الإصلاح والفحص بالكامل ✔`, ...(item.history || [])].slice(0, 15);
           item.timestamp = Date.now();
-          localStorage.setItem('onas_qc_sep_boards', JSON.stringify(localBoards));
           this.pushWorkLog({
             actionType: 'اعتماد فحص وإصلاح',
             boardSerial: item.boardSerial,
@@ -5844,6 +6265,105 @@ window.addEventListener('DOMContentLoaded', () => {
   </script>
 </head>
 <body>
+
+  <!-- Mandatory Animated Login / First-Run Setup Gate -->
+  <div id="authGateOverlay" class="auth-gate-overlay">
+    <div class="auth-gate-card">
+      <div style="text-align:center; margin-bottom:1.1rem;">
+        <div class="auth-brand-icon">🛡️</div>
+        <h1 style="font-size:1.38rem; font-weight:900; color:#F8FAFC; margin-bottom:0.2rem;">ONAS TECH - QC</h1>
+        <p id="authModeSubtitle" style="font-size:0.82rem; color:#94A3B8;">سجّل الدخول للوصول إلى منظومة الفحص والصيانة</p>
+      </div>
+
+      <div id="authServerStatusBadge" style="background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:0.45rem 0.7rem; font-size:0.76rem; font-weight:700; color:#CBD5E1; text-align:center; margin-bottom:0.85rem;">
+        🟡 جاري فحص الاتصال بالسيرفر...
+      </div>
+
+      <div id="authGateError" class="hidden" style="background:rgba(239,68,68,0.18); border:1px solid rgba(239,68,68,0.55); color:#FCA5A5; border-radius:10px; padding:0.55rem 0.75rem; font-size:0.8rem; font-weight:700; margin-bottom:0.85rem;"></div>
+
+      <!-- One-time First-Run Admin Setup Form -->
+      <form id="authSetupForm" class="hidden" onsubmit="App.submitFirstRunSetup(event)">
+        <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:10px; padding:0.55rem 0.7rem; font-size:0.76rem; color:#A7F3D0; margin-bottom:0.8rem;">
+          ✨ أول تشغيل: أنشئ حساب المهندس / مدير الجودة لإدارة الفريق والبيانات.
+        </div>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label>اسم المستخدم أو البريد الإلكتروني *</label>
+          <input type="text" id="setupUsername" dir="ltr" placeholder="engineer@onastech.com" required autocomplete="username" />
+        </div>
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label>الاسم المعروض *</label>
+          <input type="text" id="setupDisplayName" value="المهندس / مدير الجودة" required />
+        </div>
+        <div class="form-group" style="margin-bottom:0.9rem;">
+          <label>كلمة المرور (6 أحرف/أرقام على الأقل) *</label>
+          <input type="password" id="setupPassword" minlength="6" placeholder="••••••••" required autocomplete="new-password" />
+        </div>
+        <button type="submit" id="btnSubmitSetup" class="btn btn-primary btn-block" style="min-height:48px;">🔐 إنشاء حساب الإدارة والبدء</button>
+      </form>
+
+      <!-- Standard Server Login Form -->
+      <form id="authLoginForm" onsubmit="App.submitServerLogin(event)">
+        <div class="form-group" style="margin-bottom:0.65rem;">
+          <label>اسم المستخدم أو البريد الإلكتروني *</label>
+          <input type="text" id="loginUsername" dir="ltr" placeholder="email / username" required autocomplete="username" />
+        </div>
+        <div class="form-group" style="margin-bottom:0.9rem;">
+          <label>كلمة المرور *</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" id="btnSubmitLogin" class="btn btn-primary btn-block" style="min-height:48px;">🔓 تسجيل الدخول</button>
+      </form>
+
+      <div style="margin-top:0.85rem; text-align:center;">
+        <button type="button" class="chip-btn" onclick="App.toggleAuthServerConfig()" style="font-size:0.74rem;">⚙️ إعداد رابط / IP السيرفر</button>
+      </div>
+      <div id="authServerConfigWrap" class="hidden" style="margin-top:0.65rem; padding-top:0.65rem; border-top:1px solid var(--border);">
+        <label style="font-size:0.76rem; color:#94A3B8;">رابط أو عنوان IP السيرفر</label>
+        <div style="display:flex; gap:0.4rem;">
+          <input type="url" id="authServerUrlInput" dir="ltr" placeholder="http://192.168.1.10:3000 أو https://..." style="flex:1;" />
+          <button type="button" class="btn btn-outline" onclick="App.saveAuthServerUrl()">فحص</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Concise Post-Login Onboarding / Quick Launch Hub -->
+  <div id="onboardingOverlay" class="onboarding-overlay hidden">
+    <div class="onboarding-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+        <div>
+          <h2 id="onbWelcomeUser" style="font-size:1.15rem; font-weight:900; color:#F8FAFC;">أهلاً بك</h2>
+          <p style="font-size:0.78rem; color:#94A3B8;">ابدأ الفحص مباشرة في خطوتين</p>
+        </div>
+        <button type="button" class="pcb-bubble-close" onclick="document.getElementById('onboardingOverlay').classList.add('hidden')">✕</button>
+      </div>
+
+      <div style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:11px; padding:0.55rem 0.75rem; font-size:0.76rem; color:#A7F3D0; margin-bottom:0.85rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <span id="onbServerStatusText" dir="ltr">🟢 متصل</span>
+        <button type="button" class="chip-btn" style="min-height:28px; font-size:0.72rem;" onclick="App.openSyncModal()">تغيير الرابط / IP</button>
+      </div>
+
+      <div class="form-row form-row-2 form-group" style="margin-bottom:0.9rem;">
+        <div>
+          <label>1. اختر موديل البوردة</label>
+          <select id="onbModelSelect" dir="ltr" style="font-weight:800; color:var(--accent);"></select>
+        </div>
+        <div>
+          <label>2. سيريال البوردة (اختياري)</label>
+          <input type="text" id="onbSerialInput" dir="ltr" placeholder="مثال: 0024" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; margin-bottom:0.55rem;">
+        <button type="button" class="btn btn-primary" style="min-height:50px; font-size:0.9rem;" onclick="App.launchFromOnboarding('imb3d')">🧩 بدء الفحص 3D</button>
+        <button type="button" class="btn btn-outline" style="min-height:50px; font-size:0.88rem;" onclick="App.launchFromOnboarding('engineer')">📊 السجل والتقارير</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.55rem;">
+        <button type="button" class="btn btn-outline" style="min-height:42px; font-size:0.82rem;" onclick="App.launchFromOnboarding('maintenance')">🔧 صفحة الصيانة</button>
+        <button type="button" class="btn btn-outline" style="min-height:42px; font-size:0.82rem;" onclick="App.launchFromOnboarding('qc')">📋 المراحل والأقسام</button>
+      </div>
+    </div>
+  </div>
 
   <!-- الشريط العلوي -->
   <header class="navbar">
@@ -5873,7 +6393,7 @@ window.addEventListener('DOMContentLoaded', () => {
         📷 مسح QR
       </button>
       <div class="current-user-chip" onclick="App.openLoginSwitch()">
-        <span id="userChipText">👷‍♀️ نعيمة (Naema)</span>
+        <span id="userChipText">🔒 غير مسجل</span>
         <span style="font-size:0.7rem;">▼</span>
       </div>
     </div>
@@ -6003,18 +6523,34 @@ window.addEventListener('DOMContentLoaded', () => {
             <div id="daCompRole" class="hidden" style="font-size:0.72rem; color:#CBD5E1; margin-bottom:0.45rem; line-height:1.45;"></div>
 
             <form onsubmit="App.saveDefectActionModal(event)">
-              <!-- Step 1: Channel Mode (for Universal / Back Channel points) -->
+              <!-- Step 1A: Channel Mode (for Universal Input UI1..UI12 / Back Channel points) -->
               <div id="daStep1Wrap" class="hidden">
                 <div class="pcb-bubble-section-label">1. حدد نوع الإشارة للقناة أولاً (Channel Mode):</div>
                 <div class="pcb-btn-stack">
                   <button type="button" class="pcb-btn-mode" onclick="App.selectDefectChannelChip(this, 'Analog Input (أنالوج إنبوت)')">
-                    📊 Analog Input (أنالوج إنبوت)
+                    📊 Analog Input (أنالوج إنبوت — أمامي + LM U1/U2/U3)
                   </button>
                   <button type="button" class="pcb-btn-mode" onclick="App.selectDefectChannelChip(this, 'Digital Input (ديجيتال إنبوت 0/1)')">
-                    🔌 Digital Input (ديجيتال إنبوت 0/1)
+                    🔌 Digital Input (ديجيتال إنبوت — خلفي)
                   </button>
                   <button type="button" class="pcb-btn-mode" onclick="App.selectDefectChannelChip(this, 'NTC (درجة الحرارة)')">
-                    🌡️ NTC (درجة الحرارة)
+                    🌡️ NTC (حساس حرارة — خلفي)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 1B: Analog Output (AO1..AO8) — Ask the problem FIRST -->
+              <div id="daStep1AoWrap" class="hidden">
+                <div class="pcb-bubble-section-label">1. ما هي المشكلة في مخرج Analog Output أولاً؟</div>
+                <div class="pcb-btn-stack">
+                  <button type="button" class="pcb-btn-mode" onclick="App.selectDefectChannelChip(this, 'AO: لا يوجد خرج (0V / 0mA)')">
+                    ⚠️ لا يوجد خرج (0V / 0mA)
+                  </button>
+                  <button type="button" class="pcb-btn-mode" onclick="App.selectDefectChannelChip(this, 'AO: خرج غير مستقر / قراءة خاطئة')">
+                    📉 خرج غير مستقر / قراءة خاطئة
+                  </button>
+                  <button type="button" class="pcb-btn-mode" onclick="App.selectDefectChannelChip(this, 'AO: شورت / تلف في الطرف')">
+                    🔥 شورت / تلف في الطرف
                   </button>
                 </div>
               </div>
@@ -6044,9 +6580,14 @@ window.addEventListener('DOMContentLoaded', () => {
                     <option value="منخفض">🟢 منخفض</option>
                   </select>
                 </div>
-                <div style="margin-bottom:0.4rem;">
-                  <select id="daStatusSelect" class="pcb-compact-input" style="font-weight:800;" onchange="App.updateModalSubmitLabel()" title="حالة المكون بعد الفحص">
-                    <option value="قيد الإصلاح">🔴 قيد الإصلاح (إرسال للصيانة)</option>
+                <div style="display:flex; gap:0.4rem; margin-bottom:0.4rem;">
+                  <select id="daClassificationSelect" class="pcb-compact-input" style="flex:1; font-weight:800;" title="التصنيف">
+                    <option value="تغيير">🔄 تصنيف: تغيير</option>
+                    <option value="إصلاح">🔧 تصنيف: إصلاح</option>
+                    <option value="مشكلة">⚠️ تصنيف: مشكلة</option>
+                  </select>
+                  <select id="daStatusSelect" class="pcb-compact-input" style="flex:1.25; font-weight:800;" onchange="App.updateModalSubmitLabel()" title="حالة المكون بعد الفحص">
+                    <option value="قيد الإصلاح">🔴 قيد الإصلاح (صيانة)</option>
                     <option value="تالف">⚠️ تالف (مسجل عطل)</option>
                     <option value="تم الإصلاح">✅ تم الفحص / سليم</option>
                   </select>
@@ -6268,6 +6809,14 @@ window.addEventListener('DOMContentLoaded', () => {
               <button type="button" id="btn_stage_func" class="btn-modified" onclick="App.toggleStage('func')">تأكيد "تم التعديل" ✔</button>
             </div>
             <textarea id="funcNotes" placeholder="ملاحظات قياس الجهود والإشارات..." oninput="App.onNotesInput('func', this.value)"></textarea>
+          </div>
+
+          <div class="stage-item" style="border-color:rgba(239,68,68,0.45); background:rgba(239,68,68,0.06);">
+            <div class="stage-header">
+              <span class="stage-title" style="color:#FCA5A5;">⚠️ مشكلة / <span dir="ltr">Issue</span> (أعطال عامة أو غير مصنفة)</span>
+              <button type="button" id="btn_stage_issue" class="btn-modified" onclick="App.toggleStage('issue')">تأكيد "تم التعديل" ✔</button>
+            </div>
+            <textarea id="issueNotes" placeholder="سجّل أي مشكلة عامة أو عطل غير مرتبط بمرحلة محددة..." oninput="App.onNotesInput('issue', this.value)"></textarea>
           </div>
 
           <div class="media-tools-bar">
@@ -6542,6 +7091,7 @@ window.addEventListener('DOMContentLoaded', () => {
               <option value="smt">SMT</option>
               <option value="tht">Through-Hole</option>
               <option value="func">Function</option>
+              <option value="issue">مشكلة / Issue</option>
               <option value="3d">3D PCB</option>
               <option value="pending_repair">بحاجة لإصلاح 🔴</option>
             </select>
@@ -6609,23 +7159,45 @@ window.addEventListener('DOMContentLoaded', () => {
     </button>
   </nav>
 
-  <!-- نافذة تبديل الحساب مع طلب كلمة المرور والتحويل المباشر للبروفايل -->
+  <!-- نافذة الحساب الحالي وإدارة حسابات الفريق وتسجيل الخروج -->
   <div id="loginModal" class="modal-overlay" onclick="if(event.target===this) App.closeLoginModal()">
-    <div class="modal-sheet">
+    <div class="modal-sheet wide" style="max-width:540px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-        <h2 style="font-weight:900; font-size:1.1rem; color:#FFFFFF;">🔐 تبديل الحساب / البروفايل</h2>
+        <h2 style="font-weight:900; font-size:1.1rem; color:#FFFFFF;">👤 الحساب وإدارة الفريق</h2>
         <button type="button" class="pcb-bubble-close" onclick="App.closeLoginModal()">✕</button>
       </div>
-      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.85rem;">اختر الحساب المطلوب ثم أدخل كلمة المرور للانتقال مباشرة إلى بروفايله</p>
       <div id="loginAccountList"></div>
-      <form id="loginPinSection" class="hidden" onsubmit="App.submitAccountSwitch(event)" style="margin-top:0.85rem; padding-top:0.85rem; border-top:1px solid var(--border);">
-        <label id="loginPinTargetLabel" style="color:var(--accent); font-size:0.86rem; margin-bottom:0.45rem;">أدخل كلمة المرور (PIN)</label>
-        <input type="password" inputmode="numeric" id="loginPinInput" placeholder="أدخل كلمة المرور (PIN)..." required style="margin-bottom:0.5rem;" />
-        <div id="loginPinError" class="hidden" style="color:#FCA5A5; font-size:0.8rem; font-weight:700; margin-bottom:0.5rem;">
-          ❌ كلمة المرور غير صحيحة! يرجى المحاولة مرة أخرى.
+      <div style="display:flex; gap:0.5rem; margin-top:0.65rem;">
+        <button type="button" class="btn btn-outline" style="flex:1;" onclick="App.closeLoginModal(); App.openOnboardingHub();">🚀 شاشة البدء السريع</button>
+        <button type="button" class="btn btn-danger" style="flex:1;" onclick="App.logoutUser()">🚪 تسجيل الخروج</button>
+      </div>
+
+      <div id="teamManagementPanel" class="hidden" style="margin-top:1rem; padding-top:0.9rem; border-top:1px solid var(--border);">
+        <h3 style="font-size:0.95rem; font-weight:900; color:var(--accent); margin-bottom:0.5rem;">👥 إدارة حسابات الفريق (مخصصة للمهندس)</h3>
+        <div id="teamUsersList" style="margin-bottom:0.7rem;"></div>
+
+        <div style="font-size:0.74rem; color:#94A3B8; margin-bottom:0.35rem;">تعبئة سريعة لحسابات الفريق:</div>
+        <div style="display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+          <button type="button" class="chip-btn" onclick="App.prefillTeamTemplate('naema', 'نعيمة (Naema)', 'worker')">👷‍♀️ نعيمة</button>
+          <button type="button" class="chip-btn" onclick="App.prefillTeamTemplate('ashraqat', 'أشرقت (Ashraqat)', 'worker')">👷‍♀️ أشرقت</button>
+          <button type="button" class="chip-btn" onclick="App.prefillTeamTemplate('asmaa', 'أسماء (Asmaa)', 'worker')">👷‍♀️ أسماء</button>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">🔓 تأكيد والانتقال مباشرة للبروفايل</button>
-      </form>
+
+        <form id="createTeamUserForm" onsubmit="App.createTeamUser(event)">
+          <div class="form-row form-row-2" style="margin-bottom:0.45rem;">
+            <input type="text" id="newTeamUsername" dir="ltr" placeholder="اسم المستخدم / البريد *" required />
+            <input type="text" id="newTeamName" placeholder="الاسم المعروض *" required />
+          </div>
+          <div class="form-row form-row-2" style="margin-bottom:0.55rem;">
+            <select id="newTeamRole">
+              <option value="worker">فنية / فحص وصيانة</option>
+              <option value="engineer">مهندس / إدارة كاملة</option>
+            </select>
+            <input type="password" id="newTeamPassword" minlength="6" placeholder="كلمة مرور (6+ أحرف) *" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">➕ إضافة الحساب على السيرفر</button>
+        </form>
+      </div>
     </div>
   </div>
 

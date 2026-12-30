@@ -2364,65 +2364,67 @@
         ];
       }
 
-      // 1. Relay Section / Points (IMB / ODC / IOTC)
+      // 1. Relay Section / Points (IMB / ODC / IOTC) — linked to ODC-4L BOM
       if (cat === 'relay_section' || (!isFct && sec === 'relays')) {
         return [
-          'اختبار الملف ونقاط التلامس (Coil / Contact Test)',
-          'ريليه معلق أو مفتوح (Relay Stuck or Open)',
-          'تغيير الريليه (Replace Relay)',
-          'تغيير IC الريليه (Replace Relay IC / Driver)',
-          'تغيير الترانزيستور (Replace Transistor)',
-          'تغيير دايود (Replace Diode)',
+          'تغيير Relay (932-5VDC-SL-A 10A/0.2W)',
+          'تغيير Transistor (MMBT2222A / U4..U20 / Q*)',
+          'تغيير Resistor (0805 SMD — R*)',
+          'تغيير Capacitor (0.1uF — C*)',
+          'تغيير IC (U7 — 74HC164 Shift Register)',
+          'تغيير Diode (M7 / SS34)',
           'إعادة لحام (Re-solder)',
           'إرسال للصيانة (Send to Maintenance)'
         ];
       }
 
-      // 2. Analog Output Section / Points
+      // 2. Analog Output Section / Points — linked to ODC-4L BOM (U13 / U14 LM324NSRG4)
       if (cat === 'ao_terminal' || cat === 'lm_output' || (!isFct && sec === 'ao')) {
         return [
-          'اختبار خرج جهد/تيار AO (AO Voltage/Current Test)',
-          'عطل قناة الخرج (Output Channel Fault)',
-          'تغيير آي سي (Replace IC / LM / Op-Amp)',
-          'استبدال مكون (Replace Component)',
+          'تغيير IC / Op-Amp (U13 / U14 — LM324NSRG4)',
+          'تغيير Resistor (0805 SMD — R*)',
+          'تغيير Capacitor (0.1uF / 4.7uF — C*)',
           'إعادة لحام (Re-solder)',
-          'تغيير مكثف / مقاومة (Replace Cap / Resistor)',
           'إرسال للصيانة (Send to Maintenance)'
         ];
       }
 
-      // 3. Analog Input LM Chips (U1 / U2 / U3)
+      // 3. Analog Input LM Chips (U1 / U2 / U3 — LM324NSRG4)
       if (cat === 'lm_input') {
+        const lmRef = comp.ref || 'U1/U2/U3';
         return [
-          'تغيير آي سي (Replace IC - LM324N)',
-          'استبدال مكون (Replace Component)',
+          `تغيير LM (${lmRef} — LM324NSRG4)`,
+          'تغيير Capacitor (0.1uF — C*)',
+          'تغيير [Placeholder: SB — غير موجود في BOM الحالي، يرجى التأكيد]',
           'إعادة لحام (Re-solder)',
-          'تغيير ESP (Replace ESP module)',
           'إرسال للصيانة (Send to Maintenance)'
         ];
       }
 
-      // 4. Universal Input Terminals (AI / DI / NTC)
+      // 4. Universal Input Terminals (AI / DI / NTC) — linked to ODC-4L BOM
       if (cat === 'ui_terminal' || cat === 'universal_point') {
+        const grpNum = comp.uiGroup || (comp.channelNum ? Math.ceil(comp.channelNum / 4) : 1);
+        const lmRef = grpNum === 1 ? 'U1' : (grpNum === 2 ? 'U2' : 'U3');
         return [
-          'تغيير آي سي (Replace IC - LM / Op-Amp)',
-          'استبدال مكون (Replace Component)',
+          `تغيير LM (${lmRef} — LM324NSRG4)`,
+          'تغيير Capacitor (0.1uF — C*)',
+          'تغيير [Placeholder: SB — غير موجود في BOM الحالي، يرجى التأكيد]',
+          'تغيير Transistor (S8550 / MMBT2222A)',
+          'تغيير Resistor (10K / 20K / 4.7K / 1K)',
+          'تغيير Diode (BZT52C3V6S / M7 / SS34)',
           'إعادة لحام (Re-solder)',
-          'تغيير مقاومة / مكثف (Replace Resistor / Cap)',
-          'تغيير الترانزيستور (Replace Transistor)',
           'إرسال للصيانة (Send to Maintenance)'
         ];
       }
 
-      // 5. Back Conditioning 12CH (DI & NTC & Protection)
+      // 5. Back Conditioning 12CH (DI & NTC & Protection) — linked to ODC-4L BOM
       if (cat === 'back_transistor' || cat === 'back_resistor_net' || cat === 'back_diode' || cat === 'back_pins') {
         return [
+          'تغيير Transistor (S8550 / MMBT2222A)',
+          'تغيير Resistor (10K / 20K / 4.7K / 1K)',
+          'تغيير Capacitors (0.1uF — C*)',
+          'تغيير Diode (BZT52C3V6S / M7 / SS34)',
           'إعادة لحام (Re-solder)',
-          'تغيير مقاومة / مقاومات (Replace Resistor / Resistors)',
-          'تغيير مكثف (Replace Capacitor)',
-          'تغيير الترانزيستور (Replace Transistor)',
-          'تغيير دايود (Replace Diode)',
-          'استبدال مكون (Replace Component)',
           'إرسال للصيانة (Send to Maintenance)'
         ];
       }

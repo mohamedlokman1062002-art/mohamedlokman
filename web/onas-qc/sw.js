@@ -1,4 +1,4 @@
-const CACHE_NAME = 'onas-qc-standalone-v16';
+const CACHE_NAME = 'onas-qc-standalone-v17';
 const ASSETS = [
   '/onas-qc/',
   '/onas-qc/index.html',
